@@ -5,9 +5,9 @@
   const PALETA = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#9887ef", "#eb6263"];
 
   const num = (v, d = 2) => Number(v).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
-  const pct = (v, d = 2) => (v > 0 ? "+" : "") + num(v, d) + " %";
-  const clase = v => (v > 0.0001 ? "sube" : v < -0.0001 ? "baja" : "");
-  const flecha = v => (v > 0.0001 ? "▲ " : v < -0.0001 ? "▼ " : "");
+  const pct = (v, d = 2) => (Math.abs(v) < 0.005 ? "" : v > 0 ? "+" : "") + num(Math.abs(v) < 0.005 ? 0 : v, d) + " %";
+  const clase = v => (v >= 0.005 ? "sube" : v <= -0.005 ? "baja" : "");
+  const flecha = v => (v >= 0.005 ? "▲ " : v <= -0.005 ? "▼ " : "");
   const fechaLarga = f => new Date(f + "T12:00:00").toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const fechaCorta = f => new Date(f + "T12:00:00").toLocaleDateString("es-ES", { day: "numeric", month: "short" });
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -173,7 +173,7 @@
     cont.innerHTML = est.posiciones.map(p => {
       const valor = p.acciones * p.precio_actual;
       const r = (p.precio_actual / p.precio_medio - 1) * 100;
-      const g = valor - p.coste;
+      const g = Math.abs(valor - p.coste) < 0.005 ? 0 : valor - p.coste;
       const stop = p.stop_pct ?? -8, obj = p.objetivo_pct ?? 15;
       const pos = Math.max(0, Math.min(100, (r - stop) / (obj - stop) * 100));
       const entrada = (0 - stop) / (obj - stop) * 100;
