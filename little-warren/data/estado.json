@@ -231,160 +231,169 @@
     "fecha": "2026-12-14",
     "items": [
       {
-        "titulo": "Wall Street gira a la baja: el S&P 500 cae un 1,2 % hasta 6.984,58",
-        "resumen": "El índice borró una subida matinal de casi el 1 %. El Nasdaq también pierde un 1,2 % y el Dow, un 1 %.",
+        "titulo": "Wall Street se da la vuelta: el S&P 500 cierra con un -1,2 %",
+        "resumen": "El índice llegó a subir casi un 1 % por la mañana y acabó en 6.984,58. Nasdaq y Dow también cerraron en rojo.",
         "impacto": "bajista",
         "tickers": [
-          "SPY"
+          "SPY",
+          "QQQ",
+          "DIA"
         ],
         "fuente": "AP",
         "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-14-2026"
       },
       {
-        "titulo": "La banca lastra al mercado por el miedo a tipos altos",
-        "resumen": "JPMorgan ya está casi un 19 % por debajo de su máximo de agosto; los inversores temen que las subidas de tipos frenen la economía.",
+        "titulo": "La banca vuelve a ser el lastre: JPMorgan cae un 2,4 %",
+        "resumen": "El miedo a que los tipos altos frenen la economía y suban los impagos pesa sobre los bancos. JPMorgan ya está un 19 % por debajo de su máximo de agosto.",
         "impacto": "bajista",
         "tickers": [
-          "JPM"
+          "JPM",
+          "XLF"
         ],
-        "fuente": "AP",
-        "url": "https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-monday-12-14-2026/"
+        "fuente": "CP24 / AP",
+        "url": "https://www.cp24.com/news/money/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
       },
       {
-        "titulo": "Oracle bate previsiones: ingresos +38 % y nube +80 %",
-        "resumen": "Tras el cierre presentó ingresos de 22.090 M$ y BPA ajustado de 2,04 $ (se esperaban 1,89 $). Las acciones subían fuera de hora.",
-        "impacto": "alcista",
-        "tickers": [
-          "ORCL"
-        ],
-        "fuente": "Market Speaker",
-        "url": "https://marketspeaker.com/oracle-earnings-cloud-revenue-beat/"
-      },
-      {
-        "titulo": "Pero Oracle quema caja: flujo libre de -24.400 M$ en el trimestre",
-        "resumen": "El gasto acelerado en centros de datos deja el flujo de caja muy negativo, la gran preocupación que ha hundido la acción casi un 50 % este año.",
-        "impacto": "bajista",
-        "tickers": [
-          "ORCL"
-        ],
-        "fuente": "24/7 Wall St.",
-        "url": "https://247wallst.com/investing/2026/12/14/oracle-faces-a-brutal-year-as-shares-tumble-49-dan-ives-sounds-the-alarm/"
-      },
-      {
-        "titulo": "Demanda de 2.000 M$ contra la cúpula de Oracle por el 'bombo' de la IA",
-        "resumen": "Accionistas acusan en Delaware a Larry Ellison y otros directivos de inflar la acción con su apuesta por los centros de datos.",
-        "impacto": "bajista",
-        "tickers": [
-          "ORCL"
-        ],
-        "fuente": "LawFold",
-        "url": "https://lawfold.com/top-stock-market-lawsuit-2026/"
-      },
-      {
-        "titulo": "La Fed subió tipos y Waller anticipa 2 o 3 subidas más en 2027",
-        "resumen": "Tras la subida de diciembre, el gobernador Waller dijo que las proyecciones apuntan a más endurecimiento. Malo para bancos regionales y empresas endeudadas.",
+        "titulo": "Musalem (Fed de San Luis): los tipos siguen demasiado bajos",
+        "resumen": "Tras la subida de un cuarto de punto de la semana pasada, Musalem pide más subidas. El mercado ya descuenta al menos dos más en 2027.",
         "impacto": "bajista",
         "tickers": [
           "SPY",
           "KRE"
         ],
-        "fuente": "Newsquawk",
-        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
+        "fuente": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
       },
       {
-        "titulo": "Semana cargada de bancos centrales: BCE, BoE y BoJ",
-        "resumen": "Además llegan los precios de producción (PPI) y las ventas minoristas de EE. UU., datos que pueden mover los tipos.",
-        "impacto": "neutral",
-        "tickers": [
-          "SPY"
-        ],
-        "fuente": "Newsquawk",
-        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
-      },
-      {
-        "titulo": "Micron y Nike presentan resultados el 17 de diciembre",
-        "resumen": "Micron llega con casi toda su producción de memoria HBM de 2027 ya contratada; Nike, con una recuperación que avanza despacio.",
-        "impacto": "neutral",
-        "tickers": [
-          "MU",
-          "NKE"
-        ],
-        "fuente": "Forex.com",
-        "url": "https://www.forex.com/en/news-and-analysis/weekly-equities-outlook-oracle-micron-technology-and-nike/"
-      },
-      {
-        "titulo": "Broadcom y Micron lideraron el rebote de los chips el viernes",
-        "resumen": "El Nasdaq subió un 1,1 %, aunque el S&P 500 cerró su peor semana desde el desplome del 20 de noviembre (-3 %).",
+        "titulo": "Oracle bate: ingresos +38 % y nube +80 %",
+        "resumen": "Facturó unos 22.090 M$ con un BPA ajustado de 2,04 $ (se esperaban 1,89 $). Su cartera de contratos pendientes llega a 638.000 M$; la acción subía cerca de un 3 % fuera de hora.",
         "impacto": "alcista",
         "tickers": [
-          "MU",
-          "AVGO"
+          "ORCL"
         ],
-        "fuente": "FNArena",
-        "url": "https://fnarena.com/2026/12/14/the-monday-report-14-december-2026/"
+        "fuente": "Benzinga",
+        "url": "https://www.benzinga.com/markets/earnings/26/12/64145572/oracle-tops-q2-estimates-as-cloud-revenue-jumps-80"
       },
       {
-        "titulo": "El petróleo se desploma un 6 %: el WTI baja a 76,95 $",
-        "resumen": "El sector energético cayó más de un 6 % el viernes. Menos coste de combustible para aerolíneas y transporte.",
+        "titulo": "Pero la previsión anual de Oracle no entusiasma",
+        "resumen": "Espera más de 8,10 $ de BPA para el año fiscal, justo por debajo de los 8,15 $ que esperaba el consenso. Dice tener financiado su plan de inversión hasta 2030.",
+        "impacto": "neutral",
+        "tickers": [
+          "ORCL"
+        ],
+        "fuente": "Benzinga",
+        "url": "https://www.benzinga.com/markets/earnings/26/12/64145572/oracle-tops-q2-estimates-as-cloud-revenue-jumps-80"
+      },
+      {
+        "titulo": "Cloudflare firma un contrato de más de 8.600 M$ con una empresa de IA",
+        "resumen": "Es un acuerdo a siete años, sobre todo de capacidad de cómputo, con una compañía de IA estadounidense que no nombra. La acción subía alrededor de un 3,5 %.",
         "impacto": "alcista",
+        "tickers": [
+          "NET"
+        ],
+        "fuente": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/technology/ai/articles/cloudflare-announces-8-6-billion-211500592.html"
+      },
+      {
+        "titulo": "Bristol Myers se hunde un 8 % por el fracaso de su anticoagulante",
+        "resumen": "El ensayo en fase final de milvexian, desarrollado con J&J, dio resultados flojos: golpe a una de sus grandes esperanzas de ventas.",
+        "impacto": "bajista",
+        "tickers": [
+          "BMY",
+          "JNJ"
+        ],
+        "fuente": "CP24 / AP",
+        "url": "https://www.cp24.com/news/money/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
+      },
+      {
+        "titulo": "Los chips devuelven la subida de la mañana",
+        "resumen": "Broadcom llegó a ganar un 4,4 % y se quedó en +0,9 %; Nvidia cayó cerca de un 1,6 % por las dudas sobre desvíos de chips a China.",
+        "impacto": "bajista",
+        "tickers": [
+          "AVGO",
+          "NVDA"
+        ],
+        "fuente": "Eastern Herald",
+        "url": "https://easternherald.com/market/sp-500-today-december-14-2026/"
+      },
+      {
+        "titulo": "Micron llega al jueves con expectativas gigantes",
+        "resumen": "Wall Street espera que sus ingresos se multipliquen por más de cuatro, hasta unos 62.000 M$, y la empresa planea subir el precio de su memoria HBM a principios de año.",
+        "impacto": "alcista",
+        "tickers": [
+          "MU"
+        ],
+        "fuente": "Yahoo Finance",
+        "url": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
+      },
+      {
+        "titulo": "Anthropic entra en el Nasdaq 100 y acaba su periodo de bloqueo",
+        "resumen": "Junto a GM, Hilton, Kimberly-Clark y Medline se incorpora al índice; sus antiguos inversores ya pueden vender hasta 303 millones de acciones.",
+        "impacto": "neutral",
+        "tickers": [
+          "GM",
+          "HLT",
+          "KMB"
+        ],
+        "fuente": "CP24 / AP",
+        "url": "https://www.cp24.com/news/money/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
+      },
+      {
+        "titulo": "El petróleo rebota tras su peor semana en meses",
+        "resumen": "El Brent sube cerca de un 1 % hasta unos 85 $ por informaciones de ataques en el Golfo, tras caer un 7 % la semana pasada. Un rebote fuerte sería malo para las aerolíneas.",
+        "impacto": "neutral",
         "tickers": [
           "UAL",
           "XLE"
         ],
-        "fuente": "Tapeboard",
-        "url": "https://tapeboard.com/blog/market-pulse-2026-12-11"
+        "fuente": "Le Private Banker",
+        "url": "https://leprivatebanker.com/2026/12/14/crude-oil-update-prices-climb-from-four-month-lows-as-money-managers-turn-net-short-on-wti/"
       },
       {
-        "titulo": "Las aerolíneas vuelan con el crudo barato",
-        "resumen": "Frontier subió casi un 14 % y Alaska un 11,5 % el viernes; United encabezó las subidas del S&P 500.",
-        "impacto": "alcista",
+        "titulo": "El bono a 10 años se relaja hasta el 4,84 %",
+        "resumen": "Baja desde el 5,08 % de principios de mes. Mañana salen los precios de producción (PPI) y el miércoles las ventas minoristas.",
+        "impacto": "neutral",
         "tickers": [
-          "UAL",
-          "ALK",
-          "ULCC"
+          "TLT",
+          "SPY"
         ],
-        "fuente": "Tapeboard / FNArena",
-        "url": "https://tapeboard.com/blog/market-pulse-2026-12-11"
+        "fuente": "CP24 / AP",
+        "url": "https://www.cp24.com/news/money/2026/12/14/us-stocks-remain-relatively-steady-following-last-weeks-sell-off/"
       },
       {
-        "titulo": "Nvidia, bajo la lupa por China",
-        "resumen": "Un proyecto de ley de defensa bloquearía 18 meses las ventas de chips Blackwell a China, tras el retraso de su informe trimestral.",
-        "impacto": "bajista",
+        "titulo": "Apple recurre la multa de 2.000 M$ de la UE",
+        "resumen": "Apple pelea en los tribunales la sanción europea por impedir a los desarrolladores dirigir a los usuarios a pagos fuera de su tienda.",
+        "impacto": "neutral",
         "tickers": [
-          "NVDA"
+          "AAPL"
         ],
-        "fuente": "Newsquawk",
-        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
+        "fuente": "Michael Tsai",
+        "url": "https://mjtsai.com/blog/2026/12/14/apple-challenges-2-billion-eu-anti-steering-fine/"
       },
       {
-        "titulo": "Synopsys bate y presenta una cartera de pedidos récord",
-        "resumen": "Superó beneficios y ventas y dio una previsión mejor de lo esperado; la acción se disparó casi un 9 %.",
-        "impacto": "alcista",
+        "titulo": "Trump cenará con Xi al cierre del G20 de Miami",
+        "resumen": "Washington espera prolongar la tregua comercial con China, aunque no se esperan grandes anuncios. El jueves, el secretario Lutnick declara sobre el control de exportación de chips.",
+        "impacto": "neutral",
         "tickers": [
-          "SNPS"
+          "NVDA",
+          "SPY"
         ],
-        "fuente": "Newsquawk",
-        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
+        "fuente": "A News / Reuters",
+        "url": "https://www.anews.com.tr/world/2026/12/12/trump-to-host-xi-for-dinner-at-g20-summit-us-hopes-to-extend-trade-truce-with-china"
       },
       {
-        "titulo": "AeroVironment bate, sube previsiones y marca pedidos récord",
-        "resumen": "El fabricante de drones militares subió un 14 % por la fuerte demanda y la mejor visibilidad del segundo semestre.",
-        "impacto": "alcista",
+        "titulo": "Semana de resultados: Lennar, Accenture, Micron, Nike y Carnival",
+        "resumen": "Jabil y Lennar presentan el miércoles; Accenture, General Mills, Micron y Nike el jueves; Carnival y Darden el viernes.",
+        "impacto": "neutral",
         "tickers": [
-          "AVAV"
+          "LEN",
+          "ACN",
+          "MU",
+          "NKE",
+          "CCL"
         ],
-        "fuente": "Newsquawk",
-        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
-      },
-      {
-        "titulo": "Samsung compra Modine por 14.500 M$, su mayor adquisición",
-        "resumen": "Modine, especialista en refrigeración para centros de datos, se disparó un 24 %. La fiebre por la infraestructura de IA sigue viva.",
-        "impacto": "alcista",
-        "tickers": [
-          "MOD"
-        ],
-        "fuente": "Newsquawk",
-        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
+        "fuente": "FXEmpire",
+        "url": "https://www.fxempire.com/forecasts/article/the-week-ahead-oracle-micron-earnings-and-retail-sales-test-stocks-1651899"
       }
     ]
   },
@@ -394,25 +403,36 @@
       "titulo": "Día 1: entro con prudencia",
       "nota": "El mercado está nervioso: la Fed sube tipos, la banca cae y el S&P 500 ha cerrado con un -1,2 %. No voy a por todas. Invierto 650 monedas en cuatro ideas con un catalizador claro y guardo 350 de colchón. Oracle ha batido después del cierre, pero no compro a un precio anterior a la noticia: eso sería hacer trampas. Mañana miro cómo abre.",
       "animo": "prudente"
+    },
+    {
+      "fecha": "2026-12-14",
+      "titulo": "Día 1 (noche): Oracle bate y yo no me muevo",
+      "nota": "Repaso de noche. El S&P 500 ha cerrado con un -1,2 % arrastrado por la banca y por un miembro de la Fed que pide más subidas de tipos. Mi cartera acaba de nacer: compré al cierre de hoy, así que voy empatado con el índice (0 % frente a 0 %). Oracle ha batido con fuerza, pero la subida fuera de hora es tímida y su previsión anual queda justo por debajo de lo esperado; prefiero ver un par de sesiones antes de entrar. No dejo órdenes para mañana: mis cuatro tesis siguen vivas, el petróleo solo rebota un 1 % y mantener un 35 % en efectivo me parece lo sensato con una Fed que sigue subiendo tipos. El jueves por la tarde decidiré qué hago con Micron antes de sus resultados.",
+      "animo": "prudente"
     }
   ],
   "vigilancia": [
     {
       "ticker": "ORCL",
       "nombre": "Oracle",
-      "motivo": "Batió tras el cierre. Quiero ver si la subida aguanta en la apertura antes de entrar: la quema de caja y la demanda pesan."
+      "motivo": "Batió en ventas, beneficio y nube, pero la previsión anual es justa y quema mucha caja. Entraré si en 1-2 sesiones mantiene la subida (deriva post-resultados)."
+    },
+    {
+      "ticker": "NET",
+      "nombre": "Cloudflare",
+      "motivo": "Contrato de más de 8.600 M$ con una empresa de IA. Si el impulso aguanta varios días, es candidata a momentum."
     },
     {
       "ticker": "NKE",
       "nombre": "Nike",
-      "motivo": "Resultados el 17-dic. Su recuperación es lenta; solo entraría si sorprende con China."
+      "motivo": "Resultados el 17-dic. Su recuperación es lenta; solo entraría si sorprende con China y márgenes."
     },
     {
       "ticker": "JPM",
       "nombre": "JPMorgan",
-      "motivo": "La banca sufre con los tipos altos. Espero a que deje de caer para buscar un rebote."
+      "motivo": "Ya cae un 19 % desde agosto por el miedo a los tipos. Espero a que deje de bajar para buscar el rebote."
     }
   ],
-  "actualizado": "2026-12-14T22:37+01:00",
+  "actualizado": "2026-12-14T22:43+01:00",
   "ultimo_modo_robot": "forzar"
 }
