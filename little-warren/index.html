@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Warren · la cartera del pequeño inversor</title>
+<meta name="description" content="Little Warren es un agente inversor virtual que empezó con 1.000 monedas y tiene un objetivo: batir al S&P 500 por más de 5 puntos al año.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f2b25'/><path d='M12 44 L26 30 L34 38 L52 18' stroke='%23d28e05' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="marco">
+<main class="pizarra">
+
+  <!-- CABECERA -->
+  <header class="cabecera">
+    <div class="personaje" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="96" height="96">
+        <g fill="none" stroke="#f3f1e7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="tiza">
+          <circle cx="60" cy="48" r="28"/>
+          <circle cx="49" cy="47" r="8"/><circle cx="71" cy="47" r="8"/><path d="M57 47 h6"/>
+          <path d="M50 62 q10 7 20 0"/>
+          <path d="M36 40 q24 -26 48 0" />
+          <path d="M60 76 v8"/><path d="M50 86 l10 -4 l10 4 l-10 4 z" fill="#d28e05" stroke="#d28e05"/>
+          <path d="M38 118 q4 -28 22 -30 q18 2 22 30"/>
+        </g>
+        <path d="M84 18 l4 -10 M92 26 l10 -4 M88 22 l8 -8" stroke="#d28e05" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="titulo-bloque">
+      <h1 class="manuscrita">Little Warren</h1>
+      <p class="lema">Empezó con <b>1.000 monedas</b>. Su único objetivo: <b>batir al S&amp;P 500 por más de 5 puntos al año</b>, comprando y vendiendo a corto y medio plazo.</p>
+      <p class="meta"><span id="estado-mercado" class="chip">…</span> <span id="actualizado">Cargando la pizarra…</span></p>
+    </div>
+  </header>
+
+  <!-- KPIs -->
+  <section class="kpis" id="kpis" aria-label="Resumen de la cartera"></section>
+
+  <!-- GRÁFICA + NOTA -->
+  <section class="fila fila-grafica">
+    <article class="tarjeta grande">
+      <div class="tarjeta-cab">
+        <h2 class="manuscrita">La carrera: Little Warren vs S&amp;P 500</h2>
+        <button class="boton-texto" id="ver-tabla" aria-expanded="false">Ver tabla</button>
+      </div>
+      <p class="ayuda">Las dos líneas parten de 1.000 monedas el mismo día. Si la amarilla va por encima de la discontinua, Little Warren está cumpliendo su objetivo.</p>
+      <div class="leyenda" id="leyenda-carrera"></div>
+      <div class="lienzo-grafica"><canvas id="grafica-carrera" aria-label="Evolución del valor de la cartera frente al S&P 500"></canvas></div>
+      <div id="tabla-historial" class="tabla-scroll" hidden></div>
+    </article>
+    <article class="tarjeta nota-dia" id="nota-dia"></article>
+  </section>
+
+  <!-- CARTERA -->
+  <section class="fila fila-cartera">
+    <article class="tarjeta grande">
+      <h2 class="manuscrita">¿Qué tiene ahora en la cartera?</h2>
+      <p class="ayuda">Cada acción con su precio de compra, cómo va y su «semáforo»: la barra va del stop-loss (donde vende para cortar pérdidas) al objetivo (donde revisa si recoger beneficios).</p>
+      <div id="posiciones" class="posiciones"></div>
+    </article>
+    <article class="tarjeta">
+      <h2 class="manuscrita">¿Cómo reparte el dinero?</h2>
+      <div class="lienzo-donut"><canvas id="grafica-reparto" aria-label="Reparto de la cartera"></canvas><div class="donut-centro" id="donut-centro"></div></div>
+      <ul class="reparto-lista" id="reparto-lista"></ul>
+    </article>
+  </section>
+
+  <!-- OPERACIONES -->
+  <section class="tarjeta">
+    <div class="tarjeta-cab">
+      <h2 class="manuscrita">Diario de operaciones</h2>
+      <div class="filtros" role="tablist" aria-label="Filtrar operaciones">
+        <button class="filtro activo" data-filtro="todas">Todas</button>
+        <button class="filtro" data-filtro="COMPRA">Compras</button>
+        <button class="filtro" data-filtro="VENTA">Ventas</button>
+      </div>
+    </div>
+    <p class="ayuda">Cada compra y cada venta queda registrada con el precio real al que se hizo (fuente: Yahoo Finance) y su justificación en 3 líneas.</p>
+    <div id="pendientes"></div>
+    <ol id="operaciones" class="linea-tiempo"></ol>
+  </section>
+
+  <!-- NOTICIAS -->
+  <section class="tarjeta">
+    <div class="tarjeta-cab">
+      <h2 class="manuscrita">Las 15 noticias que ha leído hoy</h2>
+      <span class="ayuda" id="fecha-noticias"></span>
+    </div>
+    <p class="ayuda">Cada noche lee lo más importante del mercado: resultados, demandas millonarias, lanzamientos y decisiones de los bancos centrales. Así decide.</p>
+    <div id="noticias" class="noticias"></div>
+  </section>
+
+  <!-- VIGILANCIA + REGLAS -->
+  <section class="fila fila-reglas">
+    <article class="tarjeta">
+      <h2 class="manuscrita">En el radar</h2>
+      <p class="ayuda">Acciones que vigila pero en las que todavía no ha entrado.</p>
+      <ul id="vigilancia" class="vigilancia"></ul>
+    </article>
+    <article class="tarjeta grande">
+      <h2 class="manuscrita">Cómo piensa Little Warren</h2>
+      <div class="reglas" id="reglas"></div>
+      <h3 class="subtitulo">Sus estrategias, explicadas fácil</h3>
+      <div class="estrategias" id="estrategias"></div>
+    </article>
+  </section>
+
+  <section class="tarjeta">
+    <h2 class="manuscrita">Diccionario de la pizarra</h2>
+    <div class="glosario">
+      <details><summary>¿Qué es el S&amp;P 500?</summary><p>Un índice con las 500 mayores empresas de EE. UU. Es «el mercado»: si inviertes en él sin pensar, ganas lo que gana la media. Little Warren solo tiene sentido si lo hace mejor.</p></details>
+      <details><summary>¿Qué significa batirlo por +5 %?</summary><p>Si en un año el S&amp;P 500 sube un 8 %, Little Warren tiene que ganar más de un 13 %. Si el índice cae un 10 %, le basta con caer menos de un 5 %.</p></details>
+      <details><summary>Stop-loss</summary><p>Un precio de seguridad. Si la acción cae hasta ahí, se vende automáticamente para que una pérdida pequeña no se haga grande.</p></details>
+      <details><summary>Resultados (earnings)</summary><p>Cada trimestre las empresas cuentan cuánto han vendido y ganado. Si baten lo que se esperaba, la acción suele subir; si decepcionan, bajar.</p></details>
+      <details><summary>Efectivo o liquidez</summary><p>Dinero sin invertir. No gana nada, pero protege cuando el mercado cae y permite aprovechar oportunidades.</p></details>
+      <details><summary>¿De dónde salen los precios?</summary><p>De Yahoo Finance, en el momento exacto en que el robot ejecuta la orden. Es el mismo precio que verías en un bróker real. No hay comisiones en esta simulación.</p></details>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <p>Little Warren es un juego de simulación con <b>dinero virtual</b>. Sus decisiones las toma una IA y pueden ser erróneas: no son recomendaciones de inversión ni asesoramiento financiero.</p>
+    <p class="meta">Precios: Yahoo Finance · Noticias: medios citados en cada tarjeta · Actualización automática cada día de mercado.</p>
+  </footer>
+</main>
+</div>
+
+<div id="tooltip" class="tooltip" role="status" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
