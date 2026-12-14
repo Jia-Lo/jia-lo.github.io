@@ -1,15 +1,17 @@
 """
-Robot de precios de Little Warren.
+Robot de mercado de Little Warren (v2, cartera en euros).
 
-Lee las órdenes que Little Warren deja en data/ordenes.json, las ejecuta al
-precio REAL de mercado (Yahoo Finance) y valora la cartera frente al S&P 500.
+Little Warren (la IA) deja órdenes y ajustes en data/ordenes.json.
+Este robot los ejecuta al precio REAL de Yahoo Finance, convierte a euros con
+el cambio EUR/USD real y vigila stops y objetivos cada hora.
 
 Modos:
-  apertura -> ejecuta órdenes pendientes al precio en vivo (solo si el mercado
-              de EE. UU. está abierto hoy) y actualiza valoración.
-  cierre   -> NO ejecuta órdenes nuevas; valora al cierre y aplica stop-loss.
-  forzar   -> ejecuta órdenes al último precio disponible (cierre más reciente)
-              y valora. Para la sesión inaugural o ejecuciones manuales.
+  hora    -> si Wall Street está abierto: ejecuta órdenes pendientes, aplica
+             ajustes, vigila stop-loss / objetivos con precio en vivo y
+             guarda un punto intradía.
+  cierre  -> valora al cierre, vigila stops/objetivos y guarda el punto diario
+             y las series de precios para las gráficas.
+  forzar  -> ejecuta órdenes al último cierre disponible (arranque o manual).
 """
 import json
 import os
@@ -22,12 +24,16 @@ import yfinance as yf
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EST = os.path.join(BASE, "data", "estado.json")
 ORD = os.path.join(BASE, "data", "ordenes.json")
+PRE = os.path.join(BASE, "data", "precios.json")
 NY = ZoneInfo("America/New_York")
 MAD = ZoneInfo("Europe/Madrid")
-INDICE = "^GSPC"
+INDICE, FX = "^GSPC", "EURUSD=X"
+_cache = {}
 
 
-def cargar(p):
+def cargar(p, defecto=None):
+    if not os.path.exists(p):
+        return defecto
     with open(p, encoding="utf-8") as f:
         return json.load(f)
 
@@ -38,186 +44,270 @@ def guardar(p, d):
         f.write("\n")
 
 
-def ultimo_cierre(ticker):
-    """Último cierre diario disponible -> (precio, 'YYYY-MM-DD')."""
-    h = yf.Ticker(ticker).history(period="10d", interval="1d", auto_adjust=False)
-    h = h.dropna(subset=["Close"])
+def coma(x, d=2):
+    return f"{x:.{d}f}".replace(".", ",")
+
+
+def r2(x):
+    return round(float(x), 2)
+
+
+def ultimo_cierre(t):
+    h = yf.Ticker(t).history(period="10d", interval="1d", auto_adjust=False).dropna(subset=["Close"])
     if h.empty:
         return None, None
-    fecha = h.index[-1].tz_convert(NY).date().isoformat() if h.index[-1].tzinfo else h.index[-1].date().isoformat()
+    i = h.index[-1]
+    fecha = (i.tz_convert(NY) if i.tzinfo else i).date().isoformat()
     return round(float(h["Close"].iloc[-1]), 4), fecha
 
 
-def precio_vivo(ticker):
-    """Precio de la última vela de 1 minuto -> (precio, datetime NY)."""
-    h = yf.Ticker(ticker).history(period="1d", interval="1m", auto_adjust=False)
-    h = h.dropna(subset=["Close"])
-    if h.empty:
-        return None, None
-    return round(float(h["Close"].iloc[-1]), 4), h.index[-1].tz_convert(NY)
+def precio_vivo(t):
+    if t in _cache:
+        return _cache[t]
+    h = yf.Ticker(t).history(period="1d", interval="1m", auto_adjust=False).dropna(subset=["Close"])
+    res = (None, None) if h.empty else (round(float(h["Close"].iloc[-1]), 4), h.index[-1].tz_convert(NY))
+    _cache[t] = res
+    return res
 
 
-def mercado_abierto_hoy():
-    p, ts = precio_vivo("SPY")
+def mercado_abierto():
+    _, ts = precio_vivo("SPY")
     if ts is None:
         return False
     ahora = dt.datetime.now(NY)
     return ts.date() == ahora.date() and (ahora - ts) < dt.timedelta(minutes=30)
 
 
-def valor_cartera(est):
-    return est["efectivo"] + sum(p["acciones"] * p["precio_actual"] for p in est["posiciones"])
+def precio(t, vivo):
+    return precio_vivo(t)[0] if vivo else ultimo_cierre(t)[0]
+
+
+def ahora_mad():
+    return dt.datetime.now(MAD)
 
 
 def nuevo_id(est):
     return max([o["id"] for o in est["operaciones"]] + [0]) + 1
 
 
-def comprar(est, orden, precio, tipo_precio, ahora):
-    importe = min(float(orden["importe"]), est["efectivo"])
-    if importe < 1 or not precio:
-        return None
-    acciones = round(importe / precio, 4)
-    importe = round(acciones * precio, 2)
-    est["efectivo"] = round(est["efectivo"] - importe, 2)
-    pos = next((p for p in est["posiciones"] if p["ticker"] == orden["ticker"]), None)
-    if pos:
-        total = pos["acciones"] + acciones
-        pos["precio_medio"] = round((pos["acciones"] * pos["precio_medio"] + importe) / total, 4)
-        pos["acciones"] = round(total, 4)
-        pos["coste"] = round(pos["coste"] + importe, 2)
-        pos["precio_actual"] = precio
-    else:
-        est["posiciones"].append({
-            "ticker": orden["ticker"],
-            "nombre": orden.get("nombre", orden["ticker"]),
-            "sector": orden.get("sector", ""),
-            "acciones": acciones,
-            "precio_medio": precio,
-            "precio_actual": precio,
-            "coste": importe,
-            "fecha_compra": ahora.astimezone(NY).date().isoformat(),
-            "stop_pct": orden.get("stop_pct", -8),
-            "objetivo_pct": orden.get("objetivo_pct", 15),
-            "estrategia": orden.get("estrategia", ""),
-            "tesis": orden.get("tesis", orden.get("motivo", [])),
-        })
-    op = {
-        "id": nuevo_id(est), "tipo": "COMPRA", "ticker": orden["ticker"],
-        "nombre": orden.get("nombre", orden["ticker"]), "acciones": acciones,
-        "precio": precio, "importe": importe, "precio_tipo": tipo_precio,
-        "fecha": ahora.astimezone(MAD).strftime("%Y-%m-%d"),
-        "hora": ahora.astimezone(MAD).strftime("%H:%M"),
-        "estrategia": orden.get("estrategia", ""), "motivo": orden.get("motivo", []),
-        "fuente": "Yahoo Finance",
-    }
+def registrar(est, **kw):
+    a = ahora_mad()
+    op = {"id": nuevo_id(est), "fecha": a.strftime("%Y-%m-%d"), "hora": a.strftime("%H:%M"),
+          "fuente": "Yahoo Finance", **kw}
     est["operaciones"].append(op)
     return op
 
 
-def vender(est, orden, precio, tipo_precio, ahora, automatica=False):
-    pos = next((p for p in est["posiciones"] if p["ticker"] == orden["ticker"]), None)
-    if not pos or not precio:
+def niveles(pos):
+    """Recalcula precios de stop y objetivo (en dólares, sobre el precio de la acción)."""
+    pm = pos["precio_medio"]
+    stop_base = pm * (1 + pos.get("stop_pct", -8) / 100)
+    if pos.get("tp_tomado"):
+        stop_base = max(stop_base, pm)  # tras recoger beneficios, el stop no baja de la entrada
+    if pos.get("trailing"):
+        stop_base = max(stop_base, pos.get("precio_max", pm) * (1 + pos.get("stop_pct", -8) / 100))
+    pos["stop_precio"] = round(max(stop_base, pos.get("stop_precio", 0) if pos.get("trailing") else 0), 4)
+    pos["objetivo_precio"] = round(pm * (1 + pos.get("objetivo_pct", 15) / 100), 4)
+
+
+def comprar(est, o, p, fx, tipo_precio):
+    importe = min(float(o["importe"]), est["efectivo"])
+    if importe < 10 or not p:
         return None
-    acc = pos["acciones"] if orden.get("acciones", "todo") == "todo" else min(float(orden["acciones"]), pos["acciones"])
+    p_eur = p / fx
+    acciones = round(importe / p_eur, 4)
+    importe = r2(acciones * p_eur)
+    est["efectivo"] = r2(est["efectivo"] - importe)
+    pos = next((x for x in est["posiciones"] if x["ticker"] == o["ticker"]), None)
+    if pos:
+        tot = pos["acciones"] + acciones
+        pos["precio_medio"] = round((pos["acciones"] * pos["precio_medio"] + acciones * p) / tot, 4)
+        pos["coste_eur"] = r2(pos["coste_eur"] + importe)
+        pos["precio_medio_eur"] = round(pos["coste_eur"] / tot, 4)
+        pos["acciones"] = round(tot, 4)
+    else:
+        pos = {
+            "ticker": o["ticker"], "nombre": o.get("nombre", o["ticker"]), "sector": o.get("sector", ""),
+            "acciones": acciones, "precio_medio": p, "precio_medio_eur": round(p_eur, 4), "coste_eur": importe,
+            "precio_max": p, "stop_pct": o.get("stop_pct", -8), "objetivo_pct": o.get("objetivo_pct", 15),
+            "trailing": bool(o.get("trailing", False)), "tp_tomado": False,
+            "fecha_compra": ahora_mad().date().isoformat(), "estrategia": o.get("estrategia", ""),
+            "tesis": o.get("tesis") or o.get("motivo", []), "prevision": o.get("prevision", ""),
+            "catalizador": o.get("catalizador", {}),
+        }
+        est["posiciones"].append(pos)
+    pos["precio_actual"] = p
+    niveles(pos)
+    return registrar(est, tipo="COMPRA", ticker=o["ticker"], nombre=pos["nombre"], acciones=acciones,
+                     precio=p, precio_eur=round(p_eur, 4), eurusd=fx, importe=importe,
+                     precio_tipo=tipo_precio, estrategia=o.get("estrategia", ""), motivo=o.get("motivo", []))
+
+
+def vender(est, o, p, fx, tipo_precio, automatica=None):
+    pos = next((x for x in est["posiciones"] if x["ticker"] == o["ticker"]), None)
+    if not pos or not p:
+        return None
+    pedir = o.get("acciones", "todo")
+    if pedir == "todo":
+        acc = pos["acciones"]
+    elif pedir == "mitad":
+        acc = round(pos["acciones"] / 2, 4)
+    else:
+        acc = min(float(pedir), pos["acciones"])
     acc = round(acc, 4)
-    importe = round(acc * precio, 2)
-    resultado = round((precio - pos["precio_medio"]) * acc, 2)
-    est["efectivo"] = round(est["efectivo"] + importe, 2)
+    importe = r2(acc * p / fx)
+    coste = r2(acc * pos["precio_medio_eur"])
+    resultado = r2(importe - coste)
+    est["efectivo"] = r2(est["efectivo"] + importe)
     pos["acciones"] = round(pos["acciones"] - acc, 4)
-    pos["coste"] = round(pos["precio_medio"] * pos["acciones"], 2)
+    pos["coste_eur"] = r2(pos["precio_medio_eur"] * pos["acciones"])
     if pos["acciones"] <= 0.0001:
         est["posiciones"].remove(pos)
-    op = {
-        "id": nuevo_id(est), "tipo": "VENTA", "ticker": orden["ticker"],
-        "nombre": pos.get("nombre", orden["ticker"]), "acciones": acc, "precio": precio,
-        "importe": importe, "precio_tipo": tipo_precio,
-        "precio_compra": pos["precio_medio"], "resultado": resultado,
-        "resultado_pct": round((precio / pos["precio_medio"] - 1) * 100, 2),
-        "fecha": ahora.astimezone(MAD).strftime("%Y-%m-%d"),
-        "hora": ahora.astimezone(MAD).strftime("%H:%M"),
-        "estrategia": orden.get("estrategia", "Gestión del riesgo" if automatica else ""),
-        "motivo": orden.get("motivo", []), "automatica": automatica,
-        "fuente": "Yahoo Finance",
-    }
-    est["operaciones"].append(op)
-    return op
+    return registrar(est, tipo="VENTA", ticker=o["ticker"], nombre=pos["nombre"], acciones=acc, precio=p,
+                     precio_eur=round(p / fx, 4), eurusd=fx, importe=importe, precio_compra=pos["precio_medio"],
+                     resultado=resultado, resultado_pct=round(resultado / coste * 100, 2) if coste else 0,
+                     precio_tipo=tipo_precio, automatica=automatica,
+                     estrategia=o.get("estrategia", "Gestión del riesgo" if automatica else ""),
+                     motivo=o.get("motivo", []))
+
+
+def vigilar(est, pos, p, fx, tipo_precio, log):
+    """Stop-loss, objetivo y trailing: las ventas automáticas."""
+    pos["precio_max"] = max(pos.get("precio_max", p), p)
+    niveles(pos)
+    var = (p / pos["precio_medio"] - 1) * 100
+    if p <= pos["stop_precio"]:
+        ganando = p >= pos["precio_medio"]
+        motivo = ([f"{pos['ticker']} toca mi stop de protección en {coma(pos['stop_precio'])} $.",
+                   f"Salgo con un {'+' if var >= 0 else ''}{coma(var, 1)} %: el stop subió para blindar lo ganado.",
+                   "Beneficio asegurado. Que lo disfrute el siguiente."] if ganando else
+                  [f"Salta mi stop-loss: {pos['ticker']} cae un {coma(abs(var), 1)} % desde mi compra.",
+                   "Mi regla de oro: una pérdida pequeña no se convierte en una grande.",
+                   "Acepto el error, vendo y libero el dinero para una idea mejor."])
+        op = vender(est, {"ticker": pos["ticker"], "acciones": "todo", "motivo": motivo}, p, fx, tipo_precio, "stop")
+        if op:
+            log.append(f"STOP {pos['ticker']} a {p}")
+        return
+    if not pos.get("tp_tomado") and p >= pos["objetivo_precio"]:
+        op = vender(est, {"ticker": pos["ticker"], "acciones": "mitad", "motivo": [
+            f"{pos['ticker']} alcanza mi objetivo (+{pos['objetivo_pct']} %): vendo la mitad y cobro.",
+            "La otra mitad sigue dentro por si la subida continúa.",
+            "Subo el stop a mi precio de entrada y lo hago dinámico: ya no puedo perder en esta idea.",
+        ]}, p, fx, tipo_precio, "objetivo")
+        if op:
+            pos["tp_tomado"] = True
+            pos["trailing"] = True
+            niveles(pos)
+            log.append(f"OBJETIVO {pos['ticker']} a {p}")
+
+
+def aplicar_ajustes(est, ords, log):
+    for a in ords.get("ajustes", []):
+        pos = next((x for x in est["posiciones"] if x["ticker"] == a.get("ticker")), None)
+        if not pos:
+            continue
+        for k in ("stop_pct", "objetivo_pct", "trailing", "tesis", "prevision", "catalizador"):
+            if k in a:
+                pos[k] = a[k]
+        if "stop_pct" in a:
+            pos["stop_precio"] = 0  # recalcular desde cero con el nuevo porcentaje
+        niveles(pos)
+        log.append(f"AJUSTE {pos['ticker']}")
+    ords["ajustes"] = []
+
+
+def ejecutar_ordenes(est, ords, vivo, fx, log):
+    restantes = []
+    hoy = ahora_mad().date()
+    for o in sorted(ords.get("pendientes", []), key=lambda x: 0 if x["tipo"] == "VENTA" else 1):
+        creada = dt.date.fromisoformat(o.get("creada", hoy.isoformat()))
+        if (hoy - creada).days > 5:
+            ords.setdefault("caducadas", []).append(o)
+            continue
+        p = precio(o["ticker"], vivo)
+        if p is None:
+            restantes.append(o)
+            continue
+        if o["tipo"] == "COMPRA" and o.get("limite") and p > float(o["limite"]):
+            restantes.append(o)  # orden limitada: espera a que el precio baje
+            continue
+        tipo = "mercado" if vivo else "último cierre"
+        op = comprar(est, o, p, fx, tipo) if o["tipo"] == "COMPRA" else vender(est, o, p, fx, tipo)
+        if op:
+            log.append(f"{op['tipo']} {op['ticker']} {op['acciones']} a {p}")
+    ords["pendientes"] = restantes
+
+
+def valor_total(est, fx):
+    return r2(est["efectivo"] + sum(p["acciones"] * p["precio_actual"] / fx for p in est["posiciones"]))
+
+
+def actualizar_series(est):
+    pre = cargar(PRE, {}) or {}
+    tickers = {p["ticker"] for p in est["posiciones"]} | {v["ticker"] for v in est.get("vigilancia", [])} | {INDICE}
+    for t in tickers:
+        try:
+            h = yf.Ticker(t).history(period="3mo", interval="1d", auto_adjust=False).dropna(subset=["Close"])
+            pre[t] = [[i.date().isoformat(), round(float(c), 2)] for i, c in zip(h.index, h["Close"])]
+        except Exception:
+            pass
+    pre = {k: v for k, v in pre.items() if k in tickers}
+    guardar(PRE, pre)
 
 
 def main():
     modo = (sys.argv[1] if len(sys.argv) > 1 else "cierre").strip().lower()
-    est = cargar(EST)
-    ords = cargar(ORD)
-    ahora = dt.datetime.now(dt.timezone.utc)
+    est, ords = cargar(EST), cargar(ORD)
+    ords.setdefault("pendientes", []); ords.setdefault("ajustes", [])
     log = []
+    abierto = modo == "hora" and mercado_abierto()
+    vivo = abierto
+    if modo == "hora" and not abierto:
+        print("Wall Street cerrado: nada que hacer.")
+        return
 
-    # 1) Ejecutar órdenes pendientes
-    ejecutar = modo == "forzar" or (modo == "apertura" and mercado_abierto_hoy())
-    if modo == "apertura" and not ejecutar:
-        log.append("Mercado cerrado hoy: las órdenes siguen pendientes.")
-    if ejecutar and ords.get("pendientes"):
-        restantes = []
-        # primero ventas (liberan efectivo), luego compras
-        for orden in sorted(ords["pendientes"], key=lambda o: 0 if o["tipo"] == "VENTA" else 1):
-            if modo == "forzar":
-                precio, _ = ultimo_cierre(orden["ticker"])
-                tipo_precio = "último cierre"
-            else:
-                precio, _ = precio_vivo(orden["ticker"])
-                tipo_precio = "mercado (apertura)"
-            if precio is None:
-                restantes.append(orden)
-                log.append(f"Sin precio para {orden['ticker']}: orden pendiente.")
-                continue
-            op = comprar(est, orden, precio, tipo_precio, ahora) if orden["tipo"] == "COMPRA" \
-                else vender(est, orden, precio, tipo_precio, ahora)
-            if op:
-                log.append(f"{op['tipo']} {op['ticker']} {op['acciones']} acc a {precio}")
-            else:
-                ords.setdefault("descartadas", []).append({**orden, "razon": "sin efectivo o sin posición"})
-        ords["pendientes"] = restantes
-        ords["ultima_ejecucion"] = ahora.astimezone(MAD).isoformat(timespec="minutes")
+    fx = precio(FX, vivo) or est.get("eurusd_actual") or 1.0
+    if not est["inicio"].get("eurusd"):
+        est["inicio"]["eurusd"] = round(fx, 4)
+    aplicar_ajustes(est, ords, log)
+    if modo in ("forzar",) or abierto:
+        ejecutar_ordenes(est, ords, vivo, fx, log)
 
-    # 2) Valorar posiciones al último precio
-    usar_vivo = modo == "apertura" and ejecutar
+    tipo = "mercado (revisión horaria)" if vivo else "cierre"
     for pos in list(est["posiciones"]):
-        precio, _ = precio_vivo(pos["ticker"]) if usar_vivo else ultimo_cierre(pos["ticker"])
-        if precio:
-            pos["precio_actual"] = precio
-        # 3) Stop-loss automático (solo con precios de cierre)
-        if modo in ("cierre", "forzar") and precio:
-            caida = (precio / pos["precio_medio"] - 1) * 100
-            if caida <= pos.get("stop_pct", -8):
-                op = vender(est, {
-                    "ticker": pos["ticker"], "acciones": "todo",
-                    "motivo": [
-                        f"Salta mi stop-loss: {pos['ticker']} cae un {abs(caida):.1f} % desde mi precio de compra.",
-                        "Mi regla de oro es que una pérdida pequeña no se convierta en una grande.",
-                        "Acepto el error, vendo y libero el dinero para una idea mejor.",
-                    ],
-                }, precio, "cierre (stop automático)", ahora, automatica=True)
-                if op:
-                    log.append(f"STOP {pos['ticker']} a {precio}")
+        p = precio(pos["ticker"], vivo)
+        if p:
+            pos["precio_actual"] = p
+            vigilar(est, pos, p, fx, tipo, log)
 
-    # 4) Índice de referencia e historial
-    sp, fecha_sp = (precio_vivo(INDICE)[0], dt.datetime.now(NY).date().isoformat()) if usar_vivo else ultimo_cierre(INDICE)
+    sp = precio(INDICE, vivo)
+    hoy = dt.datetime.now(NY).date().isoformat() if vivo else ultimo_cierre(INDICE)[1]
     if sp:
-        valor = round(valor_cartera(est), 2)
-        punto = {
-            "fecha": fecha_sp, "valor": valor, "sp500": round(sp, 2),
-            "sp500_1000": round(1000 * sp / est["inicio"]["sp500"], 2),
-            "efectivo": est["efectivo"],
-        }
-        est["historial"] = [h for h in est["historial"] if h["fecha"] != fecha_sp] + [punto]
-        est["historial"].sort(key=lambda h: h["fecha"])
-        est["sp500_actual"] = round(sp, 2)
+        ini = est["inicio"]
+        bench = r2(ini["capital"] * (sp / fx) / (ini["sp500"] / ini["eurusd"]))
+        valor = valor_total(est, fx)
+        punto = {"fecha": hoy, "valor": valor, "benchmark": bench, "sp500": r2(sp), "eurusd": round(fx, 4),
+                 "efectivo": est["efectivo"]}
+        est["historial"] = sorted([h for h in est["historial"] if h["fecha"] != hoy] + [punto], key=lambda h: h["fecha"])
+        intr = est.get("intradia") or {}
+        if intr.get("fecha") != hoy:
+            intr = {"fecha": hoy, "puntos": []}
+        hora = ahora_mad().strftime("%H:%M") if vivo else "cierre"
+        intr["puntos"] = [x for x in intr["puntos"] if x["hora"] != hora] + [{"hora": hora, "valor": valor, "benchmark": bench}]
+        est["intradia"] = intr
+        est["sp500_actual"], est["eurusd_actual"] = r2(sp), round(fx, 4)
 
-    est["actualizado"] = ahora.astimezone(MAD).isoformat(timespec="minutes")
+    if modo in ("cierre", "forzar"):
+        actualizar_series(est)
+
+    est["actualizado"] = ahora_mad().isoformat(timespec="minutes")
     est["ultimo_modo_robot"] = modo
+    if log:
+        ords["ultima_ejecucion"] = est["actualizado"]
     guardar(EST, est)
     guardar(ORD, ords)
     print("\n".join(log) or "Sin operaciones.")
-    print(f"Valor cartera: {valor_cartera(est):.2f} | efectivo {est['efectivo']}")
+    print(f"Valor: {valor_total(est, fx)} € | efectivo {est['efectivo']} € | EURUSD {fx}")
 
 
 if __name__ == "__main__":

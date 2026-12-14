@@ -2,15 +2,15 @@ name: Little Warren · robot de precios
 
 on:
   schedule:
-    - cron: "45 14 * * 1-5"   # ~9:45 Nueva York: ejecuta las órdenes en la apertura
-    - cron: "30 21 * * 1-5"   # tras el cierre de Wall Street: valora y aplica stops
+    - cron: "45 14-20 * * 1-5"   # cada hora con Wall Street abierto: órdenes, stops y objetivos
+    - cron: "15 21 * * 1-5"      # tras el cierre: valoración final y gráficas
   push:
     paths:
       - "little-warren/data/forzar.txt"   # cambiar este archivo = ejecutar ya
   workflow_dispatch:
     inputs:
       modo:
-        description: "apertura | cierre | forzar"
+        description: "hora | cierre | forzar"
         default: "forzar"
 
 permissions:
@@ -33,7 +33,7 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then MODO="${{ inputs.modo }}";
           elif [ "${{ github.event_name }}" = "push" ]; then MODO="forzar";
-          elif [ "${{ github.event.schedule }}" = "45 14 * * 1-5" ]; then MODO="apertura";
+          elif [ "${{ github.event.schedule }}" = "45 14-20 * * 1-5" ]; then MODO="hora";
           else MODO="cierre"; fi
           echo "Modo: $MODO"
           python little-warren/robot/ejecutar.py "$MODO"

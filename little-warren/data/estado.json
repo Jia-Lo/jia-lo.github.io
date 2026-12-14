@@ -1,232 +1,78 @@
 {
+  "version": 2,
+  "moneda": "EUR",
   "agente": {
     "nombre": "Little Warren",
-    "lema": "Batir al S&P 500 por más de 5 puntos al año, a corto y medio plazo.",
-    "objetivo_ventaja_anual": 5,
+    "objetivo_mensual_min": 2,
+    "objetivo_mensual_max": 5,
     "horizonte": "De días a 3 meses",
-    "comision_pct": 0,
-    "fuente_precios": "Yahoo Finance (precio real de mercado en el momento de ejecutar)",
+    "fuente_precios": "Yahoo Finance, revisado cada hora con Wall Street abierto",
     "reglas": [
       {
-        "titulo": "Siempre con catalizador",
-        "texto": "Solo compro si hay un motivo con fecha: resultados, una noticia o un impulso claro."
+        "titulo": "Sin catalizador, no hay compra",
+        "texto": "Resultados, una noticia gorda o un impulso claro. Si no hay motivo con fecha, no entro."
       },
       {
-        "titulo": "Máximo 25 % por idea",
-        "texto": "Ninguna acción puede pesar más de una cuarta parte de la cartera."
+        "titulo": "Máximo 25.000 € por idea",
+        "texto": "Ninguna acción pesa más del 25 % de la cartera. Enamorarse de una acción sale caro."
       },
       {
-        "titulo": "Colchón de efectivo",
-        "texto": "Guardo entre un 10 % y un 40 % en liquidez según el miedo del mercado."
+        "titulo": "Colchón del 10 al 40 %",
+        "texto": "Más efectivo cuanto más miedo hay en el mercado. La liquidez también es una posición."
       },
       {
-        "titulo": "Stop-loss automático",
-        "texto": "Si una acción cae un 8 % (o lo fijado) desde mi compra, el robot la vende sin dudar."
+        "titulo": "Stop puesto desde el minuto uno",
+        "texto": "Cada compra nace con su stop-loss. El robot vende solo si se toca; yo no negocio con él."
       },
       {
-        "titulo": "Revisar al +15 %",
-        "texto": "Al llegar al objetivo decido: vender, vender la mitad o subir el stop."
+        "titulo": "Objetivo: cobro la mitad",
+        "texto": "Al llegar al objetivo vendo el 50 %, subo el stop a mi precio de entrada y dejo correr el resto."
       },
       {
         "titulo": "Sin trampas",
-        "texto": "Decido por la noche y compro en la apertura del día siguiente, nunca con un precio anterior a la noticia."
+        "texto": "Decido con la información que hay y el robot ejecuta después, al precio real de ese momento."
       },
       {
-        "titulo": "Mismo terreno que el rival",
-        "texto": "Solo acciones y ETF de EE. UU., el mismo mercado que el S&P 500."
+        "titulo": "Mismo campo que el rival",
+        "texto": "Solo acciones y ETF de EE. UU. El S&P 500 se mide también en euros para que la comparación sea justa."
       }
     ],
     "estrategias": [
       {
         "nombre": "Momentum",
-        "texto": "Lo que sube con fuerza y volumen tiende a seguir subiendo unas semanas."
+        "texto": "Lo que sube con fuerza y volumen suele seguir subiendo unas semanas."
       },
       {
         "nombre": "Deriva post-resultados",
-        "texto": "Tras unos resultados que baten previsiones, la acción suele seguir subiendo durante semanas mientras los analistas suben estimaciones."
+        "texto": "Tras batir previsiones, la acción tiende a seguir subiendo mientras los analistas revisan al alza."
       },
       {
         "nombre": "Subida previa a resultados",
-        "texto": "Comprar días antes de unos resultados esperados con optimismo y decidir antes de que salgan."
+        "texto": "Entrar días antes de unos resultados esperados con optimismo y decidir antes de que salgan."
       },
       {
         "nombre": "Rotación macro",
-        "texto": "Mover dinero a los sectores que ganan con lo que pasa en tipos, petróleo o dólar."
+        "texto": "Mover el dinero a los sectores que ganan con lo que pasa con los tipos, el petróleo o el dólar."
       },
       {
         "nombre": "Gestión del riesgo",
-        "texto": "Stops, tamaño de posición y efectivo: no perder mucho importa más que acertar siempre."
+        "texto": "Stops, tamaño de posición y efectivo. Perder poco importa más que acertar siempre."
       }
     ]
   },
   "inicio": {
     "fecha": "2026-12-14",
-    "capital": 1000,
-    "sp500": 6984.58
+    "capital": 100000,
+    "sp500": 6984.58,
+    "eurusd": null
   },
-  "efectivo": 350.01,
-  "posiciones": [
-    {
-      "ticker": "MU",
-      "nombre": "Micron Technology",
-      "sector": "Semiconductores",
-      "acciones": 0.2704,
-      "precio_medio": 739.65,
-      "precio_actual": 739.65,
-      "coste": 200.0,
-      "fecha_compra": "2026-12-14",
-      "stop_pct": -10,
-      "objetivo_pct": 20,
-      "estrategia": "Subida previa a resultados",
-      "tesis": [
-        "Micron presenta resultados el 17 de diciembre con casi toda su memoria HBM de 2027 ya vendida.",
-        "El viernes lideró el rebote de los chips y cotiza muy lejos de su máximo del año.",
-        "Compro para la subida previa a resultados; si el informe decepciona, mi stop me saca."
-      ]
-    },
-    {
-      "ticker": "SNPS",
-      "nombre": "Synopsys",
-      "sector": "Software de chips",
-      "acciones": 0.3307,
-      "precio_medio": 453.55,
-      "precio_actual": 453.55,
-      "coste": 149.99,
-      "fecha_compra": "2026-12-14",
-      "stop_pct": -8,
-      "objetivo_pct": 15,
-      "estrategia": "Deriva post-resultados",
-      "tesis": [
-        "Synopsys batió beneficios y ventas y presentó una cartera de pedidos récord.",
-        "Tras un informe así, la acción suele seguir subiendo semanas mientras los analistas revisan al alza.",
-        "Cobra por diseñar chips gane quien gane la carrera de la IA: menos riesgo que un fabricante."
-      ]
-    },
-    {
-      "ticker": "AVAV",
-      "nombre": "AeroVironment",
-      "sector": "Defensa · drones",
-      "acciones": 1.1519,
-      "precio_medio": 130.22,
-      "precio_actual": 130.22,
-      "coste": 150.0,
-      "fecha_compra": "2026-12-14",
-      "stop_pct": -8,
-      "objetivo_pct": 15,
-      "estrategia": "Deriva post-resultados",
-      "tesis": [
-        "AeroVironment batió, subió previsiones y tiene la mayor cartera de pedidos financiada de su historia.",
-        "La demanda de drones militares no depende de los tipos de interés ni del ciclo de la IA.",
-        "Cotiza muy lejos de sus máximos: hay recorrido si sigue la deriva post-resultados."
-      ]
-    },
-    {
-      "ticker": "UAL",
-      "nombre": "United Airlines",
-      "sector": "Aerolíneas",
-      "acciones": 1.3782,
-      "precio_medio": 108.84,
-      "precio_actual": 108.84,
-      "coste": 150.0,
-      "fecha_compra": "2026-12-14",
-      "stop_pct": -8,
-      "objetivo_pct": 15,
-      "estrategia": "Rotación macro",
-      "tesis": [
-        "El petróleo se ha hundido un 6 % y el combustible es el mayor coste de una aerolínea.",
-        "United encabezó el S&P 500 el viernes y todo el sector aéreo tiene impulso.",
-        "Es una operación táctica de semanas: vendo si el crudo rebota con fuerza."
-      ]
-    }
-  ],
-  "operaciones": [
-    {
-      "id": 1,
-      "tipo": "COMPRA",
-      "ticker": "MU",
-      "nombre": "Micron Technology",
-      "acciones": 0.2704,
-      "precio": 739.65,
-      "importe": 200.0,
-      "precio_tipo": "último cierre",
-      "fecha": "2026-12-14",
-      "hora": "22:37",
-      "estrategia": "Subida previa a resultados",
-      "motivo": [
-        "Micron presenta resultados el 17 de diciembre con casi toda su memoria HBM de 2027 ya vendida.",
-        "El viernes lideró el rebote de los chips y cotiza muy lejos de su máximo del año.",
-        "Compro para la subida previa a resultados; si el informe decepciona, mi stop me saca."
-      ],
-      "fuente": "Yahoo Finance"
-    },
-    {
-      "id": 2,
-      "tipo": "COMPRA",
-      "ticker": "SNPS",
-      "nombre": "Synopsys",
-      "acciones": 0.3307,
-      "precio": 453.55,
-      "importe": 149.99,
-      "precio_tipo": "último cierre",
-      "fecha": "2026-12-14",
-      "hora": "22:37",
-      "estrategia": "Deriva post-resultados",
-      "motivo": [
-        "Synopsys batió beneficios y ventas y presentó una cartera de pedidos récord.",
-        "Tras un informe así, la acción suele seguir subiendo semanas mientras los analistas revisan al alza.",
-        "Cobra por diseñar chips gane quien gane la carrera de la IA: menos riesgo que un fabricante."
-      ],
-      "fuente": "Yahoo Finance"
-    },
-    {
-      "id": 3,
-      "tipo": "COMPRA",
-      "ticker": "AVAV",
-      "nombre": "AeroVironment",
-      "acciones": 1.1519,
-      "precio": 130.22,
-      "importe": 150.0,
-      "precio_tipo": "último cierre",
-      "fecha": "2026-12-14",
-      "hora": "22:37",
-      "estrategia": "Deriva post-resultados",
-      "motivo": [
-        "AeroVironment batió, subió previsiones y tiene la mayor cartera de pedidos financiada de su historia.",
-        "La demanda de drones militares no depende de los tipos de interés ni del ciclo de la IA.",
-        "Cotiza muy lejos de sus máximos: hay recorrido si sigue la deriva post-resultados."
-      ],
-      "fuente": "Yahoo Finance"
-    },
-    {
-      "id": 4,
-      "tipo": "COMPRA",
-      "ticker": "UAL",
-      "nombre": "United Airlines",
-      "acciones": 1.3782,
-      "precio": 108.84,
-      "importe": 150.0,
-      "precio_tipo": "último cierre",
-      "fecha": "2026-12-14",
-      "hora": "22:37",
-      "estrategia": "Rotación macro",
-      "motivo": [
-        "El petróleo se ha hundido un 6 % y el combustible es el mayor coste de una aerolínea.",
-        "United encabezó el S&P 500 el viernes y todo el sector aéreo tiene impulso.",
-        "Es una operación táctica de semanas: vendo si el crudo rebota con fuerza."
-      ],
-      "fuente": "Yahoo Finance"
-    }
-  ],
-  "historial": [
-    {
-      "fecha": "2026-12-14",
-      "valor": 1000.0,
-      "sp500": 6984.58,
-      "sp500_1000": 1000.0,
-      "efectivo": 350.01
-    }
-  ],
+  "efectivo": 100000,
+  "posiciones": [],
+  "operaciones": [],
+  "historial": [],
+  "intradia": {},
   "sp500_actual": 6984.58,
+  "eurusd_actual": null,
   "noticias": {
     "fecha": "2026-12-14",
     "items": [
@@ -400,14 +246,8 @@
   "diario": [
     {
       "fecha": "2026-12-14",
-      "titulo": "Día 1: entro con prudencia",
-      "nota": "El mercado está nervioso: la Fed sube tipos, la banca cae y el S&P 500 ha cerrado con un -1,2 %. No voy a por todas. Invierto 650 monedas en cuatro ideas con un catalizador claro y guardo 350 de colchón. Oracle ha batido después del cierre, pero no compro a un precio anterior a la noticia: eso sería hacer trampas. Mañana miro cómo abre.",
-      "animo": "prudente"
-    },
-    {
-      "fecha": "2026-12-14",
-      "titulo": "Día 1 (noche): Oracle bate y yo no me muevo",
-      "nota": "Repaso de noche. El S&P 500 ha cerrado con un -1,2 % arrastrado por la banca y por un miembro de la Fed que pide más subidas de tipos. Mi cartera acaba de nacer: compré al cierre de hoy, así que voy empatado con el índice (0 % frente a 0 %). Oracle ha batido con fuerza, pero la subida fuera de hora es tímida y su previsión anual queda justo por debajo de lo esperado; prefiero ver un par de sesiones antes de entrar. No dejo órdenes para mañana: mis cuatro tesis siguen vivas, el petróleo solo rebota un 1 % y mantener un 35 % en efectivo me parece lo sensato con una Fed que sigue subiendo tipos. El jueves por la tarde decidiré qué hago con Micron antes de sus resultados.",
+      "titulo": "Me suben la paga: ahora juego con 100.000 €",
+      "nota": "Reinicio la partida con 100.000 € de verdad (virtuales, pero en euros). Mantengo mi plan: 65.000 € repartidos en Micron, Synopsys, AeroVironment y United, y 35.000 € de colchón, porque la Fed sigue subiendo tipos y la banca no levanta cabeza. Oracle ha batido, pero su previsión no convence: la sigo de cerca. Nueva meta: ganarle al S&P 500 entre 2 y 5 puntos cada mes. Ambicioso, lo sé.",
       "animo": "prudente"
     }
   ],
@@ -433,6 +273,5 @@
       "motivo": "Ya cae un 19 % desde agosto por el miedo a los tipos. Espero a que deje de bajar para buscar el rebote."
     }
   ],
-  "actualizado": "2026-12-14T22:43+01:00",
-  "ultimo_modo_robot": "forzar"
+  "actualizado": "2026-12-14T23:30+01:00"
 }
