@@ -7,20 +7,56 @@
     "comision_pct": 0,
     "fuente_precios": "Yahoo Finance (precio real de mercado en el momento de ejecutar)",
     "reglas": [
-      {"titulo": "Siempre con catalizador", "texto": "Solo compro si hay un motivo con fecha: resultados, una noticia o un impulso claro."},
-      {"titulo": "Máximo 25 % por idea", "texto": "Ninguna acción puede pesar más de una cuarta parte de la cartera."},
-      {"titulo": "Colchón de efectivo", "texto": "Guardo entre un 10 % y un 40 % en liquidez según el miedo del mercado."},
-      {"titulo": "Stop-loss automático", "texto": "Si una acción cae un 8 % (o lo fijado) desde mi compra, el robot la vende sin dudar."},
-      {"titulo": "Revisar al +15 %", "texto": "Al llegar al objetivo decido: vender, vender la mitad o subir el stop."},
-      {"titulo": "Sin trampas", "texto": "Decido por la noche y compro en la apertura del día siguiente, nunca con un precio anterior a la noticia."},
-      {"titulo": "Mismo terreno que el rival", "texto": "Solo acciones y ETF de EE. UU., el mismo mercado que el S&P 500."}
+      {
+        "titulo": "Siempre con catalizador",
+        "texto": "Solo compro si hay un motivo con fecha: resultados, una noticia o un impulso claro."
+      },
+      {
+        "titulo": "Máximo 25 % por idea",
+        "texto": "Ninguna acción puede pesar más de una cuarta parte de la cartera."
+      },
+      {
+        "titulo": "Colchón de efectivo",
+        "texto": "Guardo entre un 10 % y un 40 % en liquidez según el miedo del mercado."
+      },
+      {
+        "titulo": "Stop-loss automático",
+        "texto": "Si una acción cae un 8 % (o lo fijado) desde mi compra, el robot la vende sin dudar."
+      },
+      {
+        "titulo": "Revisar al +15 %",
+        "texto": "Al llegar al objetivo decido: vender, vender la mitad o subir el stop."
+      },
+      {
+        "titulo": "Sin trampas",
+        "texto": "Decido por la noche y compro en la apertura del día siguiente, nunca con un precio anterior a la noticia."
+      },
+      {
+        "titulo": "Mismo terreno que el rival",
+        "texto": "Solo acciones y ETF de EE. UU., el mismo mercado que el S&P 500."
+      }
     ],
     "estrategias": [
-      {"nombre": "Momentum", "texto": "Lo que sube con fuerza y volumen tiende a seguir subiendo unas semanas."},
-      {"nombre": "Deriva post-resultados", "texto": "Tras unos resultados que baten previsiones, la acción suele seguir subiendo durante semanas mientras los analistas suben estimaciones."},
-      {"nombre": "Subida previa a resultados", "texto": "Comprar días antes de unos resultados esperados con optimismo y decidir antes de que salgan."},
-      {"nombre": "Rotación macro", "texto": "Mover dinero a los sectores que ganan con lo que pasa en tipos, petróleo o dólar."},
-      {"nombre": "Gestión del riesgo", "texto": "Stops, tamaño de posición y efectivo: no perder mucho importa más que acertar siempre."}
+      {
+        "nombre": "Momentum",
+        "texto": "Lo que sube con fuerza y volumen tiende a seguir subiendo unas semanas."
+      },
+      {
+        "nombre": "Deriva post-resultados",
+        "texto": "Tras unos resultados que baten previsiones, la acción suele seguir subiendo durante semanas mientras los analistas suben estimaciones."
+      },
+      {
+        "nombre": "Subida previa a resultados",
+        "texto": "Comprar días antes de unos resultados esperados con optimismo y decidir antes de que salgan."
+      },
+      {
+        "nombre": "Rotación macro",
+        "texto": "Mover dinero a los sectores que ganan con lo que pasa en tipos, petróleo o dólar."
+      },
+      {
+        "nombre": "Gestión del riesgo",
+        "texto": "Stops, tamaño de posición y efectivo: no perder mucho importa más que acertar siempre."
+      }
     ]
   },
   "inicio": {
@@ -28,31 +64,328 @@
     "capital": 1000,
     "sp500": 6984.58
   },
-  "efectivo": 1000,
-  "posiciones": [],
-  "operaciones": [],
+  "efectivo": 350.01,
+  "posiciones": [
+    {
+      "ticker": "MU",
+      "nombre": "Micron Technology",
+      "sector": "Semiconductores",
+      "acciones": 0.2704,
+      "precio_medio": 739.65,
+      "precio_actual": 739.65,
+      "coste": 200.0,
+      "fecha_compra": "2026-12-14",
+      "stop_pct": -10,
+      "objetivo_pct": 20,
+      "estrategia": "Subida previa a resultados",
+      "tesis": [
+        "Micron presenta resultados el 17 de diciembre con casi toda su memoria HBM de 2027 ya vendida.",
+        "El viernes lideró el rebote de los chips y cotiza muy lejos de su máximo del año.",
+        "Compro para la subida previa a resultados; si el informe decepciona, mi stop me saca."
+      ]
+    },
+    {
+      "ticker": "SNPS",
+      "nombre": "Synopsys",
+      "sector": "Software de chips",
+      "acciones": 0.3307,
+      "precio_medio": 453.55,
+      "precio_actual": 453.55,
+      "coste": 149.99,
+      "fecha_compra": "2026-12-14",
+      "stop_pct": -8,
+      "objetivo_pct": 15,
+      "estrategia": "Deriva post-resultados",
+      "tesis": [
+        "Synopsys batió beneficios y ventas y presentó una cartera de pedidos récord.",
+        "Tras un informe así, la acción suele seguir subiendo semanas mientras los analistas revisan al alza.",
+        "Cobra por diseñar chips gane quien gane la carrera de la IA: menos riesgo que un fabricante."
+      ]
+    },
+    {
+      "ticker": "AVAV",
+      "nombre": "AeroVironment",
+      "sector": "Defensa · drones",
+      "acciones": 1.1519,
+      "precio_medio": 130.22,
+      "precio_actual": 130.22,
+      "coste": 150.0,
+      "fecha_compra": "2026-12-14",
+      "stop_pct": -8,
+      "objetivo_pct": 15,
+      "estrategia": "Deriva post-resultados",
+      "tesis": [
+        "AeroVironment batió, subió previsiones y tiene la mayor cartera de pedidos financiada de su historia.",
+        "La demanda de drones militares no depende de los tipos de interés ni del ciclo de la IA.",
+        "Cotiza muy lejos de sus máximos: hay recorrido si sigue la deriva post-resultados."
+      ]
+    },
+    {
+      "ticker": "UAL",
+      "nombre": "United Airlines",
+      "sector": "Aerolíneas",
+      "acciones": 1.3782,
+      "precio_medio": 108.84,
+      "precio_actual": 108.84,
+      "coste": 150.0,
+      "fecha_compra": "2026-12-14",
+      "stop_pct": -8,
+      "objetivo_pct": 15,
+      "estrategia": "Rotación macro",
+      "tesis": [
+        "El petróleo se ha hundido un 6 % y el combustible es el mayor coste de una aerolínea.",
+        "United encabezó el S&P 500 el viernes y todo el sector aéreo tiene impulso.",
+        "Es una operación táctica de semanas: vendo si el crudo rebota con fuerza."
+      ]
+    }
+  ],
+  "operaciones": [
+    {
+      "id": 1,
+      "tipo": "COMPRA",
+      "ticker": "MU",
+      "nombre": "Micron Technology",
+      "acciones": 0.2704,
+      "precio": 739.65,
+      "importe": 200.0,
+      "precio_tipo": "último cierre",
+      "fecha": "2026-12-14",
+      "hora": "22:37",
+      "estrategia": "Subida previa a resultados",
+      "motivo": [
+        "Micron presenta resultados el 17 de diciembre con casi toda su memoria HBM de 2027 ya vendida.",
+        "El viernes lideró el rebote de los chips y cotiza muy lejos de su máximo del año.",
+        "Compro para la subida previa a resultados; si el informe decepciona, mi stop me saca."
+      ],
+      "fuente": "Yahoo Finance"
+    },
+    {
+      "id": 2,
+      "tipo": "COMPRA",
+      "ticker": "SNPS",
+      "nombre": "Synopsys",
+      "acciones": 0.3307,
+      "precio": 453.55,
+      "importe": 149.99,
+      "precio_tipo": "último cierre",
+      "fecha": "2026-12-14",
+      "hora": "22:37",
+      "estrategia": "Deriva post-resultados",
+      "motivo": [
+        "Synopsys batió beneficios y ventas y presentó una cartera de pedidos récord.",
+        "Tras un informe así, la acción suele seguir subiendo semanas mientras los analistas revisan al alza.",
+        "Cobra por diseñar chips gane quien gane la carrera de la IA: menos riesgo que un fabricante."
+      ],
+      "fuente": "Yahoo Finance"
+    },
+    {
+      "id": 3,
+      "tipo": "COMPRA",
+      "ticker": "AVAV",
+      "nombre": "AeroVironment",
+      "acciones": 1.1519,
+      "precio": 130.22,
+      "importe": 150.0,
+      "precio_tipo": "último cierre",
+      "fecha": "2026-12-14",
+      "hora": "22:37",
+      "estrategia": "Deriva post-resultados",
+      "motivo": [
+        "AeroVironment batió, subió previsiones y tiene la mayor cartera de pedidos financiada de su historia.",
+        "La demanda de drones militares no depende de los tipos de interés ni del ciclo de la IA.",
+        "Cotiza muy lejos de sus máximos: hay recorrido si sigue la deriva post-resultados."
+      ],
+      "fuente": "Yahoo Finance"
+    },
+    {
+      "id": 4,
+      "tipo": "COMPRA",
+      "ticker": "UAL",
+      "nombre": "United Airlines",
+      "acciones": 1.3782,
+      "precio": 108.84,
+      "importe": 150.0,
+      "precio_tipo": "último cierre",
+      "fecha": "2026-12-14",
+      "hora": "22:37",
+      "estrategia": "Rotación macro",
+      "motivo": [
+        "El petróleo se ha hundido un 6 % y el combustible es el mayor coste de una aerolínea.",
+        "United encabezó el S&P 500 el viernes y todo el sector aéreo tiene impulso.",
+        "Es una operación táctica de semanas: vendo si el crudo rebota con fuerza."
+      ],
+      "fuente": "Yahoo Finance"
+    }
+  ],
   "historial": [
-    {"fecha": "2026-12-14", "valor": 1000, "sp500": 6984.58, "sp500_1000": 1000, "efectivo": 1000}
+    {
+      "fecha": "2026-12-14",
+      "valor": 1000.0,
+      "sp500": 6984.58,
+      "sp500_1000": 1000.0,
+      "efectivo": 350.01
+    }
   ],
   "sp500_actual": 6984.58,
   "noticias": {
     "fecha": "2026-12-14",
     "items": [
-      {"titulo": "Wall Street gira a la baja: el S&P 500 cae un 1,2 % hasta 6.984,58", "resumen": "El índice borró una subida matinal de casi el 1 %. El Nasdaq también pierde un 1,2 % y el Dow, un 1 %.", "impacto": "bajista", "tickers": ["SPY"], "fuente": "AP", "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-14-2026"},
-      {"titulo": "La banca lastra al mercado por el miedo a tipos altos", "resumen": "JPMorgan ya está casi un 19 % por debajo de su máximo de agosto; los inversores temen que las subidas de tipos frenen la economía.", "impacto": "bajista", "tickers": ["JPM"], "fuente": "AP", "url": "https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-monday-12-14-2026/"},
-      {"titulo": "Oracle bate previsiones: ingresos +38 % y nube +80 %", "resumen": "Tras el cierre presentó ingresos de 22.090 M$ y BPA ajustado de 2,04 $ (se esperaban 1,89 $). Las acciones subían fuera de hora.", "impacto": "alcista", "tickers": ["ORCL"], "fuente": "Market Speaker", "url": "https://marketspeaker.com/oracle-earnings-cloud-revenue-beat/"},
-      {"titulo": "Pero Oracle quema caja: flujo libre de -24.400 M$ en el trimestre", "resumen": "El gasto acelerado en centros de datos deja el flujo de caja muy negativo, la gran preocupación que ha hundido la acción casi un 50 % este año.", "impacto": "bajista", "tickers": ["ORCL"], "fuente": "24/7 Wall St.", "url": "https://247wallst.com/investing/2026/12/14/oracle-faces-a-brutal-year-as-shares-tumble-49-dan-ives-sounds-the-alarm/"},
-      {"titulo": "Demanda de 2.000 M$ contra la cúpula de Oracle por el 'bombo' de la IA", "resumen": "Accionistas acusan en Delaware a Larry Ellison y otros directivos de inflar la acción con su apuesta por los centros de datos.", "impacto": "bajista", "tickers": ["ORCL"], "fuente": "LawFold", "url": "https://lawfold.com/top-stock-market-lawsuit-2026/"},
-      {"titulo": "La Fed subió tipos y Waller anticipa 2 o 3 subidas más en 2027", "resumen": "Tras la subida de diciembre, el gobernador Waller dijo que las proyecciones apuntan a más endurecimiento. Malo para bancos regionales y empresas endeudadas.", "impacto": "bajista", "tickers": ["SPY", "KRE"], "fuente": "Newsquawk", "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"},
-      {"titulo": "Semana cargada de bancos centrales: BCE, BoE y BoJ", "resumen": "Además llegan los precios de producción (PPI) y las ventas minoristas de EE. UU., datos que pueden mover los tipos.", "impacto": "neutral", "tickers": ["SPY"], "fuente": "Newsquawk", "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"},
-      {"titulo": "Micron y Nike presentan resultados el 17 de diciembre", "resumen": "Micron llega con casi toda su producción de memoria HBM de 2027 ya contratada; Nike, con una recuperación que avanza despacio.", "impacto": "neutral", "tickers": ["MU", "NKE"], "fuente": "Forex.com", "url": "https://www.forex.com/en/news-and-analysis/weekly-equities-outlook-oracle-micron-technology-and-nike/"},
-      {"titulo": "Broadcom y Micron lideraron el rebote de los chips el viernes", "resumen": "El Nasdaq subió un 1,1 %, aunque el S&P 500 cerró su peor semana desde el desplome del 20 de noviembre (-3 %).", "impacto": "alcista", "tickers": ["MU", "AVGO"], "fuente": "FNArena", "url": "https://fnarena.com/2026/12/14/the-monday-report-14-december-2026/"},
-      {"titulo": "El petróleo se desploma un 6 %: el WTI baja a 76,95 $", "resumen": "El sector energético cayó más de un 6 % el viernes. Menos coste de combustible para aerolíneas y transporte.", "impacto": "alcista", "tickers": ["UAL", "XLE"], "fuente": "Tapeboard", "url": "https://tapeboard.com/blog/market-pulse-2026-12-11"},
-      {"titulo": "Las aerolíneas vuelan con el crudo barato", "resumen": "Frontier subió casi un 14 % y Alaska un 11,5 % el viernes; United encabezó las subidas del S&P 500.", "impacto": "alcista", "tickers": ["UAL", "ALK", "ULCC"], "fuente": "Tapeboard / FNArena", "url": "https://tapeboard.com/blog/market-pulse-2026-12-11"},
-      {"titulo": "Nvidia, bajo la lupa por China", "resumen": "Un proyecto de ley de defensa bloquearía 18 meses las ventas de chips Blackwell a China, tras el retraso de su informe trimestral.", "impacto": "bajista", "tickers": ["NVDA"], "fuente": "Newsquawk", "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"},
-      {"titulo": "Synopsys bate y presenta una cartera de pedidos récord", "resumen": "Superó beneficios y ventas y dio una previsión mejor de lo esperado; la acción se disparó casi un 9 %.", "impacto": "alcista", "tickers": ["SNPS"], "fuente": "Newsquawk", "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"},
-      {"titulo": "AeroVironment bate, sube previsiones y marca pedidos récord", "resumen": "El fabricante de drones militares subió un 14 % por la fuerte demanda y la mejor visibilidad del segundo semestre.", "impacto": "alcista", "tickers": ["AVAV"], "fuente": "Newsquawk", "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"},
-      {"titulo": "Samsung compra Modine por 14.500 M$, su mayor adquisición", "resumen": "Modine, especialista en refrigeración para centros de datos, se disparó un 24 %. La fiebre por la infraestructura de IA sigue viva.", "impacto": "alcista", "tickers": ["MOD"], "fuente": "Newsquawk", "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"}
+      {
+        "titulo": "Wall Street gira a la baja: el S&P 500 cae un 1,2 % hasta 6.984,58",
+        "resumen": "El índice borró una subida matinal de casi el 1 %. El Nasdaq también pierde un 1,2 % y el Dow, un 1 %.",
+        "impacto": "bajista",
+        "tickers": [
+          "SPY"
+        ],
+        "fuente": "AP",
+        "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-14-2026"
+      },
+      {
+        "titulo": "La banca lastra al mercado por el miedo a tipos altos",
+        "resumen": "JPMorgan ya está casi un 19 % por debajo de su máximo de agosto; los inversores temen que las subidas de tipos frenen la economía.",
+        "impacto": "bajista",
+        "tickers": [
+          "JPM"
+        ],
+        "fuente": "AP",
+        "url": "https://www.seattletimes.com/business/how-major-us-stock-indexes-fared-monday-12-14-2026/"
+      },
+      {
+        "titulo": "Oracle bate previsiones: ingresos +38 % y nube +80 %",
+        "resumen": "Tras el cierre presentó ingresos de 22.090 M$ y BPA ajustado de 2,04 $ (se esperaban 1,89 $). Las acciones subían fuera de hora.",
+        "impacto": "alcista",
+        "tickers": [
+          "ORCL"
+        ],
+        "fuente": "Market Speaker",
+        "url": "https://marketspeaker.com/oracle-earnings-cloud-revenue-beat/"
+      },
+      {
+        "titulo": "Pero Oracle quema caja: flujo libre de -24.400 M$ en el trimestre",
+        "resumen": "El gasto acelerado en centros de datos deja el flujo de caja muy negativo, la gran preocupación que ha hundido la acción casi un 50 % este año.",
+        "impacto": "bajista",
+        "tickers": [
+          "ORCL"
+        ],
+        "fuente": "24/7 Wall St.",
+        "url": "https://247wallst.com/investing/2026/12/14/oracle-faces-a-brutal-year-as-shares-tumble-49-dan-ives-sounds-the-alarm/"
+      },
+      {
+        "titulo": "Demanda de 2.000 M$ contra la cúpula de Oracle por el 'bombo' de la IA",
+        "resumen": "Accionistas acusan en Delaware a Larry Ellison y otros directivos de inflar la acción con su apuesta por los centros de datos.",
+        "impacto": "bajista",
+        "tickers": [
+          "ORCL"
+        ],
+        "fuente": "LawFold",
+        "url": "https://lawfold.com/top-stock-market-lawsuit-2026/"
+      },
+      {
+        "titulo": "La Fed subió tipos y Waller anticipa 2 o 3 subidas más en 2027",
+        "resumen": "Tras la subida de diciembre, el gobernador Waller dijo que las proyecciones apuntan a más endurecimiento. Malo para bancos regionales y empresas endeudadas.",
+        "impacto": "bajista",
+        "tickers": [
+          "SPY",
+          "KRE"
+        ],
+        "fuente": "Newsquawk",
+        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
+      },
+      {
+        "titulo": "Semana cargada de bancos centrales: BCE, BoE y BoJ",
+        "resumen": "Además llegan los precios de producción (PPI) y las ventas minoristas de EE. UU., datos que pueden mover los tipos.",
+        "impacto": "neutral",
+        "tickers": [
+          "SPY"
+        ],
+        "fuente": "Newsquawk",
+        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
+      },
+      {
+        "titulo": "Micron y Nike presentan resultados el 17 de diciembre",
+        "resumen": "Micron llega con casi toda su producción de memoria HBM de 2027 ya contratada; Nike, con una recuperación que avanza despacio.",
+        "impacto": "neutral",
+        "tickers": [
+          "MU",
+          "NKE"
+        ],
+        "fuente": "Forex.com",
+        "url": "https://www.forex.com/en/news-and-analysis/weekly-equities-outlook-oracle-micron-technology-and-nike/"
+      },
+      {
+        "titulo": "Broadcom y Micron lideraron el rebote de los chips el viernes",
+        "resumen": "El Nasdaq subió un 1,1 %, aunque el S&P 500 cerró su peor semana desde el desplome del 20 de noviembre (-3 %).",
+        "impacto": "alcista",
+        "tickers": [
+          "MU",
+          "AVGO"
+        ],
+        "fuente": "FNArena",
+        "url": "https://fnarena.com/2026/12/14/the-monday-report-14-december-2026/"
+      },
+      {
+        "titulo": "El petróleo se desploma un 6 %: el WTI baja a 76,95 $",
+        "resumen": "El sector energético cayó más de un 6 % el viernes. Menos coste de combustible para aerolíneas y transporte.",
+        "impacto": "alcista",
+        "tickers": [
+          "UAL",
+          "XLE"
+        ],
+        "fuente": "Tapeboard",
+        "url": "https://tapeboard.com/blog/market-pulse-2026-12-11"
+      },
+      {
+        "titulo": "Las aerolíneas vuelan con el crudo barato",
+        "resumen": "Frontier subió casi un 14 % y Alaska un 11,5 % el viernes; United encabezó las subidas del S&P 500.",
+        "impacto": "alcista",
+        "tickers": [
+          "UAL",
+          "ALK",
+          "ULCC"
+        ],
+        "fuente": "Tapeboard / FNArena",
+        "url": "https://tapeboard.com/blog/market-pulse-2026-12-11"
+      },
+      {
+        "titulo": "Nvidia, bajo la lupa por China",
+        "resumen": "Un proyecto de ley de defensa bloquearía 18 meses las ventas de chips Blackwell a China, tras el retraso de su informe trimestral.",
+        "impacto": "bajista",
+        "tickers": [
+          "NVDA"
+        ],
+        "fuente": "Newsquawk",
+        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
+      },
+      {
+        "titulo": "Synopsys bate y presenta una cartera de pedidos récord",
+        "resumen": "Superó beneficios y ventas y dio una previsión mejor de lo esperado; la acción se disparó casi un 9 %.",
+        "impacto": "alcista",
+        "tickers": [
+          "SNPS"
+        ],
+        "fuente": "Newsquawk",
+        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
+      },
+      {
+        "titulo": "AeroVironment bate, sube previsiones y marca pedidos récord",
+        "resumen": "El fabricante de drones militares subió un 14 % por la fuerte demanda y la mejor visibilidad del segundo semestre.",
+        "impacto": "alcista",
+        "tickers": [
+          "AVAV"
+        ],
+        "fuente": "Newsquawk",
+        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
+      },
+      {
+        "titulo": "Samsung compra Modine por 14.500 M$, su mayor adquisición",
+        "resumen": "Modine, especialista en refrigeración para centros de datos, se disparó un 24 %. La fiebre por la infraestructura de IA sigue viva.",
+        "impacto": "alcista",
+        "tickers": [
+          "MOD"
+        ],
+        "fuente": "Newsquawk",
+        "url": "https://www.newsquawk.com/headlines/us-market-movers-nvda-snps-lulu-woof-mod-avav-cpb-uber-lyft"
+      }
     ]
   },
   "diario": [
@@ -64,9 +397,22 @@
     }
   ],
   "vigilancia": [
-    {"ticker": "ORCL", "nombre": "Oracle", "motivo": "Batió tras el cierre. Quiero ver si la subida aguanta en la apertura antes de entrar: la quema de caja y la demanda pesan."},
-    {"ticker": "NKE", "nombre": "Nike", "motivo": "Resultados el 17-dic. Su recuperación es lenta; solo entraría si sorprende con China."},
-    {"ticker": "JPM", "nombre": "JPMorgan", "motivo": "La banca sufre con los tipos altos. Espero a que deje de caer para buscar un rebote."}
+    {
+      "ticker": "ORCL",
+      "nombre": "Oracle",
+      "motivo": "Batió tras el cierre. Quiero ver si la subida aguanta en la apertura antes de entrar: la quema de caja y la demanda pesan."
+    },
+    {
+      "ticker": "NKE",
+      "nombre": "Nike",
+      "motivo": "Resultados el 17-dic. Su recuperación es lenta; solo entraría si sorprende con China."
+    },
+    {
+      "ticker": "JPM",
+      "nombre": "JPMorgan",
+      "motivo": "La banca sufre con los tipos altos. Espero a que deje de caer para buscar un rebote."
+    }
   ],
-  "actualizado": "2026-12-14T22:30+01:00"
+  "actualizado": "2026-12-14T22:37+01:00",
+  "ultimo_modo_robot": "forzar"
 }
