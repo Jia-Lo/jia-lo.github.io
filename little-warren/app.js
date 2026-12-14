@@ -1,6 +1,7 @@
-/* Little Warren · cartera en directo */
+/* Little Warren vs Angry Buffett · carteras en directo */
 (() => {
-  const C = { warren: "#2B3DFF", rival: "#7D8491", sube: "#0A9F5C", baja: "#E5383B", tinta: "#14152B", t2: "#5B6070", t3: "#8A8F9C", linea: "#E3E5EA" };
+  const C = { warren: "#2B3DFF", angry: "#E5383B", rival: "#7D8491", sube: "#0A9F5C", baja: "#E5383B", tinta: "#14152B", t2: "#5B6070", t3: "#8A8F9C", linea: "#E3E5EA" };
+  const tema = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
   // Paleta validada para los avatares: el color sigue a la acción, no a su posición en la lista
   const PALETA = ["#257de0", "#f47230", "#00a888", "#6a4ce2", "#e24d8b", "#008a17", "#d28e05", "#ec4647"];
 
@@ -17,7 +18,8 @@
   const fCorta = f => dia(f).toLocaleDateString("es-ES", { day: "numeric", month: "short" });
   const fLarga = f => dia(f).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
 
-  let EST, ORD, PRE, graficaHeroe, rango = "todo";
+  let EW, EA, OW, OA, EST, ORD, PRE, graficaHeroe, rango = "todo", modo = "warren";
+  const graficasReparto = [];
   const graficasDetalle = {};
 
   async function cargar(ruta, opcional) {
@@ -31,16 +33,14 @@
   const fx = () => EST.eurusd_actual || EST.inicio.eurusd || 1;
   const valorPos = p => p.acciones * p.precio_actual / fx();
   const valorTotal = () => EST.efectivo + EST.posiciones.reduce((s, p) => s + valorPos(p), 0);
-  const colorDe = (() => {
-    let orden;
-    return t => {
-      if (!orden) {
-        orden = [];
-        [...EST.operaciones.map(o => o.ticker), ...EST.posiciones.map(p => p.ticker)].forEach(x => { if (!orden.includes(x)) orden.push(x); });
-      }
-      return PALETA[orden.indexOf(t) % PALETA.length];
-    };
-  })();
+  const colorDe = t => {
+    const orden = [];
+    [...EST.operaciones.map(o => o.ticker), ...EST.posiciones.map(p => p.ticker)].forEach(x => { if (!orden.includes(x)) orden.push(x); });
+    return PALETA[Math.max(0, orden.indexOf(t)) % PALETA.length];
+  };
+  const esAngry = () => modo === "angry";
+  const unidades = t => t.endsWith("-USD") ? "unidades" : "acciones";
+  const nombreAgente = () => esAngry() ? "Angry Buffett" : "Little Warren";
 
   /* ---------- Mercado ---------- */
   function mercado() {
@@ -68,61 +68,78 @@
       <span class="${cls(hoyPct)}">${eurS(Math.abs(hoy) < 1 ? 0 : hoy)} (${pctS(hoyPct)}) en la última sesión</span>
       <span class="${cls(totalPct)}">${eurS(Math.abs(total) < 1 ? 0 : total)} (${pctS(totalPct)}) desde que empezó</span>`;
 
-    // Meta mensual: ventaja sobre el S&P 500 en el mes en curso
+    // Meta mensual
     const mes = (ult ? ult.fecha : ini.fecha).slice(0, 7);
     const previos = h.filter(x => x.fecha.slice(0, 7) < mes);
     const base = previos.length ? previos[previos.length - 1] : { valor: ini.capital, benchmark: ini.capital };
     const wMes = (valor / base.valor - 1) * 100, sMes = (bench / base.benchmark - 1) * 100, vMes = wMes - sMes;
-    const { objetivo_mensual_min: mn, objetivo_mensual_max: mx } = EST.agente;
+    const meta = EST.agente.meta || { tipo: "ventaja", min: 2, max: 5 };
+    const { min: mn, max: mx } = meta;
+    const absoluta = meta.tipo === "absoluta";
+    const medida = absoluta ? wMes : vMes;   // lo que se compara con la meta
+    const ud = absoluta ? " %" : " pts";
     const nombreMes = dia(mes + "-15").toLocaleDateString("es-ES", { month: "long" });
+    $("etiqueta-cartera").textContent = `Cartera de ${nombreAgente()}`;
 
     const peg = $("pegatina");
-    const frase = vMes > mx ? ["Va sobrado.", "Que no se le suba a la cabeza."]
-      : vMes >= mn ? ["En zona objetivo.", "Así, campeón."]
-      : vMes > 0.05 ? ["Por delante, pero raspando.", `Le faltan ${n(mn - vMes)} pts para la meta.`]
-      : vMes > -0.05 ? ["Empate técnico.", "El mes acaba de empezar."]
-      : ["El S&P le está dando un repaso.", `Va ${n(-vMes)} pts por detrás.`];
+    const frase = absoluta
+      ? (medida > mx ? ["Esto es una máquina.", "Que alguien le quite el teclado."]
+        : medida >= mn ? ["Objetivo reventado.", "10 % y subiendo."]
+        : medida > 0.05 ? ["Le sabe a poco.", `Le faltan ${n(mn - medida)} puntos para su 10 %.`]
+        : medida > -0.05 ? ["Calentando motores.", "El mes acaba de empezar."]
+        : ["Está que echa humo.", `Va ${n(-medida)} % abajo este mes.`])
+      : (medida > mx ? ["Va sobrado.", "Que no se le suba a la cabeza."]
+        : medida >= mn ? ["En zona objetivo.", "Así, campeón."]
+        : medida > 0.05 ? ["Por delante, pero raspando.", `Le faltan ${n(mn - medida)} pts para la meta.`]
+        : medida > -0.05 ? ["Empate técnico.", "El mes acaba de empezar."]
+        : ["El S&P le está dando un repaso.", `Va ${n(-medida)} pts por detrás.`]);
     peg.innerHTML = `${frase[0]}<small>${frase[1]}</small>`;
     peg.hidden = false;
 
-    const minE = -6, maxE = 8, pos = v => (Math.max(minE, Math.min(maxE, v)) - minE) / (maxE - minE) * 100;
+    const minE = absoluta ? -20 : -6, maxE = absoluta ? 30 : 8;
+    const pos = v => (Math.max(minE, Math.min(maxE, v)) - minE) / (maxE - minE) * 100;
     $("meta").innerHTML = `
       <div class="meta-texto">
-        <span>Meta de ${nombreMes}: ganarle al S&amp;P 500 entre <b>${mn} y ${mx} puntos</b></span>
-        <span>Warren <b class="${cls(wMes)}">${pctS(wMes)}</b> &nbsp; S&amp;P 500 <b class="${cls(sMes)}">${pctS(sMes)}</b> &nbsp; Ventaja <b class="${cls(vMes)}">${signo(vMes)}${n(abs(vMes))} pts</b></span>
+        <span>Meta de ${nombreMes}: ${absoluta ? `ganar entre <b>${mn} y ${mx} %</b> en el mes` : `ganarle al S&amp;P 500 entre <b>${mn} y ${mx} puntos</b>`}</span>
+        <span>${esAngry() ? "Angry" : "Warren"} <b class="${cls(wMes)}">${pctS(wMes)}</b> &nbsp; S&amp;P 500 <b class="${cls(sMes)}">${pctS(sMes)}</b>${absoluta ? "" : ` &nbsp; Ventaja <b class="${cls(vMes)}">${signo(vMes)}${n(abs(vMes))} pts</b>`}</span>
       </div>
-      <div class="regla-meta" role="img" aria-label="Ventaja del mes: ${n(vMes)} puntos. Meta entre ${mn} y ${mx}.">
+      <div class="regla-meta" role="img" aria-label="Este mes: ${n(medida)}${ud}. Meta entre ${mn} y ${mx}${ud}.">
         <div class="pista"></div>
         <div class="zona" style="left:${pos(mn)}%;width:${pos(mx) - pos(mn)}%"></div>
         <div class="cero" style="left:${pos(0)}%"></div>
-        <div class="yo" style="left:${pos(vMes)}%"></div>
+        <div class="yo" style="left:${pos(medida)}%"></div>
       </div>
       <div class="regla-marcas">
-        <span style="left:${pos(minE)}%;transform:none">${minE} pts</span>
+        <span style="left:${pos(minE)}%;transform:none">${minE}${ud}</span>
         <span style="left:${pos(0)}%">0</span>
         <span style="left:${pos(mn)}%">+${mn}</span>
         <span style="left:${pos(mx)}%">+${mx}</span>
-        <span style="left:auto;right:0;transform:none">+${maxE} pts</span>
+        <span style="left:auto;right:0;transform:none">+${maxE}${ud}</span>
       </div>`;
 
     graficaPrincipal();
   }
 
+  function serie(E) {
+    const h = E ? E.historial : [];
+    if (rango === "hoy") return (E && E.intradia && E.intradia.puntos) ? E.intradia.puntos.map(x => ({ k: x.hora, valor: x.valor, benchmark: x.benchmark })) : [];
+    let lista = h.map(x => ({ k: x.fecha, valor: x.valor, benchmark: x.benchmark }));
+    if (E && (!h.length || h[0].fecha !== E.inicio.fecha)) lista = [{ k: E.inicio.fecha, valor: E.inicio.capital, benchmark: E.inicio.capital }, ...lista];
+    return lista;
+  }
   function datosRango() {
-    const h = EST.historial;
-    if (rango === "hoy" && EST.intradia && EST.intradia.puntos && EST.intradia.puntos.length) {
-      const p = EST.intradia.puntos;
-      return { etiquetas: p.map(x => x.hora === "cierre" ? "Cierre" : x.hora), w: p.map(x => x.valor), s: p.map(x => x.benchmark) };
-    }
-    let lista = h;
-    if (rango === "1s") lista = h.slice(-5);
-    if (rango === "1m") lista = h.slice(-22);
-    if (rango === "todo" || lista.length < 2) {
-      // el punto de partida siempre visible
-      const inicio = { fecha: EST.inicio.fecha, valor: EST.inicio.capital, benchmark: EST.inicio.capital };
-      if (rango === "todo" && (!h.length || h[0].fecha !== EST.inicio.fecha)) lista = [inicio, ...h];
-    }
-    return { etiquetas: lista.map(x => fCorta(x.fecha)), w: lista.map(x => x.valor), s: lista.map(x => x.benchmark) };
+    const sw = serie(EW), sa = serie(EA);
+    let claves = [...new Set([...sw, ...sa].map(x => x.k))].sort();
+    if (rango === "1s") claves = claves.slice(-6);
+    if (rango === "1m") claves = claves.slice(-23);
+    const de = (s, k, campo) => { const x = s.find(y => y.k === k); return x ? x[campo] : null; };
+    const etq = k => rango === "hoy" ? (k === "cierre" ? "Cierre" : k) : fCorta(k);
+    return {
+      etiquetas: claves.map(etq),
+      w: claves.map(k => de(sw, k, "valor")),
+      a: claves.map(k => de(sa, k, "valor")),
+      s: claves.map(k => de(sw, k, "benchmark") ?? de(sa, k, "benchmark")),
+    };
   }
 
   const etiquetasFinales = {
@@ -131,12 +148,12 @@
       const ctx = c.ctx;
       c.data.datasets.forEach((ds, i) => {
         const meta = c.getDatasetMeta(i); const pt = meta.data[meta.data.length - 1];
-        if (!pt || ds.sinEtiqueta) return;
+        if (!pt || ds.sinEtiqueta || pt.skip) return;
         ctx.save();
         ctx.font = "600 13px 'Instrument Sans', system-ui, sans-serif"; ctx.fillStyle = ds.borderColor;
         const izq = pt.x - c.chartArea.left < 90;
         ctx.textAlign = izq ? "left" : "right";
-        const y = pt.y + (i === 0 ? -12 : 20);
+        const y = pt.y + (ds.label === "S&P 500" ? 20 : -12);
         ctx.fillText(ds.label, izq ? pt.x + 10 : pt.x - 4, y);
         ctx.restore();
       });
@@ -148,7 +165,7 @@
       const a = c.tooltip && c.tooltip._active;
       if (!a || !a.length) return;
       const x = a[0].element.x, { top, bottom } = c.chartArea, ctx = c.ctx;
-      ctx.save(); ctx.strokeStyle = "rgba(20,21,43,.25)"; ctx.lineWidth = 1;
+      ctx.save(); ctx.strokeStyle = tema("--cruz") || "rgba(20,21,43,.25)"; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bottom); ctx.stroke(); ctx.restore();
     }
   };
@@ -159,27 +176,32 @@
 
   function graficaPrincipal() {
     const d = datosRango();
-    const uno = d.w.length === 1;
-    // escala mínima de ±0,6 % para que un céntimo no parezca un desplome
-    const todos = [...d.w, ...d.s], lo = Math.min(...todos), hi = Math.max(...todos), mid = (lo + hi) / 2;
+    const uno = d.etiquetas.length === 1;
+    const todos = [...d.w, ...d.a, ...d.s].filter(v => v != null);
+    const lo = Math.min(...todos), hi = Math.max(...todos), mid = (lo + hi) / 2;
     const medio = Math.max((hi - lo) / 2 * 1.15, mid * 0.006);
+    const yoW = !esAngry();
+    const linea = (label, data, color, activa, rellena) => ({
+      label, data, borderColor: color, pointBackgroundColor: color, spanGaps: true, tension: .3,
+      borderWidth: activa ? 3 : 1.75, pointRadius: uno ? (activa ? 5 : 4) : 0, pointHoverRadius: 6,
+      ...(rellena ? { fill: { target: "origin", above: color === C.angry ? "rgba(229,56,59,.10)" : "rgba(43,61,255,.08)" } } : {})
+    });
+    const datasets = [
+      linea("Little Warren", d.w, esAngry() ? "#8C96FF" : C.warren, yoW, yoW),
+      linea("Angry Buffett", d.a, C.angry, !yoW, !yoW),
+      linea("S&P 500", d.s, tema("--rival") || C.rival, false, false),
+    ];
     const cfg = {
       type: "line",
-      data: {
-        labels: d.etiquetas,
-        datasets: [
-          { label: "Warren", data: d.w, borderColor: C.warren, borderWidth: 3, pointRadius: uno ? 5 : 0, pointHoverRadius: 6, pointBackgroundColor: C.warren, tension: .3, fill: { target: 1, above: "rgba(43,61,255,.08)", below: "rgba(229,56,59,.07)" } },
-          { label: "S&P 500", data: d.s, borderColor: C.rival, borderWidth: 2, pointRadius: uno ? 4 : 0, pointHoverRadius: 5, pointBackgroundColor: C.rival, tension: .3 }
-        ]
-      },
+      data: { labels: d.etiquetas, datasets },
       options: {
         maintainAspectRatio: false, animation: { duration: 500 },
         layout: { padding: { top: 24, right: 6 } },
         interaction: { mode: "index", intersect: false },
-        plugins: { legend: { display: false }, tooltip: { ...tooltip, callbacks: { label: c => ` ${c.dataset.label}: ${eur(c.parsed.y)}` } } },
+        plugins: { legend: { display: false }, tooltip: { ...tooltip, backgroundColor: tema("--tooltip") || C.tinta, callbacks: { label: c => ` ${c.dataset.label}: ${eur(c.parsed.y)}` } } },
         scales: {
-          x: { grid: { display: false }, border: { display: false }, ticks: { color: C.t3, maxRotation: 0, autoSkipPadding: 24 } },
-          y: { position: "right", grid: { color: "#ECEEF2" }, border: { display: false }, ticks: { color: C.t3, callback: v => n(v / 1000, 1) + "k" }, min: mid - medio, max: mid + medio }
+          x: { grid: { display: false }, border: { display: false }, ticks: { color: tema("--tinta-3"), maxRotation: 0, autoSkipPadding: 24 } },
+          y: { position: "right", grid: { color: tema("--rejilla") }, border: { display: false }, ticks: { color: tema("--tinta-3"), callback: v => n(v / 1000, 1) + "k" }, min: mid - medio, max: mid + medio }
         }
       },
       plugins: [etiquetasFinales, cruz]
@@ -199,7 +221,7 @@
       <div class="dato"><p>Invertido</p><p class="n">${eur(invertido, 0)}</p><p class="s">${n(invertido / valor * 100, 0)} % en ${EST.posiciones.length} acciones</p></div>
       <div class="dato"><p>Efectivo</p><p class="n">${eur(EST.efectivo, 0)}</p><p class="s">${n(EST.efectivo / valor * 100, 0)} % esperando su momento</p></div>
       <div class="dato"><p>Ganancia ya cobrada</p><p class="n ${cls(realizado)}">${eurS(realizado, 0)}</p><p class="s">${ventas.length ? `${ganadoras} de ${ventas.length} ventas en positivo` : "Todavía no ha vendido nada"}</p></div>
-      <div class="dato"><p>Dólar</p><p class="n">${n(fx(), 4)}</p><p class="s">dólares por euro</p></div>`;
+      <div class="dato"><p>Comisiones pagadas</p><p class="n">${eur(EST.comisiones || 0, 0)}</p><p class="s">1 € por operación. Dólar a ${n(fx(), 4)}</p></div>`;
   }
 
   /* ---------- Cartera en lista ---------- */
@@ -223,7 +245,7 @@
         return `<li>
           <button class="fila-accion" aria-expanded="false" aria-controls="det-${p.ticker}" data-ticker="${esc(p.ticker)}">
             <span class="ident"><span class="avatar" style="background:${color}">${esc(p.ticker.slice(0, 4))}</span>
-              <span style="min-width:0"><span class="nom" style="display:block">${esc(p.nombre)}</span><span class="sub" style="display:block">${n(p.acciones, 2)} acciones a ${n(p.precio_actual)} $</span></span></span>
+              <span style="min-width:0"><span class="nom" style="display:block">${esc(p.nombre)}</span><span class="sub" style="display:block">${n(p.acciones, p.ticker.endsWith("-USD") ? 4 : 2)} ${unidades(p.ticker)} a ${n(p.precio_actual)} $</span></span></span>
             <span class="num col-inv">${eur(p.coste_eur, 0)}</span>
             <span class="num col-ahora">${eur(v, 0)}<small>${n(v / valorTotal() * 100, 1)} %</small></span>
             <span class="resultado ${cls(gp)}">${pctS(gp)}<small style="display:block;font-weight:500;font-size:11px;text-align:right">${eurS(g, 0)}</small></span>
@@ -264,7 +286,7 @@
         <div class="bloque-texto"><h4>Por qué la tiene ${p.estrategia ? `<span class="etiqueta">${esc(p.estrategia)}</span>` : ""}</h4><ol>${(p.tesis || []).map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>
         <div class="bloque-texto"><h4>Qué espera que pase</h4><p>${esc(p.prevision || "Sin previsión escrita todavía.")}</p>
           <h4 style="margin-top:14px">Sus movimientos con ${esc(t)}</h4>
-          <p>${ops.map(o => `${o.tipo === "COMPRA" ? "Compró" : "Vendió"} ${n(o.acciones, 2)} a ${n(o.precio)} $ el ${fCorta(o.fecha)}`).join(". ") || "—"}.</p></div>
+          <p>${ops.map(o => `${o.tipo === "COMPRA" ? "Compró" : "Vendió"} ${n(o.acciones, 2)} a ${n(o.precio)} $ el ${fCorta(o.fecha)} (comisión ${eur(o.comision || 0)})`).join(". ") || "—"}.</p></div>
       </div>`;
     const serie = (PRE && PRE[t]) || [];
     if (!serie.length || !window.Chart) return;
@@ -272,7 +294,7 @@
       id: "niveles",
       afterDatasetsDraw(c) {
         const { ctx, chartArea: a, scales: { y } } = c;
-        [[p.precio_medio, "Compra", C.t2], [p.stop_precio, "Stop", C.baja], ...(p.tp_tomado ? [] : [[p.objetivo_precio, "Objetivo", C.sube]])].forEach(([val, txt, col]) => {
+        [[p.precio_medio, "Compra", tema("--tinta-2")], [p.stop_precio, "Stop", C.baja], ...(p.tp_tomado ? [] : [[p.objetivo_precio, "Objetivo", C.sube]])].forEach(([val, txt, col]) => {
           const yy = y.getPixelForValue(val);
           if (yy < a.top - 2 || yy > a.bottom + 2) return;
           ctx.save(); ctx.strokeStyle = col; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5;
@@ -288,10 +310,10 @@
       data: { labels: serie.map(x => fCorta(x[0])), datasets: [{ label: t, data: serie.map(x => x[1]), borderColor: colorDe(t), borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: .25 }] },
       options: {
         maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
-        plugins: { legend: { display: false }, tooltip: { ...tooltip, displayColors: false, callbacks: { label: c => ` ${n(c.parsed.y)} $` } } },
+        plugins: { legend: { display: false }, tooltip: { ...tooltip, backgroundColor: tema("--tooltip") || C.tinta, displayColors: false, callbacks: { label: c => ` ${n(c.parsed.y)} $` } } },
         scales: {
-          x: { grid: { display: false }, border: { display: false }, ticks: { color: C.t3, maxRotation: 0, autoSkipPadding: 30 } },
-          y: { position: "right", min: Math.min(...vals) * 0.97, max: Math.max(...vals) * 1.03, grid: { color: "#ECEEF2" }, border: { display: false }, ticks: { color: C.t3, callback: v => n(v, 0) } }
+          x: { grid: { display: false }, border: { display: false }, ticks: { color: tema("--tinta-3"), maxRotation: 0, autoSkipPadding: 30 } },
+          y: { position: "right", min: Math.min(...vals) * 0.97, max: Math.max(...vals) * 1.03, grid: { color: tema("--rejilla") }, border: { display: false }, ticks: { color: tema("--tinta-3"), callback: v => n(v, 0) } }
         }
       },
       plugins: [lineas, cruz]
@@ -307,7 +329,7 @@
       <p class="discreto">Nota del ${fLarga(d.fecha)}${d.animo ? `, ánimo ${esc(d.animo)}` : ""}</p>
       <h2>${esc(d.titulo || "Nota del día")}</h2>
       <p class="cita">${esc(d.nota)}</p>
-      <span class="firma">Little Warren</span>
+      <span class="firma">${nombreAgente()}</span>
       ${ant.length ? `<details><summary>Notas anteriores</summary>${ant.map(a => `<p><b>${fCorta(a.fecha)}.</b> ${esc(a.titulo || "")}. ${esc(a.nota)}</p>`).join("")}</details>` : ""}`;
   }
 
@@ -353,7 +375,7 @@
         <div class="op-fecha"><b>${fCorta(o.fecha)}</b>${esc(o.hora)} h</div>
         <div>
           <div class="op-titulo"><span class="verbo ${o.tipo}">${verbo} ${esc(o.ticker)}</span><span class="discreto">${esc(o.nombre)}</span>${auto ? `<span class="auto">${auto}</span>` : ""}${o.estrategia ? `<span class="etiqueta">${esc(o.estrategia)}</span>` : ""}</div>
-          <p class="op-cifras"><b>${n(o.acciones, 4)}</b> acciones a <b>${n(o.precio)} $</b> (${n(o.precio_eur || o.precio)} €), total <b>${eur(o.importe)}</b>${o.tipo === "VENTA" ? `, resultado <b class="${cls(o.resultado)}">${eurS(o.resultado)} (${pctS(o.resultado_pct)})</b>` : ""}. Precio de ${esc(o.precio_tipo || "mercado")} en ${esc(o.fuente || "Yahoo Finance")}.</p>
+          <p class="op-cifras"><b>${n(o.acciones, 4)}</b> ${unidades(o.ticker)} a <b>${n(o.precio)} $</b> (${n(o.precio_eur || o.precio)} €), total <b>${eur(o.importe)}</b>, comisión <b>${eur(o.comision || 0)}</b>${o.tipo === "VENTA" ? `, resultado <b class="${cls(o.resultado)}">${eurS(o.resultado)} (${pctS(o.resultado_pct)})</b>` : ""}. Precio de ${esc(o.precio_tipo || "mercado")} en ${esc(o.fuente || "Yahoo Finance")}.</p>
           <ol>${(o.motivo || []).map(m => `<li>${esc(m)}</li>`).join("")}</ol>
         </div>
       </li>`;
@@ -363,8 +385,8 @@
   /* ---------- Noticias y cómo piensa ---------- */
   function noticias() {
     const mias = new Set(EST.posiciones.map(p => p.ticker));
-    const nn = EST.noticias || { items: [] };
-    $("fecha-noticias").textContent = nn.fecha ? `${nn.items.length} noticias del ${fLarga(nn.fecha)}` : "";
+    const nn = EW.noticias || { items: [] };
+    $("fecha-noticias").textContent = nn.fecha ? `${nn.items.length} noticias del ${fLarga(nn.fecha)}${esAngry() ? ", las mismas que Little Warren" : ""}` : "";
     const imp = { alcista: "Alcista", bajista: "Bajista", neutral: "Neutral" };
     const limite = verTodasNoticias ? Infinity : (esMovil() ? 5 : 15);
     const boton = $("mas-noticias");
@@ -414,14 +436,43 @@
     if (document.visibilityState === "visible" && Date.now() - cargadaEn > 5 * 60 * 1000) location.reload();
   });
 
+  function pintar() {
+    EST = esAngry() ? EA : EW;
+    ORD = esAngry() ? OA : OW;
+    document.documentElement.dataset.modo = modo;
+    document.querySelectorAll(".interruptor button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.modo === modo)));
+    document.title = `${nombreAgente()} · cartera en directo`;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = esAngry() ? "#1E1F24" : "#F4F5F7";
+    if (window.Chart) { Chart.defaults.color = tema("--tinta-2"); }
+    Object.values(graficasDetalle).forEach(g => g.destroy());
+    for (const k in graficasDetalle) delete graficasDetalle[k];
+    const act = EST.actualizado ? new Date(EST.actualizado) : null;
+    $("actualizado").textContent = act ? `Actualizado ${act.toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : "";
+    heroe(); resumen(); cartera(); nota(); alarmas(); actividad(); noticias(); piensa();
+  }
+
+  function cambiarModo(m) {
+    if (m === modo || (m === "angry" && !EA)) return;
+    modo = m;
+    try { localStorage.setItem("lw-modo", modo); } catch (e) {}
+    history.replaceState(null, "", modo === "angry" ? "#angry" : location.pathname);
+    pintar();
+  }
+
   async function iniciar() {
     mercado();
     try {
-      [EST, ORD, PRE] = await Promise.all([cargar("data/estado.json"), cargar("data/ordenes.json", true), cargar("data/precios.json", true)]);
-      if (window.Chart) { Chart.defaults.font.family = "'Instrument Sans', system-ui, -apple-system, Segoe UI, sans-serif"; Chart.defaults.color = C.t2; }
-      const act = EST.actualizado ? new Date(EST.actualizado) : null;
-      $("actualizado").textContent = act ? `Actualizado ${act.toLocaleString("es-ES", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}` : "";
-      heroe(); resumen(); cartera(); nota(); alarmas(); actividad(); noticias(); piensa();
+      [EW, OW, EA, OA, PRE] = await Promise.all([
+        cargar("data/estado.json"), cargar("data/ordenes.json", true),
+        cargar("data/angry/estado.json", true), cargar("data/angry/ordenes.json", true),
+        cargar("data/precios.json", true)]);
+      if (window.Chart) { Chart.defaults.font.family = "'Instrument Sans', system-ui, -apple-system, Segoe UI, sans-serif"; }
+      let guardado = null;
+      try { guardado = localStorage.getItem("lw-modo"); } catch (e) {}
+      modo = (location.hash === "#angry" || (!location.hash && guardado === "angry")) && EA ? "angry" : "warren";
+      document.querySelectorAll(".interruptor button").forEach(b => b.addEventListener("click", () => cambiarModo(b.dataset.modo)));
+      pintar();
       pestañas(".rangos button", b => { rango = b.dataset.rango; graficaPrincipal(); });
       pestañas(".filtros button", b => actividad(b.dataset.filtro));
       navegacionMovil();

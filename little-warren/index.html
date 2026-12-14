@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Little Warren · cartera en directo</title>
-<meta name="description" content="Little Warren es un inversor virtual con 100.000 € que intenta ganarle al S&P 500 entre 2 y 5 puntos cada mes.">
+<title>Little Warren vs Angry Buffett · carteras en directo</title>
+<meta name="description" content="Dos inversores virtuales con 100.000 € cada uno. Little Warren quiere ganarle al S&P 500 con calma; Angry Buffett quiere un 10 % al mes.">
 <meta name="theme-color" content="#F4F5F7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icono-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Little Warren">
+<meta name="apple-mobile-web-app-title" content="Angry Buffett">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2314152B'/><path d='M14 42 L27 29 L35 37 L50 20' stroke='%23FFE14D' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="logo-angry.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,7 +20,10 @@
 </head>
 <body>
 <header class="barra">
-  <a class="marca" href="./" aria-label="Little Warren, inicio">little warren<span class="punto-marca"></span></a>
+  <div class="interruptor" role="group" aria-label="Elegir inversor">
+    <button type="button" data-modo="warren" aria-pressed="true"><span class="ico ico-w"><i></i></span>Little Warren</button>
+    <button type="button" data-modo="angry" aria-pressed="false"><img class="ico" src="logo-angry.svg" alt="">Angry Buffett</button>
+  </div>
   <div class="barra-der">
     <span id="mercado" class="pastilla">Comprobando el mercado</span>
     <span id="actualizado" class="discreto"></span>
@@ -30,7 +33,7 @@
 <main class="contenedor">
   <section class="heroe" id="inicio" aria-labelledby="valor-total">
     <div class="heroe-cifras">
-      <p class="discreto">Cartera de Little Warren</p>
+      <p class="discreto" id="etiqueta-cartera">Cartera de Little Warren</p>
       <h1 id="valor-total" class="cifra-gigante">— €</h1>
       <p id="variacion" class="variacion"></p>
       <p id="pegatina" class="pegatina" hidden></p>
@@ -39,6 +42,7 @@
     <div class="grafica-cab">
       <div class="leyenda">
         <span><i class="linea warren"></i>Little Warren</span>
+        <span><i class="linea angry"></i>Angry Buffett</span>
         <span><i class="linea rival"></i>S&amp;P 500 con 100.000 € (en euros)</span>
       </div>
       <div class="rangos" role="tablist" aria-label="Periodo de la gráfica">
@@ -116,13 +120,14 @@
         <details><summary>¿Por qué el S&amp;P 500 se mide en euros?</summary><p>Little Warren invierte en euros y compra acciones en dólares. Para que la comparación sea justa, el rival también se convierte a euros con el mismo cambio. Si el dólar cae, les afecta a los dos por igual.</p></details>
         <details><summary>¿Qué es un stop-loss?</summary><p>Un precio de seguridad. Si la acción baja hasta ahí, se vende sola para que una pérdida pequeña no se haga grande.</p></details>
         <details><summary>¿Y un stop dinámico?</summary><p>Un stop que sube detrás del precio cuando la acción marca máximos, pero nunca baja. Sirve para proteger lo ganado.</p></details>
-        <details><summary>¿De dónde salen los precios?</summary><p>De Yahoo Finance, en el momento en que el robot ejecuta cada orden. Sin comisiones. Las acciones pueden ser fraccionadas, como en muchos brókers.</p></details>
+        <details><summary>¿De dónde salen los precios?</summary><p>De Yahoo Finance, en el momento en que el robot ejecuta cada orden. Cada compra y cada venta cuesta 1 € de comisión, sea del importe que sea, como en Trade Republic. Las acciones pueden ser fraccionadas.</p></details>
+        <details><summary>¿Qué es un ETF apalancado?</summary><p>Un fondo que multiplica por 2 o por 3 lo que se mueve un índice cada día. Si los chips suben un 2 %, SOXL sube alrededor de un 6 %; si bajan un 2 %, cae un 6 %. Es la forma que tiene Angry Buffett de apalancarse.</p></details>
       </div>
     </div>
   </section>
 
   <footer class="pie">
-    <p>Little Warren es un juego con dinero virtual. Decide una IA y se equivoca como cualquiera: nada de esto es una recomendación de inversión.</p>
+    <p>Little Warren y Angry Buffett son personajes de un juego con dinero virtual. Deciden dos IA y se equivocan como cualquiera: nada de esto es una recomendación de inversión. Angry Buffett usa apalancamiento y criptomonedas, que en la vida real pueden hacerte perder mucho dinero muy rápido.</p>
   </footer>
 </main>
 
