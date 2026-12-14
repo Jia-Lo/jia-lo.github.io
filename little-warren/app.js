@@ -65,8 +65,8 @@
     const [ent, dec] = n(valor).split(",");
     $("valor-total").innerHTML = `${ent}<span class="cent">,${dec} €</span>`;
     $("variacion").innerHTML = `
-      <span class="${cls(hoy)}">${eurS(hoy)} (${pctS(hoyPct)}) en la última sesión</span>
-      <span class="${cls(total)}">${eurS(total)} (${pctS(totalPct)}) desde que empezó</span>`;
+      <span class="${cls(hoyPct)}">${eurS(Math.abs(hoy) < 1 ? 0 : hoy)} (${pctS(hoyPct)}) en la última sesión</span>
+      <span class="${cls(totalPct)}">${eurS(Math.abs(total) < 1 ? 0 : total)} (${pctS(totalPct)}) desde que empezó</span>`;
 
     // Meta mensual: ventaja sobre el S&P 500 en el mes en curso
     const mes = (ult ? ult.fecha : ini.fecha).slice(0, 7);
@@ -120,7 +120,7 @@
     if (rango === "todo" || lista.length < 2) {
       // el punto de partida siempre visible
       const inicio = { fecha: EST.inicio.fecha, valor: EST.inicio.capital, benchmark: EST.inicio.capital };
-      if (rango === "todo" && (!h.length || h[0].fecha !== EST.inicio.fecha || h[0].valor !== EST.inicio.capital)) lista = [inicio, ...h];
+      if (rango === "todo" && (!h.length || h[0].fecha !== EST.inicio.fecha)) lista = [inicio, ...h];
     }
     return { etiquetas: lista.map(x => fCorta(x.fecha)), w: lista.map(x => x.valor), s: lista.map(x => x.benchmark) };
   }
@@ -133,9 +133,11 @@
         const meta = c.getDatasetMeta(i); const pt = meta.data[meta.data.length - 1];
         if (!pt || ds.sinEtiqueta) return;
         ctx.save();
-        ctx.font = "600 13px 'Instrument Sans', system-ui, sans-serif"; ctx.fillStyle = ds.borderColor; ctx.textAlign = "right";
+        ctx.font = "600 13px 'Instrument Sans', system-ui, sans-serif"; ctx.fillStyle = ds.borderColor;
+        const izq = pt.x - c.chartArea.left < 90;
+        ctx.textAlign = izq ? "left" : "right";
         const y = pt.y + (i === 0 ? -12 : 20);
-        ctx.fillText(ds.label, pt.x - 4, y);
+        ctx.fillText(ds.label, izq ? pt.x + 10 : pt.x - 4, y);
         ctx.restore();
       });
     }
@@ -158,6 +160,9 @@
   function graficaPrincipal() {
     const d = datosRango();
     const uno = d.w.length === 1;
+    // escala mínima de ±0,6 % para que un céntimo no parezca un desplome
+    const todos = [...d.w, ...d.s], lo = Math.min(...todos), hi = Math.max(...todos), mid = (lo + hi) / 2;
+    const medio = Math.max((hi - lo) / 2 * 1.15, mid * 0.006);
     const cfg = {
       type: "line",
       data: {
@@ -174,7 +179,7 @@
         plugins: { legend: { display: false }, tooltip: { ...tooltip, callbacks: { label: c => ` ${c.dataset.label}: ${eur(c.parsed.y)}` } } },
         scales: {
           x: { grid: { display: false }, border: { display: false }, ticks: { color: C.t3, maxRotation: 0, autoSkipPadding: 24 } },
-          y: { position: "right", grid: { color: "#ECEEF2" }, border: { display: false }, ticks: { color: C.t3, callback: v => n(v / 1000, 1) + "k" }, grace: "8%" }
+          y: { position: "right", grid: { color: "#ECEEF2" }, border: { display: false }, ticks: { color: C.t3, callback: v => n(v / 1000, 1) + "k" }, min: mid - medio, max: mid + medio }
         }
       },
       plugins: [etiquetasFinales, cruz]
