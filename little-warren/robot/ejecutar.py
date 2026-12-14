@@ -22,8 +22,10 @@ from zoneinfo import ZoneInfo
 import yfinance as yf
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EST = os.path.join(BASE, "data", "estado.json")
-ORD = os.path.join(BASE, "data", "ordenes.json")
+CARTERAS = [
+    (os.path.join(BASE, "data", "estado.json"), os.path.join(BASE, "data", "ordenes.json")),
+    (os.path.join(BASE, "data", "angry", "estado.json"), os.path.join(BASE, "data", "angry", "ordenes.json")),
+]
 PRE = os.path.join(BASE, "data", "precios.json")
 NY = ZoneInfo("America/New_York")
 MAD = ZoneInfo("Europe/Madrid")
@@ -110,25 +112,31 @@ def niveles(pos):
     pos["objetivo_precio"] = round(pm * (1 + pos.get("objetivo_pct", 15) / 100), 4)
 
 
+def comision(est):
+    return float(est.get("agente", {}).get("comision_eur", 1.0))
+
+
 def comprar(est, o, p, fx, tipo_precio):
-    importe = min(float(o["importe"]), est["efectivo"])
+    com = comision(est)
+    importe = min(float(o["importe"]), est["efectivo"] - com)
     if importe < 10 or not p:
         return None
     p_eur = p / fx
     acciones = round(importe / p_eur, 4)
     importe = r2(acciones * p_eur)
-    est["efectivo"] = r2(est["efectivo"] - importe)
+    est["efectivo"] = r2(est["efectivo"] - importe - com)
+    est["comisiones"] = r2(est.get("comisiones", 0) + com)
     pos = next((x for x in est["posiciones"] if x["ticker"] == o["ticker"]), None)
     if pos:
         tot = pos["acciones"] + acciones
         pos["precio_medio"] = round((pos["acciones"] * pos["precio_medio"] + acciones * p) / tot, 4)
-        pos["coste_eur"] = r2(pos["coste_eur"] + importe)
+        pos["coste_eur"] = r2(pos["coste_eur"] + importe + com)
         pos["precio_medio_eur"] = round(pos["coste_eur"] / tot, 4)
         pos["acciones"] = round(tot, 4)
     else:
         pos = {
             "ticker": o["ticker"], "nombre": o.get("nombre", o["ticker"]), "sector": o.get("sector", ""),
-            "acciones": acciones, "precio_medio": p, "precio_medio_eur": round(p_eur, 4), "coste_eur": importe,
+            "acciones": acciones, "precio_medio": p, "precio_medio_eur": round((importe + com) / acciones, 4), "coste_eur": r2(importe + com),
             "precio_max": p, "stop_pct": o.get("stop_pct", -8), "objetivo_pct": o.get("objetivo_pct", 15),
             "trailing": bool(o.get("trailing", False)), "tp_tomado": False,
             "fecha_compra": ahora_mad().date().isoformat(), "estrategia": o.get("estrategia", ""),
@@ -139,7 +147,7 @@ def comprar(est, o, p, fx, tipo_precio):
     pos["precio_actual"] = p
     niveles(pos)
     return registrar(est, tipo="COMPRA", ticker=o["ticker"], nombre=pos["nombre"], acciones=acciones,
-                     precio=p, precio_eur=round(p_eur, 4), eurusd=fx, importe=importe,
+                     precio=p, precio_eur=round(p_eur, 4), eurusd=fx, importe=importe, comision=com,
                      precio_tipo=tipo_precio, estrategia=o.get("estrategia", ""), motivo=o.get("motivo", []))
 
 
@@ -155,16 +163,18 @@ def vender(est, o, p, fx, tipo_precio, automatica=None):
     else:
         acc = min(float(pedir), pos["acciones"])
     acc = round(acc, 4)
+    com = comision(est)
     importe = r2(acc * p / fx)
     coste = r2(acc * pos["precio_medio_eur"])
-    resultado = r2(importe - coste)
-    est["efectivo"] = r2(est["efectivo"] + importe)
+    resultado = r2(importe - com - coste)
+    est["efectivo"] = r2(est["efectivo"] + importe - com)
+    est["comisiones"] = r2(est.get("comisiones", 0) + com)
     pos["acciones"] = round(pos["acciones"] - acc, 4)
     pos["coste_eur"] = r2(pos["precio_medio_eur"] * pos["acciones"])
     if pos["acciones"] <= 0.0001:
         est["posiciones"].remove(pos)
     return registrar(est, tipo="VENTA", ticker=o["ticker"], nombre=pos["nombre"], acciones=acc, precio=p,
-                     precio_eur=round(p / fx, 4), eurusd=fx, importe=importe, precio_compra=pos["precio_medio"],
+                     precio_eur=round(p / fx, 4), eurusd=fx, importe=importe, comision=com, precio_compra=pos["precio_medio"],
                      resultado=resultado, resultado_pct=round(resultado / coste * 100, 2) if coste else 0,
                      precio_tipo=tipo_precio, automatica=automatica,
                      estrategia=o.get("estrategia", "Gestión del riesgo" if automatica else ""),
@@ -242,9 +252,11 @@ def valor_total(est, fx):
     return r2(est["efectivo"] + sum(p["acciones"] * p["precio_actual"] / fx for p in est["posiciones"]))
 
 
-def actualizar_series(est):
+def actualizar_series(estados):
     pre = cargar(PRE, {}) or {}
-    tickers = {p["ticker"] for p in est["posiciones"]} | {v["ticker"] for v in est.get("vigilancia", [])} | {INDICE}
+    tickers = {INDICE}
+    for est in estados:
+        tickers |= {p["ticker"] for p in est["posiciones"]} | {v["ticker"] for v in est.get("vigilancia", [])}
     for t in tickers:
         try:
             h = yf.Ticker(t).history(period="3mo", interval="1d", auto_adjust=False).dropna(subset=["Close"])
@@ -255,22 +267,18 @@ def actualizar_series(est):
     guardar(PRE, pre)
 
 
-def main():
-    modo = (sys.argv[1] if len(sys.argv) > 1 else "cierre").strip().lower()
-    est, ords = cargar(EST), cargar(ORD)
+def procesar(modo, est_path, ord_path, vivo, abierto, fx_vivo):
+    est, ords = cargar(est_path), cargar(ord_path)
+    if est is None:
+        return None
+    ords = ords or {"pendientes": [], "ajustes": []}
     ords.setdefault("pendientes", []); ords.setdefault("ajustes", [])
     log = []
-    abierto = modo == "hora" and mercado_abierto()
-    vivo = abierto
-    if modo == "hora" and not abierto:
-        print("Wall Street cerrado: nada que hacer.")
-        return
-
-    fx = precio(FX, vivo) or est.get("eurusd_actual") or 1.0
+    fx = fx_vivo or est.get("eurusd_actual") or 1.0
     if not est["inicio"].get("eurusd"):
         est["inicio"]["eurusd"] = round(fx, 4)
     aplicar_ajustes(est, ords, log)
-    if modo in ("forzar",) or abierto:
+    if modo == "forzar" or abierto:
         ejecutar_ordenes(est, ords, vivo, fx, log)
 
     tipo = "mercado (revisión horaria)" if vivo else "cierre"
@@ -297,17 +305,29 @@ def main():
         est["intradia"] = intr
         est["sp500_actual"], est["eurusd_actual"] = r2(sp), round(fx, 4)
 
-    if modo in ("cierre", "forzar"):
-        actualizar_series(est)
-
     est["actualizado"] = ahora_mad().isoformat(timespec="minutes")
     est["ultimo_modo_robot"] = modo
     if log:
         ords["ultima_ejecucion"] = est["actualizado"]
-    guardar(EST, est)
-    guardar(ORD, ords)
-    print("\n".join(log) or "Sin operaciones.")
-    print(f"Valor: {valor_total(est, fx)} € | efectivo {est['efectivo']} € | EURUSD {fx}")
+    guardar(est_path, est)
+    guardar(ord_path, ords)
+    nombre = est.get("agente", {}).get("nombre", est_path)
+    print(f"[{nombre}] " + (" | ".join(log) or "Sin operaciones."))
+    print(f"[{nombre}] Valor: {valor_total(est, fx)} € | efectivo {est['efectivo']} € | comisiones {est.get('comisiones', 0)} €")
+    return est
+
+
+def main():
+    modo = (sys.argv[1] if len(sys.argv) > 1 else "cierre").strip().lower()
+    abierto = modo == "hora" and mercado_abierto()
+    vivo = abierto
+    if modo == "hora" and not abierto:
+        print("Wall Street cerrado: nada que hacer.")
+        return
+    fx = precio(FX, vivo)
+    estados = [e for e in (procesar(modo, ep, op, vivo, abierto, fx) for ep, op in CARTERAS) if e]
+    if modo in ("cierre", "forzar"):
+        actualizar_series(estados)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,113 @@
+{
+  "version": 2,
+  "moneda": "EUR",
+  "agente": {
+    "nombre": "Angry Buffett",
+    "modo": "angry",
+    "comision_eur": 1.0,
+    "meta": {
+      "tipo": "absoluta",
+      "min": 10,
+      "max": 20
+    },
+    "lema": "Quiere un 10 % al mes. Cripto, oro, apalancamiento y cero paciencia.",
+    "horizonte": "De horas a 6 semanas",
+    "fuente_precios": "Yahoo Finance, revisado cada hora con Wall Street abierto",
+    "reglas": [
+      {
+        "titulo": "A por el 10 % mensual",
+        "texto": "Su listón no es el S&P 500: es ganar un 10 % cada mes. Sabe que es una barbaridad y le da igual."
+      },
+      {
+        "titulo": "Hasta un 35 % por idea",
+        "texto": "Concentra. Si cree en algo, mete el doble que Little Warren."
+      },
+      {
+        "titulo": "Apalancamiento con ETF x3",
+        "texto": "Usa ETF que multiplican por 2 o por 3 el movimiento diario (como SOXL o TQQQ). Gana el triple y pierde el triple."
+      },
+      {
+        "titulo": "Cripto y oro permitidos",
+        "texto": "Bitcoin y oro cuentan como munición. Máximo un 30 % entre los dos."
+      },
+      {
+        "titulo": "Stops anchos, pero stops",
+        "texto": "Entre un -12 % y un -20 %. Aguanta más el dolor, pero no se suicida."
+      },
+      {
+        "titulo": "Efectivo mínimo",
+        "texto": "Entre el 0 y el 15 %. El dinero parado le pone de mal humor."
+      },
+      {
+        "titulo": "1 € por operación",
+        "texto": "Paga lo mismo que Little Warren. Opera más, así que paga más comisiones."
+      },
+      {
+        "titulo": "Sin trampas",
+        "texto": "Lee las mismas noticias que Little Warren y el robot ejecuta al precio real del momento."
+      }
+    ],
+    "estrategias": [
+      {
+        "nombre": "Momentum apalancado",
+        "texto": "Se sube a la tendencia más fuerte con ETF x3 para multiplicar la jugada."
+      },
+      {
+        "nombre": "Apuesta a resultados",
+        "texto": "Entra antes de unos resultados con mucha expectativa y se queda dentro cuando salen."
+      },
+      {
+        "nombre": "Refugio agresivo",
+        "texto": "Oro y bitcoin cuando la Fed asusta y el dólar se mueve."
+      },
+      {
+        "nombre": "Rebote tras noticia",
+        "texto": "Compra lo que se ha desplomado por una noticia que cree exagerada."
+      },
+      {
+        "nombre": "Corte rápido",
+        "texto": "Si una idea no arranca en días, la vende y busca otra."
+      }
+    ]
+  },
+  "inicio": {
+    "fecha": "2026-12-14",
+    "capital": 100000,
+    "sp500": 6984.58,
+    "eurusd": 1.0746
+  },
+  "efectivo": 100000,
+  "comisiones": 0,
+  "posiciones": [],
+  "operaciones": [],
+  "historial": [],
+  "intradia": {},
+  "sp500_actual": 6984.58,
+  "eurusd_actual": 1.0746,
+  "diario": [
+    {
+      "fecha": "2026-12-14",
+      "titulo": "Little Warren es un blando",
+      "nota": "He leído las mismas 15 noticias que mi primo prudente y saco otra conclusión: con la Fed subiendo tipos y el mercado asustado, hay que ir a por lo que tiene fuerza propia. Me cargo de chips con apalancamiento x3 antes de los resultados de Micron, meto bitcoin y oro como refugio con dientes, y me subo a Cloudflare tras su contrato de 8.600 millones. Oracle ha batido después del cierre: la compro en la apertura, que trampas no hago. Meta del mes: un 10 %. Vamos.",
+      "animo": "agresivo"
+    }
+  ],
+  "vigilancia": [
+    {
+      "ticker": "TQQQ",
+      "nombre": "ProShares UltraPro QQQ (Nasdaq x3)",
+      "motivo": "Si el Nasdaq recupera la subida perdida del lunes, entro con apalancamiento x3."
+    },
+    {
+      "ticker": "MSTR",
+      "nombre": "Strategy",
+      "motivo": "Bitcoin con esteroides. Solo si el bitcoin rompe máximos del mes."
+    },
+    {
+      "ticker": "JPM",
+      "nombre": "JPMorgan",
+      "motivo": "Un 19 % por debajo de máximos. Si la banca se gira, rebote rápido."
+    }
+  ],
+  "actualizado": "2026-12-14T23:55+01:00"
+}

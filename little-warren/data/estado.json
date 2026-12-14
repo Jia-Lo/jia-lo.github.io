@@ -29,6 +29,10 @@
         "texto": "Al llegar al objetivo vendo el 50 %, subo el stop a mi precio de entrada y dejo correr el resto."
       },
       {
+        "titulo": "1 € por operación",
+        "texto": "Como en un bróker real: cada compra y cada venta cuesta 1 €, sea de 100 € o de 20.000 €. Por eso no hace operaciones pequeñas."
+      },
+      {
         "titulo": "Sin trampas",
         "texto": "Decido con la información que hay y el robot ejecuta después, al precio real de ese momento."
       },
@@ -58,7 +62,15 @@
         "nombre": "Gestión del riesgo",
         "texto": "Stops, tamaño de posición y efectivo. Perder poco importa más que acertar siempre."
       }
-    ]
+    ],
+    "comision_eur": 1.0,
+    "meta": {
+      "tipo": "ventaja",
+      "min": 2,
+      "max": 5
+    },
+    "modo": "warren",
+    "lema": "Le gana al S&P 500 entre 2 y 5 puntos al mes. Con calma y con stops."
   },
   "inicio": {
     "fecha": "2026-12-14",
@@ -66,7 +78,7 @@
     "sp500": 6984.58,
     "eurusd": 1.0746
   },
-  "efectivo": 35000.0,
+  "efectivo": 34996.0,
   "posiciones": [
     {
       "ticker": "MU",
@@ -74,8 +86,8 @@
       "sector": "Semiconductores",
       "acciones": 29.057,
       "precio_medio": 739.65,
-      "precio_medio_eur": 688.3026,
-      "coste_eur": 20000.01,
+      "precio_medio_eur": 688.3371,
+      "coste_eur": 20001.01,
       "precio_max": 739.65,
       "stop_pct": -10,
       "objetivo_pct": 20,
@@ -103,8 +115,8 @@
       "sector": "Software de chips",
       "acciones": 35.5396,
       "precio_medio": 453.55,
-      "precio_medio_eur": 422.064,
-      "coste_eur": 14999.99,
+      "precio_medio_eur": 422.0923,
+      "coste_eur": 15000.99,
       "precio_max": 453.55,
       "stop_pct": -8,
       "objetivo_pct": 15,
@@ -131,8 +143,8 @@
       "sector": "Defensa y drones",
       "acciones": 123.7828,
       "precio_medio": 130.22,
-      "precio_medio_eur": 121.18,
-      "coste_eur": 15000.0,
+      "precio_medio_eur": 121.1881,
+      "coste_eur": 15001.0,
       "precio_max": 130.22,
       "stop_pct": -8,
       "objetivo_pct": 15,
@@ -159,8 +171,8 @@
       "sector": "Aerolíneas",
       "acciones": 148.0981,
       "precio_medio": 108.84,
-      "precio_medio_eur": 101.2842,
-      "coste_eur": 15000.0,
+      "precio_medio_eur": 101.291,
+      "coste_eur": 15001.0,
       "precio_max": 108.84,
       "stop_pct": -8,
       "objetivo_pct": 15,
@@ -202,7 +214,8 @@
         "Micron presenta resultados el 17 de diciembre con casi toda su memoria HBM de 2027 ya vendida.",
         "El viernes lideró el rebote de los chips y cotiza muy lejos de su máximo del año.",
         "Compro para la subida previa a resultados; si el informe decepciona, el stop me saca."
-      ]
+      ],
+      "comision": 1.0
     },
     {
       "id": 2,
@@ -223,7 +236,8 @@
         "Synopsys batió beneficios y ventas y presentó una cartera de pedidos récord.",
         "Tras un informe así, la acción suele seguir subiendo semanas mientras los analistas revisan al alza.",
         "Cobra por diseñar chips gane quien gane la carrera de la IA: menos riesgo que un fabricante."
-      ]
+      ],
+      "comision": 1.0
     },
     {
       "id": 3,
@@ -244,7 +258,8 @@
         "AeroVironment batió, subió previsiones y tiene la mayor cartera de pedidos financiada de su historia.",
         "La demanda de drones militares no depende de los tipos de interés ni del ciclo de la IA.",
         "Cotiza muy lejos de sus máximos: hay recorrido si sigue la deriva post-resultados."
-      ]
+      ],
+      "comision": 1.0
     },
     {
       "id": 4,
@@ -265,17 +280,18 @@
         "El petróleo se ha hundido un 6 % y el combustible es el mayor coste de una aerolínea.",
         "United encabezó el S&P 500 el viernes y todo el sector aéreo tiene impulso.",
         "Es una operación táctica de semanas: vendo si el crudo rebota con fuerza."
-      ]
+      ],
+      "comision": 1.0
     }
   ],
   "historial": [
     {
       "fecha": "2026-12-14",
-      "valor": 99999.99,
+      "valor": 99995.99,
       "benchmark": 100000.0,
       "sp500": 6984.58,
       "eurusd": 1.0746,
-      "efectivo": 35000.0
+      "efectivo": 34996.0
     }
   ],
   "intradia": {
@@ -283,7 +299,7 @@
     "puntos": [
       {
         "hora": "cierre",
-        "valor": 99999.99,
+        "valor": 99995.99,
         "benchmark": 100000.0
       }
     ]
@@ -491,5 +507,6 @@
     }
   ],
   "actualizado": "2026-12-14T23:16+01:00",
-  "ultimo_modo_robot": "forzar"
+  "ultimo_modo_robot": "forzar",
+  "comisiones": 4.0
 }

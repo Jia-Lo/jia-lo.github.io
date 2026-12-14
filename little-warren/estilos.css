@@ -13,6 +13,17 @@
   --baja: #E5383B;
   --baja-suave: #FDECEC;
   --marcador: #FFE14D;
+  --marcador-tinta: #14152B;
+  --rejilla: #ECEEF2;
+  --cruz: rgba(20,21,43,.25);
+  --tooltip: #14152B;
+  --barra-fondo: rgba(244, 245, 247, .88);
+  --suave: #F0F1F4;
+  --hover: #F7F8FA;
+  --pista: #ECEEF2;
+  --rangos: #E8EAEE;
+  --nota-fondo: #14152B;
+  --acento: #2B3DFF;
   --display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
   --texto: "Instrument Sans", system-ui, sans-serif;
 }
@@ -43,7 +54,7 @@ button { font: inherit; color: inherit; }
   position: sticky; top: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: 14px clamp(16px, 4vw, 40px);
-  background: rgba(244, 245, 247, .88); backdrop-filter: blur(10px);
+  background: var(--barra-fondo); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--linea);
 }
 .marca { white-space: nowrap; font-family: var(--display); font-weight: 800; font-size: 22px; letter-spacing: -0.04em; text-decoration: none; display: inline-flex; align-items: baseline; }
@@ -68,7 +79,7 @@ button { font: inherit; color: inherit; }
 .variacion span { white-space: nowrap; }
 .pegatina {
   position: absolute; right: 0; top: 34px; max-width: 250px;
-  background: var(--marcador); color: var(--tinta);
+  background: var(--marcador); color: var(--marcador-tinta);
   font-family: var(--display); font-weight: 800; font-size: 21px; line-height: 1.1; letter-spacing: -0.02em;
   padding: 12px 16px 14px; border-radius: 6px; transform: rotate(-3deg);
   box-shadow: 4px 4px 0 var(--tinta);
@@ -79,9 +90,10 @@ button { font: inherit; color: inherit; }
 .leyenda { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--tinta-2); }
 .leyenda span { display: inline-flex; align-items: center; gap: 8px; }
 .linea { display: inline-block; width: 22px; height: 3px; border-radius: 3px; }
-.linea.warren { background: var(--cobalto); }
+.linea.warren { background: #2B3DFF; }
+.linea.angry { background: #E5383B; }
 .linea.rival { background: var(--rival); height: 2px; }
-.rangos, .filtros { display: inline-flex; background: #E8EAEE; border-radius: 999px; padding: 3px; }
+.rangos, .filtros { display: inline-flex; background: var(--rangos); border-radius: 999px; padding: 3px; }
 .rangos button, .filtros button { border: 0; background: transparent; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--tinta-2); cursor: pointer; }
 .rangos button[aria-selected="true"], .filtros button[aria-selected="true"] { background: var(--superficie); color: var(--tinta); box-shadow: 0 1px 2px rgba(20,21,43,.12); }
 .lienzo-heroe { position: relative; height: clamp(240px, 36vw, 360px); }
@@ -91,7 +103,7 @@ button { font: inherit; color: inherit; }
 .meta-texto { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; font-size: 15px; }
 .meta-texto b { font-family: var(--display); font-size: 19px; letter-spacing: -0.01em; }
 .regla-meta { position: relative; height: 34px; margin-top: 14px; }
-.regla-meta .pista { position: absolute; left: 0; right: 0; top: 13px; height: 8px; border-radius: 8px; background: #ECEEF2; }
+.regla-meta .pista { position: absolute; left: 0; right: 0; top: 13px; height: 8px; border-radius: 8px; background: var(--pista); }
 .regla-meta .zona { position: absolute; top: 9px; height: 16px; background: var(--marcador); border-radius: 4px; }
 .regla-meta .cero { position: absolute; top: 6px; width: 2px; height: 22px; background: var(--tinta-3); }
 .regla-meta .yo { position: absolute; top: 4px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: var(--cobalto); border: 3px solid var(--superficie); box-shadow: 0 0 0 1px var(--cobalto); transition: left .6s cubic-bezier(.2,.8,.2,1); }
@@ -119,7 +131,7 @@ button { font: inherit; color: inherit; }
 .cartera { list-style: none; margin: 0; padding: 0; }
 .cartera > li { border-bottom: 1px solid var(--linea); }
 .fila-accion { width: 100%; background: none; border: 0; padding: 14px 8px; text-align: left; cursor: pointer; border-radius: 12px; }
-.fila-accion:hover { background: #F7F8FA; }
+.fila-accion:hover { background: var(--hover); }
 .fila-accion[aria-expanded="true"] { background: var(--cobalto-suave); }
 .ident { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .avatar { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-family: var(--display); font-weight: 800; font-size: 13px; letter-spacing: -0.02em; }
@@ -130,10 +142,10 @@ button { font: inherit; color: inherit; }
 .resultado { justify-self: end; font-weight: 600; font-size: 14px; padding: 3px 9px; border-radius: 8px; white-space: nowrap; }
 .resultado.sube { background: var(--sube-suave); }
 .resultado.baja { background: var(--baja-suave); }
-.resultado.plano { background: #F0F1F4; color: var(--tinta-2); }
+.resultado.plano { background: var(--suave); color: var(--tinta-2); }
 .spark { justify-self: end; }
 .fila-efectivo { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 84px; gap: 12px; align-items: center; padding: 14px 8px; }
-.fila-efectivo .avatar { background: #ECEEF2; color: var(--tinta-2); }
+.fila-efectivo .avatar { background: var(--suave); color: var(--tinta-2); }
 .vacio { padding: 28px 8px; color: var(--tinta-2); font-family: var(--display); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
 
 /* Detalle desplegado */
@@ -154,7 +166,7 @@ button { font: inherit; color: inherit; }
 .catalizador b { font-family: var(--display); font-size: 20px; letter-spacing: -0.02em; white-space: nowrap; }
 
 /* Nota del día */
-.nota { background: var(--tinta); color: #fff; border: 0; }
+.nota { background: var(--nota-fondo); color: #fff; border: 0; }
 .nota .discreto { color: #B9BCCB; }
 .nota h2 { font-size: 24px; margin: 8px 0 12px; }
 .nota .cita { font-size: 17px; line-height: 1.55; color: #E7E8F0; }
@@ -205,7 +217,7 @@ button { font: inherit; color: inherit; }
 .noticia h3 { font-family: var(--texto); font-size: 15px; font-weight: 600; letter-spacing: 0; margin: 0 0 4px; line-height: 1.35; }
 .noticia p { font-size: 14px; color: var(--tinta-2); }
 .noticia .pie-n { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--tinta-3); }
-.chip-tk { font-weight: 600; font-size: 12px; padding: 1px 7px; border-radius: 6px; background: #F0F1F4; color: var(--tinta); }
+.chip-tk { font-weight: 600; font-size: 12px; padding: 1px 7px; border-radius: 6px; background: var(--suave); color: var(--tinta); }
 .chip-tk.mio { background: var(--marcador); }
 
 /* Cómo piensa */
@@ -264,7 +276,7 @@ button { font: inherit; color: inherit; }
     display: grid; grid-template-columns: repeat(5, 1fr);
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-    background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+    background: var(--barra-fondo); backdrop-filter: blur(12px);
     border-top: 1px solid var(--linea);
   }
   .pestanas-movil a { display: grid; justify-items: center; gap: 2px; padding: 6px 0; font-size: 11px; font-weight: 600; color: var(--tinta-2); text-decoration: none; border-radius: 10px; }
@@ -284,3 +296,68 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* Interruptor Little Warren / Angry Buffett */
+.interruptor { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--rangos); gap: 2px; }
+.interruptor button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; cursor: pointer; padding: 5px 12px 5px 6px; border-radius: 999px; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: -0.03em; color: var(--tinta-2); white-space: nowrap; }
+.interruptor button[aria-pressed="true"] { background: var(--superficie); color: var(--tinta); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.interruptor .ico { width: 26px; height: 26px; border-radius: 8px; flex: none; }
+.interruptor .ico-w { display: grid; place-items: center; background: #2B3DFF; }
+.interruptor .ico-w i { width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #FFE14D; }
+html { transition: background-color .35s ease; }
+body { transition: background-color .35s ease, color .35s ease; }
+
+/* Tema Angry Buffett: gris, negro y rojo */
+:root[data-modo="angry"] {
+  --fondo: #1E1F24;
+  --superficie: #27282F;
+  --tinta: #F2F2F5;
+  --tinta-2: #B4B6C0;
+  --tinta-3: #8A8D99;
+  --linea: #383A43;
+  --cobalto: #FF5A5F;
+  --cobalto-suave: rgba(229, 56, 59, .16);
+  --acento: #E5383B;
+  --rival: #9AA0AA;
+  --sube: #3DDC84;
+  --sube-suave: rgba(61, 220, 132, .14);
+  --baja: #FF5A5F;
+  --baja-suave: rgba(255, 90, 95, .15);
+  --marcador: #E5383B;
+  --marcador-tinta: #FFFFFF;
+  --rejilla: #30323A;
+  --cruz: rgba(242,242,245,.3);
+  --tooltip: #000000;
+  --barra-fondo: rgba(30, 31, 36, .9);
+  --suave: #32343C;
+  --hover: #2E3038;
+  --pista: #383A43;
+  --rangos: #32343C;
+  --nota-fondo: #E5383B;
+  color-scheme: dark;
+}
+:root[data-modo="angry"] .pegatina { box-shadow: 4px 4px 0 #000; }
+:root[data-modo="angry"] .nota .discreto { color: #FFD7D8; }
+:root[data-modo="angry"] .nota .cita { color: #fff; }
+:root[data-modo="angry"] .nota .firma { background: #000; color: #fff; }
+:root[data-modo="angry"] .nota details { color: #FFD7D8; }
+:root[data-modo="angry"] .regla-meta .yo { background: #E5383B; box-shadow: 0 0 0 1px #E5383B; }
+:root[data-modo="angry"] .regla-meta .zona { background: #E5383B; opacity: .55; }
+:root[data-modo="angry"] .cifra-gigante .cent { color: var(--tinta-3); }
+:root[data-modo="angry"] .catalizador { background: #E5383B; color: #fff; }
+:root[data-modo="angry"] .chip-tk.mio { background: #E5383B; color: #fff; }
+:root[data-modo="angry"] .op-titulo .auto { background: #E5383B; color: #fff; }
+:root[data-modo="angry"] .op-titulo .verbo.COMPRA { color: #FF7A7E; }
+:root[data-modo="angry"] .barra-precio .pin { background: #fff; border-color: var(--superficie); box-shadow: 0 0 0 1px #fff; }
+:root[data-modo="angry"] .pastilla { background: var(--superficie); }
+:root[data-modo="angry"] .punto-marca { background: #E5383B; }
+:root[data-modo="angry"] .linea.warren { background: #8C96FF; }
+
+@media (max-width: 720px) {
+  .interruptor button { font-size: 13px; padding: 4px 9px 4px 4px; gap: 5px; }
+  .interruptor .ico { width: 22px; height: 22px; border-radius: 7px; }
+  .barra .pastilla { font-size: 0; padding: 0; width: 12px; height: 12px; border: 0; background: var(--tinta-3); }
+  .barra .pastilla.abierto { background: var(--sube); }
+  .barra .pastilla.abierto::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html, body { transition: none; } }
