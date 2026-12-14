@@ -314,19 +314,38 @@
   function alarmas() {
     const pos = EST.posiciones;
     $("alarmas").innerHTML = pos.length ? pos.map(p => {
-      const ds = (p.stop_precio / p.precio_actual - 1) * 100;
-      const dob = (p.objetivo_precio / p.precio_actual - 1) * 100;
-      return `<li><span class="tk">${esc(p.ticker)}</span><span>Vende todo si baja de <b>${n(p.stop_precio)} $</b><span class="distancia">a ${n(Math.abs(ds), 1)} % del precio actual${p.trailing ? ", stop dinámico" : ""}</span>
-        ${p.tp_tomado ? "" : `Cobra la mitad si sube a <b>${n(p.objetivo_precio)} $</b><span class="distancia">a ${n(Math.abs(dob), 1)} % del precio actual</span>`}</span></li>`;
-    }).join("") : `<li><span></span><span>Sin posiciones, sin alarmas.</span></li>`;
+      const lo = p.stop_precio, hi = p.tp_tomado ? Math.max(p.precio_max || p.precio_actual, p.precio_actual) * 1.05 : p.objetivo_precio;
+      const at = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
+      const ds = (p.stop_precio / p.precio_actual - 1) * 100, dob = (p.objetivo_precio / p.precio_actual - 1) * 100;
+      const r = (p.precio_actual / p.precio_medio - 1) * 100;
+      return `<li class="alarma">
+        <div class="alarma-cab"><span class="tk">${esc(p.ticker)}</span><span class="ahora ${cls(r)}">${n(p.precio_actual)} $ (${pctS(r, 1)})</span></div>
+        <div class="barra-precio" role="img" aria-label="${esc(p.ticker)}: precio ${n(p.precio_actual)} dólares, stop ${n(p.stop_precio)}, ${p.tp_tomado ? "objetivo ya cobrado" : "objetivo " + n(p.objetivo_precio)}">
+          <span class="entrada" style="left:${at(p.precio_medio)}%" title="Precio de compra"></span>
+          <span class="pin" style="left:${at(p.precio_actual)}%"></span>
+        </div>
+        <div class="alarma-pie">
+          <span>Vende todo si baja de<b class="baja">${n(p.stop_precio)} $</b>${n(Math.abs(ds), 1)} % por debajo${p.trailing ? ", stop dinámico" : ""}</span>
+          <span class="der">${p.tp_tomado ? `Objetivo cobrado<b class="sube">La mitad, vendida</b>deja correr el resto` : `Cobra la mitad en<b class="sube">${n(p.objetivo_precio)} $</b>${n(Math.abs(dob), 1)} % por encima`}</span>
+        </div>
+      </li>`;
+    }).join("") : `<li class="alarma">Sin posiciones, sin alarmas.</li>`;
 
     const cola = (ORD && ORD.pendientes) || [];
     $("cola").innerHTML = cola.length ? `<div class="cola"><b>${cola.length === 1 ? "1 orden" : cola.length + " órdenes"} en cola</b> para la próxima revisión con el mercado abierto: ${cola.map(o => `${o.tipo === "COMPRA" ? "comprar" : "vender"} <b>${esc(o.ticker)}</b>${o.importe ? ` por ${eur(o.importe, 0)}` : ""}${o.limite ? ` si baja de ${n(o.limite)} $` : ""}`).join(", ")}.</div>` : "";
   }
 
   /* ---------- Actividad ---------- */
+  const esMovil = () => window.matchMedia("(max-width: 720px)").matches;
+  let verTodasOps = false, verTodasNoticias = false;
   function actividad(filtro = "todas") {
-    const ops = [...EST.operaciones].reverse().filter(o => filtro === "todas" || o.tipo === filtro);
+    const todas = [...EST.operaciones].reverse().filter(o => filtro === "todas" || o.tipo === filtro);
+    const limite = verTodasOps ? Infinity : (esMovil() ? 4 : 8);
+    const ops = todas.slice(0, limite);
+    const boton = $("mas-actividad");
+    boton.hidden = todas.length <= limite;
+    boton.textContent = `Ver las ${todas.length} operaciones`;
+    boton.onclick = () => { verTodasOps = true; actividad(filtro); };
     $("actividad").innerHTML = ops.length ? ops.map(o => {
       const verbo = o.tipo === "COMPRA" ? "Compra" : "Vende";
       const auto = o.automatica === "stop" ? "Stop automático" : o.automatica === "objetivo" ? "Objetivo cumplido" : "";
@@ -347,7 +366,12 @@
     const nn = EST.noticias || { items: [] };
     $("fecha-noticias").textContent = nn.fecha ? `${nn.items.length} noticias del ${fLarga(nn.fecha)}` : "";
     const imp = { alcista: "Alcista", bajista: "Bajista", neutral: "Neutral" };
-    $("noticias").innerHTML = nn.items.map(x => `
+    const limite = verTodasNoticias ? Infinity : (esMovil() ? 5 : 15);
+    const boton = $("mas-noticias");
+    boton.hidden = nn.items.length <= limite;
+    boton.textContent = `Ver las ${nn.items.length} noticias`;
+    boton.onclick = () => { verTodasNoticias = true; noticias(); };
+    $("noticias").innerHTML = nn.items.slice(0, limite).map(x => `
       <li class="noticia">
         <span class="marca-impacto ${esc(x.impacto)}" title="${imp[x.impacto] || ""}"></span>
         <div>
@@ -373,6 +397,23 @@
     }));
   }
 
+  function navegacionMovil() {
+    const enlaces = [...document.querySelectorAll(".pestanas-movil a")];
+    const secciones = enlaces.map(a => document.querySelector(a.getAttribute("href")));
+    const obs = new IntersectionObserver(ent => {
+      ent.forEach(e => {
+        if (e.isIntersecting) enlaces.forEach(a => a.classList.toggle("activa", a.getAttribute("href") === "#" + e.target.id));
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    secciones.forEach(s => s && obs.observe(s));
+  }
+
+  // Si vuelves a la pestaña tras un rato, recarga para ver los precios nuevos
+  let cargadaEn = Date.now();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && Date.now() - cargadaEn > 5 * 60 * 1000) location.reload();
+  });
+
   async function iniciar() {
     mercado();
     try {
@@ -383,6 +424,7 @@
       heroe(); resumen(); cartera(); nota(); alarmas(); actividad(); noticias(); piensa();
       pestañas(".rangos button", b => { rango = b.dataset.rango; graficaPrincipal(); });
       pestañas(".filtros button", b => actividad(b.dataset.filtro));
+      navegacionMovil();
     } catch (e) {
       console.error(e);
       $("valor-total").textContent = "Sin datos";

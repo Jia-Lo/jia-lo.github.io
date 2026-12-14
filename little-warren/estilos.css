@@ -162,12 +162,22 @@ button { font: inherit; color: inherit; }
 .nota details { margin-top: 14px; font-size: 14px; color: #B9BCCB; }
 .nota details p { margin-top: 8px; }
 
+/* Alarmas: precio entre stop y objetivo */
+.alarma { display: grid; gap: 6px; padding: 12px 0; border-top: 1px solid var(--linea); }
+.alarma:first-child { border-top: 0; }
+.alarma-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.alarma-cab .tk { font-family: var(--display); font-weight: 800; font-size: 17px; }
+.alarma-cab .ahora { font-size: 14px; font-weight: 600; }
+.barra-precio { position: relative; height: 10px; border-radius: 10px; background: linear-gradient(90deg, var(--baja-suave), #F0F1F4 50%, var(--sube-suave)); }
+.barra-precio .tramo { position: absolute; top: 0; bottom: 0; border-radius: 10px; }
+.barra-precio .pin { position: absolute; top: -5px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: var(--tinta); border: 3px solid var(--superficie); box-shadow: 0 0 0 1px var(--tinta); }
+.barra-precio .entrada { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--tinta-3); }
+.alarma-pie { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--tinta-2); }
+.alarma-pie b { display: block; font-size: 13px; }
+.alarma-pie .der { text-align: right; }
+
 /* Alarmas */
-.alarmas { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
-.alarmas li { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center; font-size: 14px; color: var(--tinta-2); }
-.alarmas .tk { font-family: var(--display); font-weight: 800; color: var(--tinta); }
-.alarmas b { color: var(--tinta); font-weight: 600; }
-.distancia { font-size: 12px; color: var(--tinta-3); display: block; }
+.alarmas { list-style: none; margin: 10px 0 0; padding: 0; }
 .cola { margin-top: 18px; padding: 14px; border-radius: 14px; border: 2px dashed var(--linea); font-size: 14px; color: var(--tinta-2); }
 .cola b { color: var(--tinta); }
 
@@ -212,6 +222,10 @@ button { font: inherit; color: inherit; }
 .piensa summary { cursor: pointer; font-weight: 600; }
 .piensa details p { font-size: 14px; color: var(--tinta-2); margin-top: 6px; }
 
+.ver-mas { margin-top: 12px; width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--linea); background: var(--fondo); font-weight: 600; cursor: pointer; }
+.ver-mas:hover { border-color: var(--tinta-3); }
+.pestanas-movil { display: none; }
+
 .pie { color: var(--tinta-3); font-size: 13px; text-align: center; max-width: 640px; margin: 0 auto; }
 
 @media (max-width: 980px) {
@@ -219,6 +233,43 @@ button { font: inherit; color: inherit; }
   .pegatina { position: static; display: inline-block; margin-top: 18px; }
 }
 @media (max-width: 720px) {
+  html { scroll-padding-top: 64px; }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .barra { padding: 10px 16px; }
+  .marca { font-size: 20px; }
+  .heroe { padding-top: 18px; }
+  .cifra-gigante { font-size: clamp(46px, 15vw, 64px); margin: 4px 0 8px; }
+  .variacion { font-size: 15px; flex-direction: column; gap: 2px; }
+  .pegatina { font-size: 18px; padding: 10px 14px 12px; margin-top: 14px; }
+  .grafica-cab { margin-top: 20px; }
+  .leyenda { font-size: 13px; gap: 6px 14px; }
+  .rangos { width: 100%; }
+  .rangos button { flex: 1; padding: 8px 0; }
+  .lienzo-heroe { height: 230px; }
+  .meta { padding: 14px 16px; }
+  .meta-texto { font-size: 14px; }
+  .dato { padding: 12px 14px; }
+  .dato .n { font-size: 20px; }
+  .fila-accion { padding: 12px 4px; }
+  .avatar { width: 36px; height: 36px; border-radius: 10px; font-size: 12px; }
+  .fila-efectivo .ident { min-width: 0; }
+  .fila-efectivo .sub { display: none !important; }
+  .lienzo-detalle { height: 190px; }
+  .catalizador b { font-size: 17px; }
+  .nota .cita { font-size: 16px; }
+  .op { padding: 14px 0; }
+  .op-titulo .verbo { font-size: 18px; }
+  .op ol { font-size: 14px; }
+  .pestanas-movil {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 6;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.94); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--linea);
+  }
+  .pestanas-movil a { display: grid; justify-items: center; gap: 2px; padding: 6px 0; font-size: 11px; font-weight: 600; color: var(--tinta-2); text-decoration: none; border-radius: 10px; }
+  .pestanas-movil a.activa { color: var(--cobalto); background: var(--cobalto-suave); }
+  .pestanas-movil svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   #actualizado { display: none; }
   .fila-accion .col-ahora small { display: none; }
   .resumen { grid-template-columns: 1fr 1fr; }
