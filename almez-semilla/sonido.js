@@ -1,0 +1,18 @@
+/* Sonido generado al momento: viento, pájaros, la hoja al posarse y gotas bajo tierra. */
+(() => {
+const b = document.querySelector('#sonido'); const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { b.hidden = true; return; }
+let c, m, filtro, viento, on = false, hondo = false, reloj = 0; const r = (a, z) => a + Math.random() * (z - a);
+function monta() {
+  c = new AC(); m = c.createGain(); m.gain.value = 0; m.connect(c.destination);
+  const B = c.createBuffer(2, c.sampleRate * 8, c.sampleRate); for (let k = 0; k < 2; k++) { const d = B.getChannelData(k); let a = 0; for (let i = 0; i < d.length; i++) { a = a * .985 + (Math.random() * 2 - 1) * .12; d[i] = a; } const n = 4000; for (let i = 0; i < n; i++) d[i] = d[i] * i / n + d[d.length - n + i] * (1 - i / n); }
+  const s = c.createBufferSource(); s.buffer = B; s.loop = true; s.loopEnd = 8 - 4000 / c.sampleRate; filtro = c.createBiquadFilter(); filtro.type = 'lowpass'; filtro.frequency.value = 900; const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 130; viento = c.createGain(); viento.gain.value = .5; s.connect(filtro); filtro.connect(hp); hp.connect(viento); viento.connect(m); s.start();
+}
+const env = (g, t, a, p, d) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(p, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
+function pajaro() { const t = c.currentTime + .05, f = r(2600, 4300), n = 2 + Math.floor(r(0, 5)), p = c.createStereoPanner ? c.createStereoPanner() : c.createGain(); if (p.pan) p.pan.value = r(-.8, .8); p.connect(m); for (let i = 0; i < n; i++) { const o = c.createOscillator(), g = c.createGain(), u = t + i * r(.11, .17); o.frequency.setValueAtTime(f * r(.95, 1.1), u); o.frequency.exponentialRampToValueAtTime(f * r(.75, 1.3), u + .08); env(g, u, .012, r(.012, .035), .09); o.connect(g); g.connect(p); o.start(u); o.stop(u + .2); } }
+function gota() { const t = c.currentTime + .02, f = r(700, 1500); for (let i = 0; i < 3; i++) { const o = c.createOscillator(), g = c.createGain(), u = t + i * .21; o.frequency.setValueAtTime(f, u); o.frequency.exponentialRampToValueAtTime(f * 1.7, u + .05); env(g, u, .004, .10 / (1 + i * i * 2), .16); o.connect(g); g.connect(m); o.start(u); o.stop(u + .3); } }
+function posa() { if (!on || !c) return; const t = c.currentTime, B = c.createBuffer(1, c.sampleRate * .5, c.sampleRate), d = B.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() < .045 ? Math.random() * 2 - 1 : 0) * Math.pow(1 - i / d.length, 2.5); const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = B; f.type = 'bandpass'; f.frequency.value = 3400; f.Q.value = .6; g.gain.value = .9; s.connect(f); f.connect(g); g.connect(m); s.start(t); }
+function late() { if (!on) return; const t = c.currentTime; viento.gain.setTargetAtTime(hondo ? .22 : r(.25, .85), t, 1.8); filtro.frequency.setTargetAtTime(hondo ? 170 : r(480, 1300), t, 1.8); if (hondo) { if (Math.random() < .8) gota(); } else if (Math.random() < .55) pajaro(); reloj = setTimeout(late, r(1800, 3800)); }
+b.onclick = () => { on = !on; if (!c) monta(); c.resume(); m.gain.cancelScheduledValues(0); m.gain.setTargetAtTime(on ? .8 : 0, c.currentTime, .4); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Quitar sonido' : 'Activar sonido'; clearTimeout(reloj); if (on) late(); else setTimeout(() => { if (!on) c.suspend(); }, 1600); };
+document.addEventListener('visibilitychange', () => { if (c && on) document.hidden ? c.suspend() : c.resume(); });
+addEventListener('almez:posada', posa); new IntersectionObserver(([e]) => { hondo = e.isIntersecting; }, { rootMargin: '-45% 0px' }).observe(document.querySelector('#raices'));
+})();
