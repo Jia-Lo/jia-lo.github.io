@@ -1,201 +1,7 @@
 {
  "actualizado": "2026-12-29",
  "proxima": "2026-12-31",
- "resumen": "Cinco casas en la selección. La primera llamada, a Essence Alovera Homes.",
- "seleccion": [
-  {
-   "id": "essence-1",
-   "nombre": "Essence Alovera Homes",
-   "municipio": "Alovera",
-   "tipo": "Protegida de precio tasado, obra nueva",
-   "precio": 178444,
-   "total": [
-    202000,
-    208000
-   ],
-   "datos": "2 baños, unos 86 m², terraza de 7 a 8 m², garaje y trastero. Cuatro viviendas, hasta 184.176 €.",
-   "mejor": "a estrenar, dos baños y garaje incluido por poco más de 200.000 € en total.",
-   "peor": "la fecha de entrega y los avales no aparecen en la web.",
-   "nota": 78,
-   "puntos": {
-    "precio": 20,
-    "ubicacion": 15,
-    "vivienda": 16,
-    "estado": 15,
-    "extras": 8,
-    "legal": 4
-   },
-   "falta": [
-    "Fecha de entrega: Fotocasa apunta a 2027, sin confirmar.",
-    "Licencia, calendario de pagos y aval de cada cantidad.",
-    "Inscripción en el registro de demandantes de Castilla-La Mancha."
-   ],
-   "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes/",
-   "dato": "2026-12-28",
-   "dibujo": "bloque",
-   "dorm": 2,
-   "banos": "2 baños",
-   "m2": "86",
-   "terraza": true,
-   "garaje": true,
-   "ascensor": null,
-   "porque": "A estrenar, con garaje y trastero, por poco más de 200.000 € en total."
-  },
-  {
-   "id": "la-paz",
-   "nombre": "Dúplex en travesía La Paz",
-   "municipio": "Alovera",
-   "tipo": "Segunda mano, libre",
-   "precio": 177000,
-   "total": [
-    190000,
-    196000
-   ],
-   "datos": "80 m² construidos y 67 útiles, 2 dormitorios, baño y aseo, 2ª con ascensor, terraza y garaje. Año 2009.",
-   "mejor": "ha bajado de 199.000 a 177.000 €, tiene ascensor y está reformado.",
-   "peor": "67 m² útiles son pocos y no hay dos baños completos.",
-   "nota": 71,
-   "puntos": {
-    "precio": 18,
-    "ubicacion": 15,
-    "vivienda": 15,
-    "estado": 14,
-    "extras": 9,
-    "legal": 0
-   },
-   "falta": [
-    "Si está libre y se puede visitar.",
-    "Tamaño de la terraza.",
-    "Cargas y deuda con la comunidad."
-   ],
-   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-55742-99734811",
-   "dato": "2026-12-14",
-   "precio_anterior": 189000,
-   "dibujo": "duplex",
-   "dorm": 2,
-   "banos": "1 baño y aseo",
-   "m2": "80",
-   "terraza": true,
-   "garaje": true,
-   "ascensor": true,
-   "porque": "Ha bajado dos veces y ya está reformado."
-  },
-  {
-   "id": "alovera-146",
-   "nombre": "Dúplex amplio",
-   "municipio": "Alovera",
-   "tipo": "Segunda mano, libre",
-   "precio": 199000,
-   "total": [
-    214000,
-    220000
-   ],
-   "datos": "146 m² totales, 2 dormitorios, baño y aseo, 2ª planta, garaje y trastero. Año 2006.",
-   "mejor": "mucho espacio por su precio: 1.363 €/m².",
-   "peor": "sin ascensor y con balcón en lugar de terraza.",
-   "nota": 70,
-   "puntos": {
-    "precio": 23,
-    "ubicacion": 15,
-    "vivienda": 16,
-    "estado": 11,
-    "extras": 5,
-    "legal": 0
-   },
-   "falta": [
-    "Si parte de los metros está bajo cubierta.",
-    "Si se puede sacar un tercer dormitorio.",
-    "Cargas y deuda con la comunidad."
-   ],
-   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-38352-112860756",
-   "dato": "2026-11-19",
-   "dibujo": "duplex",
-   "dorm": 2,
-   "banos": "1 baño y aseo",
-   "m2": "146",
-   "terraza": false,
-   "garaje": true,
-   "ascensor": false,
-   "porque": "La que más espacio da por su precio."
-  },
-  {
-   "id": "essence-2",
-   "nombre": "Essence Alovera Homes II",
-   "municipio": "Alovera",
-   "tipo": "Protegida de precio tasado, obra nueva",
-   "precio": 208896,
-   "total": [
-    236000,
-    236000
-   ],
-   "datos": "2 baños, 95 m², terraza de 16,5 m² y garaje.",
-   "mejor": "más metros y el doble de terraza que la primera fase.",
-   "peor": "unos 30.000 € más y tampoco indica la entrega.",
-   "nota": 70,
-   "puntos": {
-    "precio": 15,
-    "ubicacion": 15,
-    "vivienda": 16,
-    "estado": 14,
-    "extras": 8,
-    "legal": 2
-   },
-   "falta": [
-    "Fecha de entrega y licencia.",
-    "Si incluye trastero.",
-    "Avales y calendario de pagos."
-   ],
-   "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes-ii/",
-   "dato": "2026-12-29",
-   "dibujo": "bloque",
-   "dorm": 2,
-   "banos": "2 baños",
-   "m2": "95",
-   "terraza": true,
-   "garaje": true,
-   "ascensor": null,
-   "porque": "A estrenar y con una terraza el doble de grande que la primera."
-  },
-  {
-   "id": "villanueva-centro",
-   "nombre": "Adosado en el centro",
-   "municipio": "Villanueva de la Torre",
-   "tipo": "Segunda mano, libre",
-   "precio": 239900,
-   "total": [
-    257000,
-    265000
-   ],
-   "datos": "156 m², 4 dormitorios, 2 baños y aseo, tres plantas y patio. Año 2004.",
-   "mejor": "una casa con patio y cuatro dormitorios a 1.538 €/m².",
-   "peor": "calefacción eléctrica, sin garaje indicado y coste total alto.",
-   "nota": 66,
-   "puntos": {
-    "precio": 23,
-    "ubicacion": 12,
-    "vivienda": 18,
-    "estado": 9,
-    "extras": 4,
-    "legal": 0
-   },
-   "falta": [
-    "Tamaño del patio.",
-    "Certificado energético, pendiente.",
-    "Cargas y situación legal."
-   ],
-   "enlace": "https://www.indomio.es/anuncios/9798770-869113",
-   "dato": "2026-12-29",
-   "dibujo": "adosado",
-   "dorm": 4,
-   "banos": "2 baños y aseo",
-   "m2": "156",
-   "terraza": true,
-   "garaje": null,
-   "ascensor": false,
-   "porque": "Una casa entera con patio y cuatro dormitorios.",
-   "terraza_txt": "Patio"
-  }
- ],
+ "resumen": "La número 1 es el adosado con patio de Villanueva de la Torre.",
  "promociones": [
   {
    "nombre": "Essence Alovera Homes",
@@ -362,13 +168,6 @@
  ],
  "vigilancia": [
   {
-   "nombre": "Dúplex en Postas",
-   "municipio": "Azuqueca de Henares",
-   "precio": 215000,
-   "detalle": "119 m², 3 dormitorios, 2 baños y terraza. Ha bajado de 220.000 €, pero no tiene ascensor y la descripción niega el garaje.",
-   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-46740-112881974"
-  },
-  {
    "nombre": "Piso en calle Cuenca",
    "municipio": "Azuqueca de Henares",
    "precio": 215000,
@@ -388,13 +187,6 @@
    "precio": 205000,
    "detalle": "2 dormitorios, 2 baños, garaje y trastero. Año 2007. Falta saber si tiene terraza.",
    "enlace": "https://www.yaencontre.com/venta/piso/inmueble-80610-113152674"
-  },
-  {
-   "nombre": "Casa independiente de fondo",
-   "municipio": "Alovera",
-   "precio": 225000,
-   "detalle": "110 m², 4 dormitorios y 3 baños, antes 250.000 €. Hipoges no aclara si está ocupada.",
-   "enlace": "https://realestate.hipoges.com/es/detail/ALRE-04720"
   },
   {
    "nombre": "Casa en calle Sauce",
@@ -442,6 +234,30 @@
   }
  ],
  "descartes": [
+  {
+   "nombre": "Adosado de 5 dormitorios en El Vallejo",
+   "municipio": "Azuqueca de Henares",
+   "precio": 185000,
+   "motivo": "Nuda propiedad: se vende con una persona que conserva el uso."
+  },
+  {
+   "nombre": "Adosado en Belvalle",
+   "municipio": "Meco",
+   "precio": 230000,
+   "motivo": "Nuda propiedad."
+  },
+  {
+   "nombre": "Casa en calle Canadá",
+   "municipio": "Villanueva de la Torre",
+   "precio": 240000,
+   "motivo": "Sin terminar y no admite hipoteca por ahora."
+  },
+  {
+   "nombre": "Casa independiente de fondo",
+   "municipio": "Alovera",
+   "precio": 225000,
+   "motivo": "Sin posesión y sin visitas."
+  },
   {
    "nombre": "Dúplex en La Estación",
    "municipio": "Azuqueca de Henares",
@@ -531,7 +347,7 @@
   {
    "nombre": "Yaencontre",
    "estado": "Revisado",
-   "detalle": "Primera página de Alcalá, Azuqueca y Alovera.",
+   "detalle": "Casas y pisos de Alcalá, Azuqueca, Alovera, Villanueva, Torres, Meco y Villalbilla.",
    "enlace": "https://www.yaencontre.com/venta/pisos/alovera"
   },
   {
@@ -543,7 +359,7 @@
   {
    "nombre": "Habitaclia",
    "estado": "Parcial",
-   "detalle": "Abre, pero sin anuncios dentro del precio buscado.",
+   "detalle": "Los Santos de la Humosa y Villanueva de la Torre.",
    "enlace": "https://www.habitaclia.com/chalets-villanueva_de_la_torre.htm"
   },
   {
@@ -635,6 +451,191 @@
    "estado": "Pendiente",
    "detalle": "Se intentará en la próxima revisión.",
    "enlace": ""
+  }
+ ],
+ "ranking": [
+  {
+   "id": "villanueva-centro",
+   "nombre": "Adosado con patio",
+   "municipio": "Villanueva de la Torre",
+   "tipo": "adosado",
+   "precio": 239900,
+   "total": [
+    257000,
+    265000
+   ],
+   "dorm": 4,
+   "banos": 2.5,
+   "banos_txt": "2 baños y aseo",
+   "m2": 156,
+   "exterior": "patio",
+   "exterior_txt": "Patio",
+   "garaje": null,
+   "ascensor": null,
+   "porque": "La más completa: cuatro dormitorios, patio y tres plantas.",
+   "peor": "Calefacción eléctrica y certificado energético E.",
+   "falta": [
+    "Cuántos metros tiene el patio.",
+    "Si tiene garaje.",
+    "Cuánto se paga de calefacción en invierno.",
+    "Si está libre de cargas."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/casa/inmueble-12192-111680499",
+   "dato": "2026-12-03",
+   "puntos": {
+    "precio": 8,
+    "cerca": 14,
+    "habitaciones": 20,
+    "patio": 20,
+    "grande": 14
+   },
+   "compatibilidad": 76
+  },
+  {
+   "id": "torres-patios",
+   "nombre": "Casa con dos patios",
+   "municipio": "Torres de la Alameda",
+   "tipo": "casa",
+   "precio": 250000,
+   "total": [
+    268000,
+    268000
+   ],
+   "dorm": 3,
+   "banos": 1,
+   "banos_txt": "1 baño",
+   "m2": 141,
+   "exterior": "patio",
+   "exterior_txt": "2 patios",
+   "garaje": null,
+   "ascensor": null,
+   "porque": "Casa de pueblo en parcela de 200 m², a 9 km de Alcalá.",
+   "peor": "Un solo baño, caldera de gasoil y última reforma en 2002.",
+   "falta": [
+    "Si cabe un segundo baño y cuánto costaría.",
+    "Estado del tejado y de las instalaciones.",
+    "Si sigue a la venta: el anuncio es de septiembre."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/casa/inmueble-61740-110914219",
+   "dato": "2026-09-29",
+   "puntos": {
+    "precio": 8,
+    "cerca": 16,
+    "habitaciones": 12,
+    "patio": 20,
+    "grande": 15
+   },
+   "compatibilidad": 71
+  },
+  {
+   "id": "postas",
+   "nombre": "Dúplex de 3 dormitorios",
+   "municipio": "Azuqueca de Henares",
+   "tipo": "duplex",
+   "precio": 215000,
+   "total": [
+    231000,
+    237000
+   ],
+   "dorm": 3,
+   "banos": 2,
+   "banos_txt": "2 baños",
+   "m2": 119,
+   "exterior": "terraza",
+   "exterior_txt": "Terraza",
+   "garaje": false,
+   "ascensor": false,
+   "porque": "Tres dormitorios, dos baños y terraza a buen precio.",
+   "peor": "Segundo sin ascensor, sin garaje y certificado energético F.",
+   "falta": [
+    "Tamaño de la terraza.",
+    "Cómo se aparca en la zona.",
+    "Si hay derramas pendientes."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-46740-112881974",
+   "dato": "2026-12-09",
+   "precio_anterior": 220000,
+   "puntos": {
+    "precio": 15,
+    "cerca": 14,
+    "habitaciones": 16,
+    "patio": 8,
+    "grande": 9
+   },
+   "compatibilidad": 62
+  },
+  {
+   "id": "la-paz",
+   "nombre": "Dúplex en travesía La Paz",
+   "municipio": "Alovera",
+   "tipo": "duplex",
+   "precio": 177000,
+   "total": [
+    190000,
+    196000
+   ],
+   "dorm": 2,
+   "banos": 1.5,
+   "banos_txt": "1 baño y aseo",
+   "m2": 80,
+   "exterior": "terraza",
+   "exterior_txt": "Terraza",
+   "garaje": true,
+   "ascensor": true,
+   "porque": "La más barata, reformada, con garaje y ascensor.",
+   "peor": "Solo tiene 67 m² útiles.",
+   "falta": [
+    "Tamaño de la terraza.",
+    "Por qué ha bajado dos veces de precio.",
+    "Si está libre de cargas."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-55742-99734811",
+   "dato": "2026-12-14",
+   "precio_anterior": 189000,
+   "puntos": {
+    "precio": 24,
+    "cerca": 12,
+    "habitaciones": 10,
+    "patio": 8,
+    "grande": 5
+   },
+   "compatibilidad": 59
+  },
+  {
+   "id": "alovera-146",
+   "nombre": "Dúplex amplio",
+   "municipio": "Alovera",
+   "tipo": "duplex",
+   "precio": 199000,
+   "total": [
+    214000,
+    220000
+   ],
+   "dorm": 2,
+   "banos": 1.5,
+   "banos_txt": "1 baño y aseo",
+   "m2": 146,
+   "exterior": "balcon",
+   "exterior_txt": "Balcón",
+   "garaje": true,
+   "ascensor": false,
+   "porque": "Mucho espacio por poco dinero, con garaje y trastero.",
+   "peor": "Segundo sin ascensor y solo 103 m² útiles.",
+   "falta": [
+    "Si se puede sacar un tercer dormitorio.",
+    "Cuántos metros están bajo cubierta.",
+    "Si sigue a la venta: el anuncio es de noviembre."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-38352-112860756",
+   "dato": "2026-11-19",
+   "puntos": {
+    "precio": 18,
+    "cerca": 12,
+    "habitaciones": 10,
+    "patio": 3,
+    "grande": 11
+   },
+   "compatibilidad": 54
   }
  ]
 }
