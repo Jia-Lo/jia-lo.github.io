@@ -27,4 +27,12 @@ La calcula `comprobar.py`, que también ordena el ranking. No se escribe a mano.
 
 Campos: `tipo` (`casa`, `adosado`, `duplex`, `piso`), `dorm`, `banos` (un aseo cuenta 0,5), `banos_txt`, `m2`, `exterior` (`patio`, `jardin`, `terraza`, `balcon` o `null`), `exterior_txt`, `garaje` y `ascensor` (`true`, `false` o `null` sin dato), `porque` (75 caracteres como máximo).
 
+## Favoritos, rebajadas y vendidas
+
+- Los favoritos se guardan en el navegador de cada visitante, así que no se pueden ver desde aquí. Por eso se siguen **todas** las casas que han pasado por el ranking.
+- `estado`: `venta` o `vendida`. Una casa que sale del ranking pasa a `seguidas` con sus datos completos y el mismo `id`; nunca se borra.
+- Si el anuncio ha desaparecido o figura vendido, pasa a `seguidas` con `estado: vendida`. Si la web falla o bloquea, no se marca: se deja como estaba.
+- Si baja el precio, se cambian `precio` y `total`, y el anterior va en `precio_anterior`. La página pone sola el cartel «Rebajada».
+- Al cambiar `index.html`, se suma 1 a `V` y a `version` de `datos.json`: así se recarga la página de quien tenga una copia antigua.
+
 La página se lee en un minuto. No se añaden secciones ni texto.

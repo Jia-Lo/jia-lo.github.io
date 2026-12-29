@@ -489,7 +489,8 @@
     "patio": 20,
     "grande": 14
    },
-   "compatibilidad": 76
+   "compatibilidad": 76,
+   "estado": "venta"
   },
   {
    "id": "torres-patios",
@@ -525,7 +526,8 @@
     "patio": 20,
     "grande": 15
    },
-   "compatibilidad": 71
+   "compatibilidad": 71,
+   "estado": "venta"
   },
   {
    "id": "postas",
@@ -562,7 +564,8 @@
     "patio": 8,
     "grande": 9
    },
-   "compatibilidad": 62
+   "compatibilidad": 62,
+   "estado": "venta"
   },
   {
    "id": "la-paz",
@@ -599,7 +602,8 @@
     "patio": 8,
     "grande": 5
    },
-   "compatibilidad": 59
+   "compatibilidad": 59,
+   "estado": "venta"
   },
   {
    "id": "alovera-146",
@@ -635,7 +639,10 @@
     "patio": 3,
     "grande": 11
    },
-   "compatibilidad": 54
+   "compatibilidad": 54,
+   "estado": "venta"
   }
- ]
+ ],
+ "version": 5,
+ "seguidas": []
 }

@@ -40,6 +40,19 @@ ol{list-style:none;margin:0;padding:0}
 .m2{display:block;text-align:center;color:var(--az);font-weight:700;margin-top:12px;font-size:.98rem}
 .x{padding:0 0 22px}.x p{margin:0 0 8px}.x ul{margin:0 0 16px;padding-left:20px}
 .b{display:block;text-align:center;background:var(--az);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:15px}
+.c{position:relative}
+.c>.fav{position:absolute;right:-6px;top:8px;width:46px;height:46px;padding:9px;color:#6b7a82}
+.fav svg{width:28px;height:28px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.c>.fav[aria-pressed=true]{color:#d0342c}.fav[aria-pressed=true] svg{fill:currentColor}
+.k{padding-right:44px}
+.ca{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:800;font-size:.95rem;padding:5px 2px;background:#d0342c;color:#fff}
+.ca.ve{background:var(--t)}.vendida .d svg{filter:grayscale(1);opacity:.55}.vendida .p{text-decoration:line-through;color:var(--s)}.vendida .p small{display:none}
+.ba{display:block;color:#b3271f;font-weight:700;margin-top:2px}
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eaf0f2;border-radius:14px;padding:4px;margin:0 0 16px}
+.tb button{border:0;background:none;font:700 1rem inherit;font-family:inherit;color:var(--s);padding:12px 6px;border-radius:11px;cursor:pointer}
+.tb [aria-pressed=true]{background:#fff;color:var(--t);box-shadow:0 1px 3px #16232b33}
+.va{padding:26px 0;border-top:1px solid var(--l)}
+[hidden]{display:none!important}
 .le{display:flex;gap:16px;flex-wrap:wrap;color:var(--s);font-size:.9rem;margin:0 0 6px}
 .le i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;background:#dfe5e7}.le .si{background:#8fd0aa}.le .me{background:#f3cd6b}
 details{border-top:1px solid var(--l)}details:last-of-type{border-bottom:1px solid var(--l)}
@@ -54,9 +67,11 @@ details>summary{padding:18px 0;font-weight:700;font-size:1.1rem;cursor:pointer}
 <body>
 <div class="w">
 <h1 id="t">Las 5 mejores casas para irte a vivir ya</h1><p id="f">Cargando…</p>
+<div class="tb"><button type="button" id="br" aria-pressed="true">Ranking</button><button type="button" id="bf" aria-pressed="false">Favoritos</button></div>
 <p class="le"><span><i class="si"></i>Lo cumple</span><span><i class="me"></i>A medias</span><span><i></i>Punto flojo</span></p>
 <p class="le">Entre paréntesis, el precio final estimado con impuestos, notaría, registro y gestión. No incluye reforma ni reserva.</p>
 <ol id="o"></ol>
+<div id="fa" hidden></div>
 <div class="z" id="z"></div>
 <p class="av">La búsqueda la hace un agente de inteligencia artificial y puede equivocarse. Confirma precio y disponibilidad con el anunciante. Los dibujos no son fotos de las casas.</p>
 </div>
@@ -74,18 +89,31 @@ duplex:`<path d="M28 60 80 26l52 34z" fill="#d9654a"/><path d="M36 60h88v60H36z"
 piso:`<path d="M40 24h80v96H40z" fill="#fff"/>${[34,62,90].map(y=>v(48,y)+v(71,y)+v(94,y)).join("")}<path d="M44 55h72M44 83h72M44 111h72" stroke="#14587a" stroke-width="2.500"/>${S}`};
 const niv=(p,m)=>p/m>=.7?["si","lo cumple"]:p/m>=.4?["me","a medias"]:["","punto flojo"];
 const sn=(x,a,b)=>x===true?a:x===false?b:"";
-const casa=(c,i)=>`<li class="c"><button type="button" aria-expanded="false" aria-controls="x${i}"><span class="top"><span class="d"><svg viewBox="0 0 160 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${(DIB[c.tipo]||DIB.piso).replace(c.garaje===true?"~":'<path d="M46 98h28v22H46z" fill="#b9c8cf"/>',v(50,98))}</svg><span class="n">${i+1}</span></span>
+const V=5,LL="casas-favoritos";let favs={},D;try{favs=JSON.parse(localStorage.getItem(LL))||{}}catch{}
+const guarda=()=>{try{localStorage.setItem(LL,JSON.stringify(favs));return true}catch{return false}};
+const casa=(c,i,g)=>{const ve=c.estado==="vendida",ant=Math.max(c.precio_anterior||0,g?g.precio:0),baja=!ve&&ant>c.precio?ant-c.precio:0,x=(g?"f":"r")+i;return `<li class="c ${ve?"vendida":""}"><button type="button" aria-expanded="false" aria-controls="${x}"><span class="top"><span class="d"><svg viewBox="0 0 160 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${(DIB[c.tipo]||DIB.piso).replace(c.garaje===true?"~":'<path d="M46 98h28v22H46z" fill="#b9c8cf"/>',v(50,98))}</svg>${g?"":`<span class="n">${i+1}</span>`}${ve?`<span class="ca ve">Vendida</span>`:baja?`<span class="ca">Rebajada</span>`:""}</span>
 <span><span class="k ${c.compatibilidad>=70?"":"m"}">${c.compatibilidad>=70?"Muy compatible":c.compatibilidad>=50?"Compatible":"Poco compatible"}, ${c.compatibilidad} %</span><span class="u"><svg viewBox="0 0 24 24" aria-hidden="true">${I.cerca}</svg><mark>${e(c.municipio)}</mark></span><span class="l">${e(c.nombre)}</span></span></span>
-<span class="p">${eur(c.precio)} <small>(${eur(c.total[1])} en total)</small></span>
+<span class="p">${eur(c.precio)} <small>(${eur(c.total[1])} en total)</small></span>${ve?`<span class="ba">El anuncio ya no está a la venta.</span>`:baja?`<span class="ba">Ha bajado ${eur(baja)}</span>`:""}
 <span class="h">${[c.dorm+" dormitorios",c.banos_txt,c.m2+" m²",c.exterior_txt&&c.exterior_txt.toLowerCase(),sn(c.garaje,"garaje","")].filter(Boolean).map(e).join(", ")}</span>
 <span class="r">${R.map(([k,n,m])=>{const q=niv(c.puntos[k],m);return `<span class="${q[0]}" title="${n}: ${q[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${n}</span>`}).join("")}</span><span class="m2">Me interesa, ver más</span></button>
-<div class="x" id="x${i}" hidden><p><b>${e(c.porque)}</b></p><p><b>Ojo:</b> ${e(c.peor)}</p>${c.precio_anterior?`<p>Ha bajado ${eur(c.precio_anterior-c.precio)}.</p>`:""}<p>Con impuestos y gastos: ${c.total[0]!==c.total[1]?"entre "+eur(c.total[0])+" y "+eur(c.total[1])+", según el impuesto que toque":"unos "+eur(c.total[1])}. No incluye reforma ni reserva.</p><p><b>Pregunta al llamar:</b></p><ul>${c.falta.map(f=>`<li>${e(f)}</li>`).join("")}</ul><a class="b" href="${u(c.enlace)}" target="_blank" rel="noopener">Ver fotos y anuncio</a><p class="av" style="margin-top:10px">Anuncio con fecha del ${dia(c.dato)}.</p></div></li>`;
+<div class="x" id="${x}" hidden><p><b>${e(c.porque)}</b></p><p><b>Ojo:</b> ${e(c.peor)}</p><p>Con impuestos y gastos: ${c.total[0]!==c.total[1]?"entre "+eur(c.total[0])+" y "+eur(c.total[1])+", según el impuesto que toque":"unos "+eur(c.total[1])}. No incluye reforma ni reserva.</p><p><b>Pregunta al llamar:</b></p><ul>${c.falta.map(f=>`<li>${e(f)}</li>`).join("")}</ul><a class="b" href="${u(c.enlace)}" target="_blank" rel="noopener">Ver fotos y anuncio</a><p class="av" style="margin-top:10px">Anuncio con fecha del ${dia(c.dato)}.</p></div><button type="button" class="fav" data-id="${e(c.id)}" aria-pressed="${!!favs[c.id]}" aria-label="Guardar en favoritos: ${e(c.nombre)}, ${e(c.municipio)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.500 15.500 3.500 9.200A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 8.500 2.700c0 6.300-8.500 11.300-8.500 11.300z"/></svg></button></li>`};
+const todas=()=>[...D.ranking,...D.seguidas];
+function abre(z){z.querySelectorAll(".c>button[aria-controls]").forEach(b=>b.onclick=()=>{const x=b.nextElementSibling;x.hidden=!x.hidden;b.setAttribute("aria-expanded",!x.hidden);b.querySelector(".m2").textContent=x.hidden?"Me interesa, ver más":"Cerrar"});
+ z.querySelectorAll(".fav").forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(favs[id])delete favs[id];else{const c=todas().find(c=>c.id===id);favs[id]={precio:c.precio,casa:c}}
+  if(!guarda())alert("Este navegador no permite guardar favoritos. Prueba fuera del modo privado.");pinta()})}
+function pinta(){const ab=[...document.querySelectorAll(".x:not([hidden])")].map(x=>x.id),ids=Object.keys(favs);
+ o.innerHTML=D.ranking.map((c,i)=>casa(c,i)).join("");abre(o);
+ fa.innerHTML=ids.length?`<ol>${ids.map((id,i)=>casa(todas().find(c=>c.id===id)||favs[id].casa,i,favs[id])).join("")}</ol>`:'<p class="va">Todavía no has guardado ninguna casa. Toca el corazón de las que te gusten y aparecerán aquí.</p>';abre(fa);
+ ab.forEach(id=>{const x=document.getElementById(id);if(x)x.previousElementSibling.click()});
+ bf.textContent=ids.length?`Favoritos (${ids.length})`:"Favoritos"}
+const ver=f=>{fa.hidden=!f;o.hidden=f;bf.setAttribute("aria-pressed",f);br.setAttribute("aria-pressed",!f)};
+br.onclick=()=>ver(false);bf.onclick=()=>ver(true);
 const fi=(b,s,l)=>{const x=u(l);return `<${x?`a href="${x}" target="_blank" rel="noopener"`:"div"} class="f"><b>${b}</b><span>${s}</span></${x?"a":"div"}>`},de=(t,h)=>`<details><summary>${t}</summary>${h}</details>`;
-fetch("datos.json?t="+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+fetch("datos.json?t="+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(d=>{D=d;
+ if(d.version>V&&new URLSearchParams(location.search).get("v")!==String(d.version)){location.replace("?v="+d.version);return}
  const n=d.ranking.length;if(n!==5)t.textContent=n===1?"La mejor casa para irte a vivir ya":`Las ${n} mejores casas para irte a vivir ya`;
  f.textContent=`Actualizado el ${dia(d.actualizado)}. Próxima búsqueda, el ${dia(d.proxima)}.`;
- o.innerHTML=d.ranking.map(casa).join("");
- o.querySelectorAll(".c>button").forEach(b=>b.onclick=()=>{const x=b.nextElementSibling;x.hidden=!x.hidden;b.setAttribute("aria-expanded",!x.hidden);b.querySelector(".m2").textContent=x.hidden?"Me interesa, ver más":"Cerrar"});
+ pinta();
  const pr=p=>d.promociones.filter(x=>x.protegida===p).sort((a,b)=>(a.desde??1e9)-(b.desde??1e9)).map(x=>fi(`${e(x.nombre)}, ${e(x.municipio)}`,`${x.desde?"Desde "+eur(x.desde)+" más IVA":"Sin precio"}. ${e(x.estado)}. ${e(x.detalle)}`,x.enlace)).join("");
  z.innerHTML=de("Vivienda protegida nueva",pr(true))+de("Obra nueva libre",pr(false))+de("Noticias de la zona",d.noticias.map(x=>fi(e(x.titulo),`${e(x.resumen)} ${e(x.fuente)}, ${dia(x.fecha)}.`,x.enlace)).join(""))
  +de("Casas en espera y descartadas",d.vigilancia.map(x=>fi(`En espera: ${e(x.nombre)}, ${e(x.municipio)}`,`${eur(x.precio)}. ${e(x.detalle)}`,x.enlace)).join("")+d.descartes.map(x=>fi(`Descartada: ${e(x.nombre)}, ${e(x.municipio)}`,e(x.motivo))).join(""))
