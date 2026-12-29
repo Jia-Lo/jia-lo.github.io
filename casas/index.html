@@ -28,9 +28,11 @@ ol{list-style:none;margin:0;padding:0}
 .n{position:absolute;left:0;top:0;background:var(--t);color:#fff;font-weight:800;font-size:1.35rem;line-height:1;padding:8px 12px 9px;border-radius:0 0 14px 0}
 .c:first-child .n{background:#ffd25e;color:var(--t)}
 .k{font-weight:700;color:var(--v);display:block;font-size:.98rem}.k.m{color:var(--a)}
-.p{display:block;font-size:1.8rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.p{display:block;margin-top:12px;font-size:1.8rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.p small{font-size:1.12rem;font-weight:700;letter-spacing:0;color:var(--az);white-space:nowrap}
+.u{display:flex;gap:5px;align-items:flex-start;margin:5px 0 6px;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.25}.u svg{flex:none;width:23px;height:23px;margin-top:2px;fill:none;stroke:#c0392b;stroke-width:2.4;stroke-linejoin:round}.u mark{background:#ffe08a;color:inherit;padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .l{display:block;font-weight:500;line-height:1.25}
-.h{display:block;color:var(--s);font-size:.95rem;margin-top:12px}
+.h{display:block;color:var(--s);font-size:.95rem;margin-top:4px}
 .r{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
 .r span{border-radius:10px;padding:8px 2px 7px;text-align:center;font-size:.76rem;line-height:1.15;background:#f0f3f4;color:#5b6a72}
 .r svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -46,13 +48,14 @@ details>summary{padding:18px 0;font-weight:700;font-size:1.1rem;cursor:pointer}
 .f{display:block;padding:12px 0;border-top:1px solid var(--l);color:inherit;text-decoration:none}.f b{display:block}.f span{color:var(--s);font-size:.95rem}a.f b{color:var(--az)}
 .av{color:var(--s);font-size:.9rem;margin:20px 0 0}
 :focus-visible{outline:3px solid #f5b72e;outline-offset:2px}
-@media(min-width:620px){.top{grid-template-columns:170px 1fr;gap:20px}.d{height:130px}.p{font-size:2.2rem}.r span{font-size:.9rem}}
+@media(min-width:620px){.top{grid-template-columns:170px 1fr;gap:20px}.d{height:130px}.p{font-size:2.2rem}.p small{font-size:1.25rem}.u{font-size:1.6rem}.r span{font-size:.9rem}}
 </style>
 </head>
 <body>
 <div class="w">
 <h1 id="t">Las 5 mejores casas para irte a vivir ya</h1><p id="f">Cargando…</p>
 <p class="le"><span><i class="si"></i>Lo cumple</span><span><i class="me"></i>A medias</span><span><i></i>Punto flojo</span></p>
+<p class="le">Entre paréntesis, el precio final estimado con impuestos, notaría, registro y gestión. No incluye reforma ni reserva.</p>
 <ol id="o"></ol>
 <div class="z" id="z"></div>
 <p class="av">La búsqueda la hace un agente de inteligencia artificial y puede equivocarse. Confirma precio y disponibilidad con el anunciante. Los dibujos no son fotos de las casas.</p>
@@ -72,10 +75,11 @@ piso:`<path d="M40 24h80v96H40z" fill="#fff"/>${[34,62,90].map(y=>v(48,y)+v(71,y
 const niv=(p,m)=>p/m>=.7?["si","lo cumple"]:p/m>=.4?["me","a medias"]:["","punto flojo"];
 const sn=(x,a,b)=>x===true?a:x===false?b:"";
 const casa=(c,i)=>`<li class="c"><button type="button" aria-expanded="false" aria-controls="x${i}"><span class="top"><span class="d"><svg viewBox="0 0 160 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${(DIB[c.tipo]||DIB.piso).replace(c.garaje===true?"~":'<path d="M46 98h28v22H46z" fill="#b9c8cf"/>',v(50,98))}</svg><span class="n">${i+1}</span></span>
-<span><span class="k ${c.compatibilidad>=70?"":"m"}">${c.compatibilidad>=70?"Muy compatible":c.compatibilidad>=50?"Compatible":"Poco compatible"}, ${c.compatibilidad} %</span><span class="p">${eur(c.precio)}</span><span class="l">${e(c.nombre)}, ${e(c.municipio)}</span></span></span>
+<span><span class="k ${c.compatibilidad>=70?"":"m"}">${c.compatibilidad>=70?"Muy compatible":c.compatibilidad>=50?"Compatible":"Poco compatible"}, ${c.compatibilidad} %</span><span class="u"><svg viewBox="0 0 24 24" aria-hidden="true">${I.cerca}</svg><mark>${e(c.municipio)}</mark></span><span class="l">${e(c.nombre)}</span></span></span>
+<span class="p">${eur(c.precio)} <small>(${eur(c.total[1])} en total)</small></span>
 <span class="h">${[c.dorm+" dormitorios",c.banos_txt,c.m2+" m²",c.exterior_txt&&c.exterior_txt.toLowerCase(),sn(c.garaje,"garaje","")].filter(Boolean).map(e).join(", ")}</span>
 <span class="r">${R.map(([k,n,m])=>{const q=niv(c.puntos[k],m);return `<span class="${q[0]}" title="${n}: ${q[1]}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${n}</span>`}).join("")}</span><span class="m2">Me interesa, ver más</span></button>
-<div class="x" id="x${i}" hidden><p><b>${e(c.porque)}</b></p><p><b>Ojo:</b> ${e(c.peor)}</p>${c.precio_anterior?`<p>Ha bajado ${eur(c.precio_anterior-c.precio)}.</p>`:""}<p>Con impuestos y gastos: ${c.total[0]!==c.total[1]?"entre "+eur(c.total[0])+" y ":"unos "}${eur(c.total[1])}, sin reforma.</p><p><b>Pregunta al llamar:</b></p><ul>${c.falta.map(f=>`<li>${e(f)}</li>`).join("")}</ul><a class="b" href="${u(c.enlace)}" target="_blank" rel="noopener">Ver fotos y anuncio</a><p class="av" style="margin-top:10px">Anuncio con fecha del ${dia(c.dato)}.</p></div></li>`;
+<div class="x" id="x${i}" hidden><p><b>${e(c.porque)}</b></p><p><b>Ojo:</b> ${e(c.peor)}</p>${c.precio_anterior?`<p>Ha bajado ${eur(c.precio_anterior-c.precio)}.</p>`:""}<p>Con impuestos y gastos: ${c.total[0]!==c.total[1]?"entre "+eur(c.total[0])+" y "+eur(c.total[1])+", según el impuesto que toque":"unos "+eur(c.total[1])}. No incluye reforma ni reserva.</p><p><b>Pregunta al llamar:</b></p><ul>${c.falta.map(f=>`<li>${e(f)}</li>`).join("")}</ul><a class="b" href="${u(c.enlace)}" target="_blank" rel="noopener">Ver fotos y anuncio</a><p class="av" style="margin-top:10px">Anuncio con fecha del ${dia(c.dato)}.</p></div></li>`;
 const fi=(b,s,l)=>{const x=u(l);return `<${x?`a href="${x}" target="_blank" rel="noopener"`:"div"} class="f"><b>${b}</b><span>${s}</span></${x?"a":"div"}>`},de=(t,h)=>`<details><summary>${t}</summary>${h}</details>`;
 fetch("datos.json?t="+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
  const n=d.ranking.length;if(n!==5)t.textContent=n===1?"La mejor casa para irte a vivir ya":`Las ${n} mejores casas para irte a vivir ya`;
