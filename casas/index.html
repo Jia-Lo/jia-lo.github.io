@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casas en el Corredor del Henares</title>
+<meta name="description" content="Selección de casas, obra nueva y vivienda protegida entre Torrejón y Guadalajara, revisada cada dos días.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1d4b57">
+<meta property="og:title" content="Casas en el Corredor del Henares">
+<meta property="og:description" content="Lista corta, obra nueva y vivienda protegida, revisadas cada dos días.">
+<meta property="og:url" content="https://jia-lo.github.io/casas/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{--rio:#1d4b57;--rio-hondo:#12343d;--agua:#dbe8ea;--papel:#f6f9f9;--blanco:#fff;--texto:#1b2e33;--suave:#4c6268;--linea:#c3d3d6;--trigo:#f2c14b;--baja:#0d6b45;--ojo:#9c2f22}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--papel);color:var(--texto);font:400 17px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+.ancho{max-width:860px;margin:0 auto;padding:0 18px}
+a{color:var(--rio);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--trigo);outline-offset:2px}
+header{background:var(--rio);color:#fff;padding:30px 0 0}
+h1{font-size:clamp(1.9rem,7.6vw,3.2rem);line-height:1.05;letter-spacing:-.025em;font-weight:800;margin:0 0 12px;max-width:13ch}
+header p{margin:0;color:#dcebee;max-width:52ch}
+.mapa{position:relative;height:216px;margin:20px -18px 0;overflow:hidden}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.par{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;color:#fff;font:500 12.5px/1.1 inherit;font-family:inherit}
+.par i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:14px;height:14px;border-radius:14px;background:var(--rio-hondo);border:2px solid #fff;font:800 13px/22px inherit;font-style:normal;font-family:inherit}
+.par.con i{min-width:27px;height:27px;background:var(--trigo);color:#1b2e33;border-color:var(--trigo)}
+.par span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;top:39px;font-size:12.5px}
+.par.arriba span{top:auto;bottom:39px}
+.par[aria-pressed=true] i{box-shadow:0 0 0 4px #ffffff88}
+.par[aria-pressed=true] span{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:var(--rio-hondo)}
+nav .ancho{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;white-space:nowrap;padding:13px 0;font-weight:500;font-size:.95rem}
+#filtro{margin:18px 0 0;padding:10px 14px;background:var(--trigo);display:flex;justify-content:space-between;gap:12px;align-items:center}
+#filtro[hidden]{display:none}
+#filtro button{background:none;border:0;font:700 .95rem inherit;font-family:inherit;text-decoration:underline;padding:8px 0;cursor:pointer;color:inherit}
+section{padding:34px 0 6px}
+h2{font-size:1.55rem;letter-spacing:-.015em;line-height:1.15;margin:0 0 4px}
+.nota{color:var(--suave);margin:0 0 14px;max-width:62ch}
+.casa{background:var(--blanco);border-top:4px solid var(--rio);padding:18px;margin:0 0 18px}
+.casa:first-of-type{border-top-color:var(--trigo)}
+.cab{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.casa h3{margin:0;font-size:1.2rem;line-height:1.2}
+.lugar{color:var(--suave);margin:2px 0 0}
+.punt{flex:none;text-align:right;line-height:1}
+.punt b{font-size:1.9rem;letter-spacing:-.03em}
+.punt span{display:block;font-size:.8rem;color:var(--suave);margin-top:3px}
+.precio{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;margin:14px 0 8px}
+.precio b{font-size:1.65rem;letter-spacing:-.02em}
+.precio s{color:var(--suave)}
+.baja{color:var(--baja);font-weight:700}
+.total{width:100%;color:var(--suave)}
+.datos{margin:0 0 12px}
+.pros{margin:0 0 8px}.pros strong{color:var(--baja)}.contra strong{color:var(--ojo)}
+details{border-top:1px solid var(--linea);margin-top:14px}
+summary{padding:12px 0;font-weight:700;cursor:pointer}
+details ul{margin:0 0 12px;padding-left:20px}
+.crit{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center;font-size:.93rem;margin:0 0 14px}
+.crit div{height:8px;background:var(--agua)}.crit div i{display:block;height:100%;background:var(--rio)}
+.pie{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;margin-top:6px;font-size:.93rem;color:var(--suave)}
+.ver{display:inline-block;background:var(--rio);color:#fff;text-decoration:none;font-weight:700;padding:11px 16px;font-size:1rem}
+.lista{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--linea)}
+.lista li{padding:14px 0;border-bottom:1px solid var(--linea)}
+.lista .f{display:flex;justify-content:space-between;gap:14px}
+.lista .f b:last-child{white-space:nowrap}
+.lista p{margin:3px 0 0;color:var(--suave)}
+.estado{font-weight:700;color:var(--texto)}
+.cerr{color:var(--ojo)}
+.vacio{color:var(--suave);padding:6px 0 18px}
+footer{background:var(--agua);margin-top:34px;padding:26px 0 40px;font-size:.95rem}
+footer p{max-width:64ch;margin:0 0 10px}
+@media(min-width:700px){.mapa{height:240px;margin:20px 0 0}.par span{font-size:14px}.casa{padding:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="ancho">
+<h1>Casas en el Corredor del Henares</h1>
+<p id="fecha">Cargando la última revisión…</p>
+<div class="mapa" id="mapa" role="group" aria-label="Filtrar por municipio"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+</div></header>
+<nav aria-label="Secciones"><div class="ancho"><a href="#seleccion">Selección</a><a href="#promociones">Obra nueva y protegida</a><a href="#vigilancia">En vigilancia</a><a href="#noticias">Noticias</a><a href="#descartes">Descartadas</a><a href="#portales">Portales</a></div></nav>
+<main class="ancho">
+<div id="filtro" hidden role="status"><span></span><button type="button">Ver todos</button></div>
+<section id="seleccion"><h2>Selección</h2><p class="nota">Las que merece la pena llamar o visitar, de mejor a peor nota.</p><div></div></section>
+<section id="promociones"><h2>Obra nueva y vivienda protegida</h2><p class="nota">El precio «desde» suele ser el de la vivienda más pequeña y no incluye el IVA.</p><div></div></section>
+<section id="vigilancia"><h2>En vigilancia</h2><p class="nota">Interesan si bajan de precio o si se aclara lo que falta.</p><div></div></section>
+<section id="noticias"><h2>Noticias de vivienda en la zona</h2><div></div></section>
+<section id="descartes"><h2>Descartadas</h2><p class="nota">Para no volver a perder tiempo con ellas.</p><div></div></section>
+<section id="portales"><h2>Portales</h2><p class="nota">Qué se ha podido revisar y qué hay que mirar a mano.</p><div></div></section>
+</main>
+<footer><div class="ancho">
+<p>La búsqueda la hace un agente de inteligencia artificial, que puede equivocarse. Las fichas pueden proceder de copias guardadas, así que confirma precio y disponibilidad con el anunciante.</p>
+<p>El coste total es una estimación: suma impuestos y unos 3.000 € de gastos, sin reforma. La nota es orientativa y no sustituye a un abogado, un técnico ni un asesor hipotecario.</p>
+</div></footer>
+<script>
+const PAR={ "Torrejón de Ardoz":[11,50,0],"Alcalá de Henares":[31,50,0],"Azuqueca de Henares":[55,50,0],"Alovera":[72,50,0],"Guadalajara":[90,50,0],
+"Loeches":[14,79,0],"Torres de la Alameda":[37,79,0],"Chiloeches":[79,79,0],"Meco":[41,23,1],"Villanueva de la Torre":[60,23,1],"Cabanillas del Campo":[85,23,1]};
+const CORTO={"Torrejón de Ardoz":"Torrejón","Alcalá de Henares":"Alcalá","Azuqueca de Henares":"Azuqueca","Villanueva de la Torre":"Villanueva","Cabanillas del Campo":"Cabanillas","Torres de la Alameda":"Torres"};
+const UNE=[["Loeches","Torrejón de Ardoz"],["Torres de la Alameda","Alcalá de Henares"],["Chiloeches","Guadalajara"],["Meco","Alcalá de Henares"],["Villanueva de la Torre","Azuqueca de Henares"],["Cabanillas del Campo","Guadalajara"]];
+const CRIT=[["precio","Precio",25],["ubicacion","Ubicación",20],["vivienda","Vivienda",20],["estado","Estado",15],["extras","Extras",10],["legal","Seguridad jurídica",10]];
+const $=s=>document.querySelector(s),e=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const url=u=>/^https:\/\//.test(u||"")?e(u):"";
+const eur=n=>n==null?"Sin precio":String(n).replace(/\B(?=(\d{3})+$)/g,".")+" €";
+const dia=(s,h)=>new Date(s.length>10?s:s+"T12:00").toLocaleDateString("es-ES",{day:"numeric",month:"long",...(h?{weekday:"long"}:{year:"numeric"})});
+const enl=(u,t)=>url(u)?`<a href="${url(u)}" target="_blank" rel="noopener">${t}</a>`:"";
+let D,muni=null;
+const pon=(id,h)=>{$("#"+id+">div").innerHTML=h||'<p class="vacio">Nada en este municipio por ahora.</p>'};
+const de=a=>(a||[]).filter(x=>!muni||x.municipio===muni);
+function casa(c){return `<article class="casa"><div class="cab"><div><h3>${e(c.nombre)}</h3><p class="lugar">${e(c.municipio)}</p></div><div class="punt"><b>${e(c.nota)}</b><span>sobre 100</span></div></div>
+<div class="precio"><b>${eur(c.precio)}</b>${c.precio_anterior?`<s>${eur(c.precio_anterior)}</s><span class="baja">Baja ${eur(c.precio_anterior-c.precio)}</span>`:""}<span class="total">Coste total estimado: ${eur(c.total[0])}${c.total[1]!==c.total[0]?" a "+eur(c.total[1]):""}</span></div>
+<p class="datos">${e(c.datos)}</p><p class="pros"><strong>Lo mejor:</strong> ${e(c.mejor)}</p><p class="pros contra"><strong>Lo peor:</strong> ${e(c.peor)}</p>
+<details><summary>Nota y qué falta por comprobar</summary><div class="crit">${CRIT.map(([k,n,m])=>`<span>${n}</span><div><i style="width:${Math.min(100,100*c.puntos[k]/m)}%"></i></div><span>${e(c.puntos[k])}/${m}</span>`).join("")}</div><ul>${c.falta.map(f=>`<li>${e(f)}</li>`).join("")}</ul></details>
+<div class="pie"><span>${e(c.tipo)}. Dato del ${dia(c.dato)}</span>${url(c.enlace)?`<a class="ver" href="${url(c.enlace)}" target="_blank" rel="noopener">Ver anuncio</a>`:""}</div></article>`}
+const fila=(t,p,x,l)=>`<li><div class="f"><b>${e(t)}</b><b>${p}</b></div><p>${x} ${l}</p></li>`;
+const ul=h=>h?`<ul class="lista">${h}</ul>`:"";
+function pinta(){
+ pon("seleccion",de(D.seleccion).sort((a,b)=>b.nota-a.nota).map(casa).join(""));
+ pon("promociones",ul(de(D.promociones).map(p=>fila(p.nombre,p.desde?"Desde "+eur(p.desde):"Sin precio",`<span class="estado">${e(p.estado)}.</span> ${e(p.municipio)}. ${e(p.detalle)}`,enl(p.enlace,"Ver promoción"))).join("")));
+ pon("vigilancia",ul(de(D.vigilancia).map(p=>fila(p.nombre,eur(p.precio),`${e(p.municipio)}. ${e(p.detalle)}`,enl(p.enlace,"Ver anuncio"))).join("")));
+ pon("descartes",ul(de(D.descartes).map(p=>fila(p.nombre,eur(p.precio),`${e(p.municipio)}. ${e(p.motivo)}`,"")).join("")));
+ $("#filtro").hidden=!muni;$("#filtro span").textContent=muni?"Solo "+muni:"";
+ document.querySelectorAll(".par").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===muni));
+}
+function mapa(){const L=(a,b,w)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#fff" stroke-opacity="${w>3?1:.45}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
+ $("#mapa svg").innerHTML=UNE.map(([a,b])=>L(PAR[a],PAR[b],2)).join("")+L([0,50],[100,50],5);
+ for(const m in PAR){const n=[D.seleccion,D.promociones,D.vigilancia].flat().filter(x=>x.municipio===m).length,b=document.createElement("button");
+ b.type="button";b.className="par"+(n?" con":"")+(PAR[m][2]?" arriba":"");b.dataset.m=m;b.style.left=PAR[m][0]+"%";b.style.top=PAR[m][1]+"%";
+ b.setAttribute("aria-label",`${m}: ${n} ${n===1?"vivienda o promoción":"viviendas o promociones"}`);b.innerHTML=`<i>${n||""}</i><span>${e(CORTO[m]||m)}</span>`;
+ b.onclick=()=>{muni=muni===m?null:m;pinta()};$("#mapa").append(b)}}
+$("#filtro button").onclick=()=>{muni=null;pinta()};
+fetch("datos.json?t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;
+ $("#fecha").textContent=`Revisado el ${dia(d.actualizado,1)}. Próxima revisión, el ${dia(d.proxima,1)}. ${d.resumen}`;mapa();pinta();
+ pon("noticias",ul(d.noticias.map(n=>`<li><b>${enl(n.enlace,e(n.titulo))}</b><p>${e(n.resumen)} ${e(n.fuente)}, ${dia(n.fecha)}.</p></li>`).join("")));
+ pon("portales",ul(d.portales.map(p=>`<li><div class="f"><b>${enl(p.enlace,e(p.nombre))||e(p.nombre)}</b><b class="${p.estado==="Bloqueado"?"cerr":""}">${e(p.estado)}</b></div><p>${e(p.detalle)}</p></li>`).join("")));
+}).catch(()=>{$("#fecha").textContent="No se han podido cargar los datos. Recarga la página en unos minutos."});
+</script>
+</body></html>

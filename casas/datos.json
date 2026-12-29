@@ -1,0 +1,581 @@
+{
+ "actualizado": "2026-12-29",
+ "proxima": "2026-12-31",
+ "resumen": "Cinco casas en la selección. La primera llamada, a Essence Alovera Homes.",
+ "seleccion": [
+  {
+   "id": "essence-1",
+   "nombre": "Essence Alovera Homes, 2 dormitorios",
+   "municipio": "Alovera",
+   "tipo": "Protegida de precio tasado, obra nueva",
+   "precio": 178444,
+   "total": [
+    202000,
+    208000
+   ],
+   "datos": "2 baños, unos 86 m², terraza de 7 a 8 m², garaje y trastero. Cuatro viviendas, hasta 184.176 €.",
+   "mejor": "a estrenar, dos baños y garaje incluido por poco más de 200.000 € en total.",
+   "peor": "la fecha de entrega y los avales no aparecen en la web.",
+   "nota": 78,
+   "puntos": {
+    "precio": 20,
+    "ubicacion": 15,
+    "vivienda": 16,
+    "estado": 15,
+    "extras": 8,
+    "legal": 4
+   },
+   "falta": [
+    "Fecha de entrega: Fotocasa apunta a 2027, sin confirmar.",
+    "Licencia, calendario de pagos y aval de cada cantidad.",
+    "Inscripción en el registro de demandantes de Castilla-La Mancha."
+   ],
+   "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes/",
+   "dato": "2026-12-28"
+  },
+  {
+   "id": "la-paz",
+   "nombre": "Dúplex en travesía La Paz",
+   "municipio": "Alovera",
+   "tipo": "Segunda mano, libre",
+   "precio": 177000,
+   "total": [
+    190000,
+    196000
+   ],
+   "datos": "80 m² construidos y 67 útiles, 2 dormitorios, baño y aseo, 2ª con ascensor, terraza y garaje. Año 2009.",
+   "mejor": "ha bajado de 199.000 a 177.000 €, tiene ascensor y está reformado.",
+   "peor": "67 m² útiles son pocos y no hay dos baños completos.",
+   "nota": 71,
+   "puntos": {
+    "precio": 18,
+    "ubicacion": 15,
+    "vivienda": 15,
+    "estado": 14,
+    "extras": 9,
+    "legal": 0
+   },
+   "falta": [
+    "Si está libre y se puede visitar.",
+    "Tamaño de la terraza.",
+    "Cargas y deuda con la comunidad."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-55742-99734811",
+   "dato": "2026-12-14",
+   "precio_anterior": 189000
+  },
+  {
+   "id": "alovera-146",
+   "nombre": "Dúplex de 103 m² útiles",
+   "municipio": "Alovera",
+   "tipo": "Segunda mano, libre",
+   "precio": 199000,
+   "total": [
+    214000,
+    220000
+   ],
+   "datos": "146 m² totales, 2 dormitorios, baño y aseo, 2ª planta, garaje y trastero. Año 2006.",
+   "mejor": "mucho espacio por su precio: 1.363 €/m².",
+   "peor": "sin ascensor y con balcón en lugar de terraza.",
+   "nota": 70,
+   "puntos": {
+    "precio": 23,
+    "ubicacion": 15,
+    "vivienda": 16,
+    "estado": 11,
+    "extras": 5,
+    "legal": 0
+   },
+   "falta": [
+    "Si parte de los metros está bajo cubierta.",
+    "Si se puede sacar un tercer dormitorio.",
+    "Cargas y deuda con la comunidad."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-38352-112860756",
+   "dato": "2026-11-19"
+  },
+  {
+   "id": "essence-2",
+   "nombre": "Essence Alovera Homes II, bajo de 2 dormitorios",
+   "municipio": "Alovera",
+   "tipo": "Protegida de precio tasado, obra nueva",
+   "precio": 208896,
+   "total": [
+    236000,
+    236000
+   ],
+   "datos": "2 baños, 95 m², terraza de 16,5 m² y garaje.",
+   "mejor": "más metros y el doble de terraza que la primera fase.",
+   "peor": "unos 30.000 € más y tampoco indica la entrega.",
+   "nota": 70,
+   "puntos": {
+    "precio": 15,
+    "ubicacion": 15,
+    "vivienda": 16,
+    "estado": 14,
+    "extras": 8,
+    "legal": 2
+   },
+   "falta": [
+    "Fecha de entrega y licencia.",
+    "Si incluye trastero.",
+    "Avales y calendario de pagos."
+   ],
+   "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes-ii/",
+   "dato": "2026-12-29"
+  },
+  {
+   "id": "villanueva-centro",
+   "nombre": "Adosado en el centro",
+   "municipio": "Villanueva de la Torre",
+   "tipo": "Segunda mano, libre",
+   "precio": 239900,
+   "total": [
+    257000,
+    265000
+   ],
+   "datos": "156 m², 4 dormitorios, 2 baños y aseo, tres plantas y patio. Año 2004.",
+   "mejor": "una casa con patio y cuatro dormitorios a 1.538 €/m².",
+   "peor": "calefacción eléctrica, sin garaje indicado y coste total alto.",
+   "nota": 66,
+   "puntos": {
+    "precio": 23,
+    "ubicacion": 12,
+    "vivienda": 18,
+    "estado": 9,
+    "extras": 4,
+    "legal": 0
+   },
+   "falta": [
+    "Tamaño del patio.",
+    "Certificado energético, pendiente.",
+    "Cargas y situación legal."
+   ],
+   "enlace": "https://www.indomio.es/anuncios/9798770-869113",
+   "dato": "2026-12-29"
+  }
+ ],
+ "promociones": [
+  {
+   "nombre": "Essence Alovera Homes",
+   "municipio": "Alovera",
+   "desde": 178444,
+   "estado": "A la venta",
+   "detalle": "Protegida de precio tasado, 131 viviendas de 1 a 4 dormitorios. Tres dormitorios desde 226.721 €.",
+   "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes/"
+  },
+  {
+   "nombre": "Essence Alovera Homes II",
+   "municipio": "Alovera",
+   "desde": 208896,
+   "estado": "A la venta",
+   "detalle": "Protegida de precio tasado, 195 viviendas. Tres dormitorios desde 257.487 €.",
+   "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes-ii/"
+  },
+  {
+   "nombre": "Essence Alovera Homes III",
+   "municipio": "Alovera",
+   "desde": null,
+   "estado": "Próximamente",
+   "detalle": "Nueva fase protegida de Neinor, anunciada en noviembre de 2026.",
+   "enlace": "https://observatorioinmobiliario.es/noticias/residencial/neinor-invierte-m%C3%A1s-de-40-millones-en-vivienda-protegida-en-valladolid-y-guadalajara/"
+  },
+  {
+   "nombre": "Nature Alovera Homes II",
+   "municipio": "Alovera",
+   "desde": 257000,
+   "estado": "A la venta",
+   "detalle": "Libre, 2 y 3 dormitorios.",
+   "enlace": "https://www.neinorhomes.com/promocion/nature-alovera-homes-ii/"
+  },
+  {
+   "nombre": "Vive Loeches",
+   "municipio": "Loeches",
+   "desde": 205585,
+   "estado": "Obras iniciadas",
+   "detalle": "Cooperativa protegida VPPB, 113 viviendas. Entrega estimada en el segundo semestre de 2028.",
+   "enlace": "https://www.viveme.es/promociones-viviendas-en-venta/madrid/vive-loeches"
+  },
+  {
+   "nombre": "Vive Loeches II",
+   "municipio": "Loeches",
+   "desde": null,
+   "estado": "En proyecto",
+   "detalle": "Cooperativa protegida VPPB, 118 viviendas de 2 y 3 dormitorios.",
+   "enlace": "https://www.pisosasequibles.es/"
+  },
+  {
+   "nombre": "Residencial Las Vallas",
+   "municipio": "Loeches",
+   "desde": 215000,
+   "estado": "A la venta",
+   "detalle": "Libre, 12 viviendas. Un dúplex de 2 dormitorios y 73 m² figura a 245.000 €.",
+   "enlace": "https://www.idealista.com/geo/venta-obranueva/codigo-postal-28890/"
+  },
+  {
+   "nombre": "Los Jardines de Loeches",
+   "municipio": "Loeches",
+   "desde": 225246,
+   "estado": "A la venta",
+   "detalle": "Libre, pisos y dúplex de 2 y 3 dormitorios con piscina.",
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+  },
+  {
+   "nombre": "Los Jardines del Conde Duque",
+   "municipio": "Loeches",
+   "desde": 202000,
+   "estado": "Últimas unidades",
+   "detalle": "Libre. En noviembre solo quedaban de 1 dormitorio y uno de 3 a 325.000 €.",
+   "enlace": "https://www.yaencontre.com/promocion/obra-nueva/promocion-175538"
+  },
+  {
+   "nombre": "Magnolia",
+   "municipio": "Alcalá de Henares",
+   "desde": 229500,
+   "estado": "A la venta",
+   "detalle": "Libre, en Las Sedas-El Olivar. Falta el precio de 2 dormitorios.",
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+  },
+  {
+   "nombre": "Yarae Silven",
+   "municipio": "Alcalá de Henares",
+   "desde": 243500,
+   "estado": "A la venta",
+   "detalle": "Libre, de 1 a 3 dormitorios. Falta el precio de 2 dormitorios.",
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+  },
+  {
+   "nombre": "Sedalia",
+   "municipio": "Alcalá de Henares",
+   "desde": 245000,
+   "estado": "A la venta",
+   "detalle": "Libre, 1 y 2 dormitorios. Falta el precio de 2 dormitorios.",
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+  },
+  {
+   "nombre": "El Cielo de Alcalá de Henares",
+   "municipio": "Alcalá de Henares",
+   "desde": 264275,
+   "estado": "A la venta",
+   "detalle": "Libre, de 1 a 3 dormitorios.",
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+  },
+  {
+   "nombre": "Ardea",
+   "municipio": "Alcalá de Henares",
+   "desde": 265000,
+   "estado": "A la venta",
+   "detalle": "Libre, 2 y 3 dormitorios, en El Pilar-Bripac.",
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+  },
+  {
+   "nombre": "Mirador de Cabanillas",
+   "municipio": "Cabanillas del Campo",
+   "desde": 242590,
+   "estado": "A la venta",
+   "detalle": "Obra nueva. Falta la tipología de ese precio.",
+   "enlace": "https://www.idealista.com/venta-obranueva/guadalajara-provincia/"
+  },
+  {
+   "nombre": "Edificio EL-EM",
+   "municipio": "Chiloeches",
+   "desde": 178702,
+   "estado": "A la venta",
+   "detalle": "3 dormitorios y 101 m², con entrega anunciada para 2027. Falta comprobarlo con el vendedor.",
+   "enlace": "https://spain.estatenearme.com/guadalajara/chiloeches/obra-nueva/edificio-el-em-1"
+  },
+  {
+   "nombre": "SUE-30, junto al Puente Árabe",
+   "municipio": "Guadalajara",
+   "desde": null,
+   "estado": "Con licencia",
+   "detalle": "88 pisos protegidos de precio tasado de Anaima Real Estate. Sin precio publicado.",
+   "enlace": "https://www.cronicadelhenares.com/2026/11/guadalajara-88-viviendas-protegidas-sue-30-villaflores.html"
+  },
+  {
+   "nombre": "Villas del Tomillar",
+   "municipio": "Mejorada del Campo",
+   "desde": null,
+   "estado": "Pendiente de trámites",
+   "detalle": "Cooperativa protegida VPPL de 80 viviendas.",
+   "enlace": "https://www.cronicadelhenares.com/2026/12/viviendas-protegidas-mejorada-campo-vox-verificacion.html"
+  }
+ ],
+ "vigilancia": [
+  {
+   "nombre": "Dúplex en Postas",
+   "municipio": "Azuqueca de Henares",
+   "precio": 215000,
+   "detalle": "119 m², 3 dormitorios, 2 baños y terraza. Ha bajado de 220.000 €, pero no tiene ascensor y la descripción niega el garaje.",
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-46740-112881974"
+  },
+  {
+   "nombre": "Piso en calle Cuenca",
+   "municipio": "Azuqueca de Henares",
+   "precio": 215000,
+   "detalle": "93 m², 3 dormitorios, 2 baños, 7ª con ascensor y terraza. Falta abrir la ficha.",
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-56487-112890541"
+  },
+  {
+   "nombre": "Dúplex de 3 dormitorios",
+   "municipio": "Alovera",
+   "precio": 229000,
+   "detalle": "108 m², 2 baños, balcón y garaje. Año 2007. Falta abrir la ficha.",
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-85108-112905913"
+  },
+  {
+   "nombre": "Piso de 101 m²",
+   "municipio": "Alovera",
+   "precio": 205000,
+   "detalle": "2 dormitorios, 2 baños, garaje y trastero. Año 2007. Falta saber si tiene terraza.",
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-80610-113152674"
+  },
+  {
+   "nombre": "Casa independiente de fondo",
+   "municipio": "Alovera",
+   "precio": 225000,
+   "detalle": "110 m², 4 dormitorios y 3 baños, antes 250.000 €. Hipoges no aclara si está ocupada.",
+   "enlace": "https://realestate.hipoges.com/es/detail/ALRE-04720"
+  },
+  {
+   "nombre": "Casa en calle Sauce",
+   "municipio": "Cabanillas del Campo",
+   "precio": 251000,
+   "detalle": "176 m², 4 dormitorios y 3 baños, antes 270.000 €. Hipoges no aclara si está ocupada.",
+   "enlace": "https://realestate.hipoges.com/es/detail/ALRE-04941"
+  },
+  {
+   "nombre": "Dúplex de 124 m²",
+   "municipio": "Torres de la Alameda",
+   "precio": 229000,
+   "detalle": "2 dormitorios, 2 baños y garaje, reformado. La ficha no se ha podido abrir.",
+   "enlace": "https://es.wallapop.com/item/duplex-en-venta-en-torres-de-la-alameda-1150479353"
+  }
+ ],
+ "noticias": [
+  {
+   "titulo": "Guadalajara quiere habilitar suelo para hasta 3.000 viviendas protegidas",
+   "resumen": "Usaría parcelas previstas para uso terciario. Es un anuncio, todavía sin viviendas a la venta.",
+   "fuente": "El Heraldo del Henares",
+   "fecha": "2026-12-17",
+   "enlace": "https://www.elheraldodelhenares.com/guadalajara/el-ayuntamiento-de-guadalajara-permitira-construir-hasta-3-000-nuevas-viviendas-protegidas-en-suelo-terciario-consolidado-en-francisco-aritio-aguas-vivas-y-determinados-sectores-al-otro-lado-de-la-a/"
+  },
+  {
+   "titulo": "Alcalá aprueba inicialmente el barrio de Roca City",
+   "resumen": "Prevé casi 3.000 viviendas, 640 de ellas protegidas. Faltan años para poder comprar.",
+   "fuente": "MiraCorredor",
+   "fecha": "2026-12-15",
+   "enlace": "https://www.miracorredor.tv/alcala-de-henares/alcala-henares-aprueba-inicialmente-roca-city-nuevo-barrio-casi-3000-viviendas-mas-96000-metros-cuadrados-zonas-verdes/20261215145417107611.html"
+  },
+  {
+   "titulo": "Neinor prepara otra fase protegida en Alovera",
+   "resumen": "Essence Alovera Homes III seguirá a las dos fases que ya están a la venta.",
+   "fuente": "Observatorio Inmobiliario",
+   "fecha": "2026-11-26",
+   "enlace": "https://observatorioinmobiliario.es/noticias/residencial/neinor-invierte-m%C3%A1s-de-40-millones-en-vivienda-protegida-en-valladolid-y-guadalajara/"
+  },
+  {
+   "titulo": "Madrid pedirá diez años de empadronamiento para comprar vivienda protegida",
+   "resumen": "El reglamento estaba en noviembre en el último trámite antes de aprobarse. No consta aquí su entrada en vigor.",
+   "fuente": "Comunidad de Madrid",
+   "fecha": "2026-11-18",
+   "enlace": "https://www.comunidad.madrid/noticias/2026/11/18/comunidad-madrid-tramita-nuevo-reglamento-vivienda-protegida-simplifica-gestiones-recupera-alquiler-opcion-compra"
+  }
+ ],
+ "descartes": [
+  {
+   "nombre": "Dúplex en La Estación",
+   "municipio": "Azuqueca de Henares",
+   "precio": 189000,
+   "motivo": "Alquilado hasta diciembre de 2027."
+  },
+  {
+   "nombre": "Bajo en Reyes Católicos",
+   "municipio": "Alcalá de Henares",
+   "precio": 198000,
+   "motivo": "Un baño y para reformar."
+  },
+  {
+   "nombre": "Piso en calle Infante Don Luis",
+   "municipio": "Alcalá de Henares",
+   "precio": 129900,
+   "motivo": "Nuda propiedad: los vendedores conservan el uso de por vida."
+  },
+  {
+   "nombre": "Chalet en calle Monte del Campo",
+   "municipio": "Villanueva de la Torre",
+   "precio": 230000,
+   "motivo": "Necesita una reforma íntegra."
+  },
+  {
+   "nombre": "Chalet en calle Monte de Encinas",
+   "municipio": "Villanueva de la Torre",
+   "precio": 240000,
+   "motivo": "Cesión de remate, sin visita ni hipoteca."
+  },
+  {
+   "nombre": "Ático dúplex en calle de los Picaderos",
+   "municipio": "Torres de la Alameda",
+   "precio": 168900,
+   "motivo": "Se vende alquilado."
+  },
+  {
+   "nombre": "Residencial Valdehenares",
+   "municipio": "Alcalá de Henares",
+   "precio": null,
+   "motivo": "Todo vendido."
+  },
+  {
+   "nombre": "Las Sedas de Prygesa",
+   "municipio": "Alcalá de Henares",
+   "precio": null,
+   "motivo": "Vendidas al 100 %."
+  },
+  {
+   "nombre": "Soto de Torrejón",
+   "municipio": "Torrejón de Ardoz",
+   "precio": null,
+   "motivo": "Vendida al 100 %."
+  },
+  {
+   "nombre": "Torrejón Plaza",
+   "municipio": "Torrejón de Ardoz",
+   "precio": 193443,
+   "motivo": "Solo quedan viviendas adaptadas para movilidad reducida."
+  }
+ ],
+ "portales": [
+  {
+   "nombre": "Idealista",
+   "estado": "Bloqueado",
+   "detalle": "Solo se ven fragmentos a través del buscador. Conviene activar sus alertas.",
+   "enlace": "https://www.idealista.com/venta-viviendas/alcala-de-henares-madrid/"
+  },
+  {
+   "nombre": "Fotocasa",
+   "estado": "Bloqueado",
+   "detalle": "Solo se ven fragmentos a través del buscador. Conviene activar sus alertas.",
+   "enlace": "https://www.fotocasa.es/es/comprar/viviendas/alcala-de-henares/todas-las-zonas/l"
+  },
+  {
+   "nombre": "Pisos.com",
+   "estado": "Bloqueado",
+   "detalle": "Hay que mirarlo a mano.",
+   "enlace": "https://www.pisos.com/venta/pisos-alcala_de_henares/"
+  },
+  {
+   "nombre": "Wallapop",
+   "estado": "Bloqueado",
+   "detalle": "La ficha consultada no se abre.",
+   "enlace": "https://es.wallapop.com/inmobiliaria/piso/alcala-de-henares"
+  },
+  {
+   "nombre": "Yaencontre",
+   "estado": "Revisado",
+   "detalle": "Primera página de Alcalá, Azuqueca y Alovera.",
+   "enlace": "https://www.yaencontre.com/venta/pisos/alovera"
+  },
+  {
+   "nombre": "Indomio",
+   "estado": "Revisado",
+   "detalle": "Chalets de Villanueva de la Torre.",
+   "enlace": "https://www.indomio.es/chalets-venta/villanueva-de-la-torre"
+  },
+  {
+   "nombre": "Habitaclia",
+   "estado": "Parcial",
+   "detalle": "Abre, pero sin anuncios dentro del precio buscado.",
+   "enlace": "https://www.habitaclia.com/chalets-villanueva_de_la_torre.htm"
+  },
+  {
+   "nombre": "Hipoges",
+   "estado": "Revisado",
+   "detalle": "Primera página de Guadalajara. No indica si hay ocupantes.",
+   "enlace": "https://realestate.hipoges.com/es/venta/pisos-y-casas/espana/guadalajara"
+  },
+  {
+   "nombre": "Neinor",
+   "estado": "Revisado",
+   "detalle": "Promociones de Alovera.",
+   "enlace": "https://www.neinorhomes.com/promociones/guadalajara/"
+  },
+  {
+   "nombre": "Milanuncios",
+   "estado": "Parcial",
+   "detalle": "Consultado solo a través del buscador.",
+   "enlace": "https://www.milanuncios.com/venta-de-casas-en-villalbilla-madrid/"
+  },
+  {
+   "nombre": "Viviendas Nuevas",
+   "estado": "Parcial",
+   "detalle": "Consultado solo a través del buscador.",
+   "enlace": "https://viviendasnuevas.com/madrid"
+  },
+  {
+   "nombre": "Prygesa",
+   "estado": "Parcial",
+   "detalle": "Consultado solo a través del buscador.",
+   "enlace": "https://www.prygesa.es/vivienda-protegida"
+  },
+  {
+   "nombre": "Víveme",
+   "estado": "Parcial",
+   "detalle": "Consultado solo a través del buscador.",
+   "enlace": "https://www.viveme.es/viviendas-en-venta/pisos"
+  },
+  {
+   "nombre": "Galivivienda",
+   "estado": "Parcial",
+   "detalle": "Consultado solo a través del buscador.",
+   "enlace": "https://galivivienda.com/viviendas-galivivienda/"
+  },
+  {
+   "nombre": "Solvia",
+   "estado": "Parcial",
+   "detalle": "Consultado solo a través del buscador.",
+   "enlace": "https://www.solvia.es/es/comprar/piso/guadalajara/azuqueca-de-henares"
+  },
+  {
+   "nombre": "Comunidad de Madrid",
+   "estado": "Parcial",
+   "detalle": "Consultado solo a través del buscador.",
+   "enlace": "https://www.comunidad.madrid/plan-vive"
+  },
+  {
+   "nombre": "PisoPropio",
+   "estado": "Pendiente",
+   "detalle": "Se intentará en la próxima revisión.",
+   "enlace": ""
+  },
+  {
+   "nombre": "Servihabitat",
+   "estado": "Pendiente",
+   "detalle": "Se intentará en la próxima revisión.",
+   "enlace": ""
+  },
+  {
+   "nombre": "Aliseda",
+   "estado": "Pendiente",
+   "detalle": "Se intentará en la próxima revisión.",
+   "enlace": ""
+  },
+  {
+   "nombre": "Altamira",
+   "estado": "Pendiente",
+   "detalle": "Se intentará en la próxima revisión.",
+   "enlace": ""
+  },
+  {
+   "nombre": "Diglo",
+   "estado": "Pendiente",
+   "detalle": "Se intentará en la próxima revisión.",
+   "enlace": ""
+  },
+  {
+   "nombre": "Subastas del BOE",
+   "estado": "Pendiente",
+   "detalle": "Se intentará en la próxima revisión.",
+   "enlace": ""
+  }
+ ]
+}
