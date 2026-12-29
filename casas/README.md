@@ -35,4 +35,13 @@ Campos: `tipo` (`casa`, `adosado`, `duplex`, `piso`), `dorm`, `banos` (un aseo c
 - Si baja el precio, se cambian `precio` y `total`, y el anterior va en `precio_anterior`. La página pone sola el cartel «Rebajada».
 - Al cambiar `index.html`, se suma 1 a `V` y a `version` de `datos.json`: así se recarga la página de quien tenga una copia antigua.
 
+## Promociones y aviso
+
+- El aviso azul de arriba muestra las promociones **nuevas desde la última visita** de cada persona; si no hay, las protegidas a punto de salir. Depende del `id`: no se cambia nunca el de una promoción que ya existe.
+- `fase`: `proxima` (aún no se puede comprar) o `venta`. `alta`: día en que se añadió. `como`: qué hacer para apuntarse. `estado`: tres palabras.
+- Las de fase `proxima` salen en el orden del archivo: primero las más cercanas y con más posibilidades.
+- Las vendidas o canceladas se quitan de `promociones` y pasan a `descartes`.
+- Solo compra o cooperativa. El Plan Vive y demás alquileres no entran.
+- Dónde mirar: Neinor, Albaluz, Top Gestión, Víveme, Galivivienda, Prygesa, Nidra Homes, ORA Gestión, Asentis, GICAMAN, ayuntamientos de la zona, PisoPropio, Yaencontre, La Crónica del Henares, MiraCorredor, Nueva Alcarria y El Heraldo del Henares.
+
 La página se lee en un minuto. No se añaden secciones ni texto.

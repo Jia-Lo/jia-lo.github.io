@@ -41,10 +41,12 @@ for c in casas:
     assert c["enlace"].startswith("https://") and dt.date.fromisoformat(c["dato"]) <= dt.date.fromisoformat(d["actualizado"]), c["nombre"]
     c["puntos"] = puntos(c); c["compatibilidad"] = sum(c["puntos"].values())
 d["ranking"].sort(key=lambda c: (-c["compatibilidad"], c["total"][1]))
-campos = dict(promociones="nombre municipio desde protegida estado detalle enlace", vigilancia="nombre municipio precio detalle enlace",
+campos = dict(promociones="nombre id alta fase como municipio desde protegida estado detalle enlace", vigilancia="nombre municipio precio detalle enlace",
               descartes="nombre municipio precio motivo", noticias="titulo resumen fuente fecha enlace", portales="nombre estado detalle enlace")
 for s, ks in campos.items():
     for x in d[s]: assert all(k in x for k in ks.split()), (s, x)
+pid = [x["id"] for x in d["promociones"]]
+assert len(pid) == len(set(pid)) and all(x["fase"] in ("proxima", "venta") for x in d["promociones"]), "promociones: id repetido o fase incorrecta"
 texto = json.dumps(d, ensure_ascii=False).lower()
 for p in ("oferta inicial", "ahorro", "sueldo", "nómina", "ingresos del comprador", "precio máximo que"): assert p not in texto, ("dato privado", p)
 json.dump(d, open(RUTA, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

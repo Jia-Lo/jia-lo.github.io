@@ -48,8 +48,16 @@ ol{list-style:none;margin:0;padding:0}
 .ca{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:800;font-size:.95rem;padding:5px 2px;background:#d0342c;color:#fff}
 .ca.ve{background:var(--t)}.vendida .d svg{filter:grayscale(1);opacity:.55}.vendida .p{text-decoration:line-through;color:var(--s)}.vendida .p small{display:none}
 .ba{display:block;color:#b3271f;font-weight:700;margin-top:2px}
-.tb{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eaf0f2;border-radius:14px;padding:4px;margin:0 0 16px}
-.tb button{border:0;background:none;font:700 1rem inherit;font-family:inherit;color:var(--s);padding:12px 6px;border-radius:11px;cursor:pointer}
+.av1{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;width:100%;border:0;text-align:left;font:inherit;cursor:pointer;background:#14587a;color:#fff;border-radius:16px;padding:16px;margin:0 0 16px}
+.av1 svg{width:44px;height:44px;padding:9px;border-radius:12px;background:#ffd25e;color:var(--t);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.av1 b{display:block;font-size:1.16rem;line-height:1.2;letter-spacing:-.01em}.av1 span span{display:block;font-size:.95rem;margin-top:4px;color:#dcebf2}.av1 u{display:inline-block;margin-top:6px;font-weight:700;color:#ffd25e;text-underline-offset:3px}
+#ob h2{font-size:1.4rem;line-height:1.15;letter-spacing:-.02em;margin:26px 0 4px}#ob h2:first-child{margin-top:4px}#ob h2+p{margin:0 0 12px;color:var(--s)}
+.o{border:1px solid var(--l);border-radius:16px;padding:16px;margin:0 0 12px}
+.o .es{display:inline-block;font-weight:700;font-size:.92rem;border-radius:7px;padding:3px 9px;background:var(--vf);color:var(--v)}.o .es.m{background:var(--af);color:var(--a)}.o .es.n{background:#d0342c;color:#fff;margin-right:6px}
+.o .u{margin:9px 0 2px}.o h3{margin:0;font-size:1.05rem;font-weight:500}.o .pr{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin:6px 0 0}.o .pr small{font-size:.95rem;font-weight:500;letter-spacing:0;color:var(--s)}
+.o p{margin:6px 0 0}.o .b{margin-top:14px;padding:12px}
+.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#eaf0f2;border-radius:14px;padding:4px;margin:0 0 16px}
+.tb button{border:0;background:none;font:inherit;font-weight:700;font-size:.95rem;color:var(--s);padding:12px 6px;border-radius:11px;cursor:pointer}
 .tb [aria-pressed=true]{background:#fff;color:var(--t);box-shadow:0 1px 3px #16232b33}
 .va{padding:26px 0;border-top:1px solid var(--l)}
 [hidden]{display:none!important}
@@ -67,11 +75,15 @@ details>summary{padding:18px 0;font-weight:700;font-size:1.1rem;cursor:pointer}
 <body>
 <div class="w">
 <h1 id="t">Las 5 mejores casas para irte a vivir ya</h1><p id="f">Cargando…</p>
-<div class="tb"><button type="button" id="br" aria-pressed="true">Ranking</button><button type="button" id="bf" aria-pressed="false">Favoritos</button></div>
+<button type="button" class="av1" id="av" hidden></button>
+<div class="tb"><button type="button" id="br" aria-pressed="true">Ranking</button><button type="button" id="bf" aria-pressed="false">Favoritos</button><button type="button" id="bo" aria-pressed="false">Obra nueva</button></div>
+<div id="le">
 <p class="le"><span><i class="si"></i>Lo cumple</span><span><i class="me"></i>A medias</span><span><i></i>Punto flojo</span></p>
 <p class="le">Entre paréntesis, el precio final estimado con impuestos, notaría, registro y gestión. No incluye reforma ni reserva.</p>
+</div>
 <ol id="o"></ol>
 <div id="fa" hidden></div>
+<div id="ob" hidden></div>
 <div class="z" id="z"></div>
 <p class="av">La búsqueda la hace un agente de inteligencia artificial y puede equivocarse. Confirma precio y disponibilidad con el anunciante. Los dibujos no son fotos de las casas.</p>
 </div>
@@ -89,7 +101,7 @@ duplex:`<path d="M28 60 80 26l52 34z" fill="#d9654a"/><path d="M36 60h88v60H36z"
 piso:`<path d="M40 24h80v96H40z" fill="#fff"/>${[34,62,90].map(y=>v(48,y)+v(71,y)+v(94,y)).join("")}<path d="M44 55h72M44 83h72M44 111h72" stroke="#14587a" stroke-width="2.500"/>${S}`};
 const niv=(p,m)=>p/m>=.7?["si","lo cumple"]:p/m>=.4?["me","a medias"]:["","punto flojo"];
 const sn=(x,a,b)=>x===true?a:x===false?b:"";
-const V=5,LL="casas-favoritos";let favs={},D;try{favs=JSON.parse(localStorage.getItem(LL))||{}}catch{}
+const V=6,LL="casas-favoritos";let favs={},D;try{favs=JSON.parse(localStorage.getItem(LL))||{}}catch{}
 const guarda=()=>{try{localStorage.setItem(LL,JSON.stringify(favs));return true}catch{return false}};
 const casa=(c,i,g)=>{const ve=c.estado==="vendida",ant=Math.max(c.precio_anterior||0,g?g.precio:0),baja=!ve&&ant>c.precio?ant-c.precio:0,x=(g?"f":"r")+i;return `<li class="c ${ve?"vendida":""}"><button type="button" aria-expanded="false" aria-controls="${x}"><span class="top"><span class="d"><svg viewBox="0 0 160 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${(DIB[c.tipo]||DIB.piso).replace(c.garaje===true?"~":'<path d="M46 98h28v22H46z" fill="#b9c8cf"/>',v(50,98))}</svg>${g?"":`<span class="n">${i+1}</span>`}${ve?`<span class="ca ve">Vendida</span>`:baja?`<span class="ca">Rebajada</span>`:""}</span>
 <span><span class="k ${c.compatibilidad>=70?"":"m"}">${c.compatibilidad>=70?"Muy compatible":c.compatibilidad>=50?"Compatible":"Poco compatible"}, ${c.compatibilidad} %</span><span class="u"><svg viewBox="0 0 24 24" aria-hidden="true">${I.cerca}</svg><mark>${e(c.municipio)}</mark></span><span class="l">${e(c.nombre)}</span></span></span>
@@ -106,16 +118,27 @@ function pinta(){const ab=[...document.querySelectorAll(".x:not([hidden])")].map
  fa.innerHTML=ids.length?`<ol>${ids.map((id,i)=>casa(todas().find(c=>c.id===id)||favs[id].casa,i,favs[id])).join("")}</ol>`:'<p class="va">Todavía no has guardado ninguna casa. Toca el corazón de las que te gusten y aparecerán aquí.</p>';abre(fa);
  ab.forEach(id=>{const x=document.getElementById(id);if(x)x.previousElementSibling.click()});
  bf.textContent=ids.length?`Favoritos (${ids.length})`:"Favoritos"}
-const ver=f=>{fa.hidden=!f;o.hidden=f;bf.setAttribute("aria-pressed",f);br.setAttribute("aria-pressed",!f)};
-br.onclick=()=>ver(false);bf.onclick=()=>ver(true);
+const LP="casas-promos-vistas";let vistas=null;try{vistas=JSON.parse(localStorage.getItem(LP))}catch{}
+const nuevas=()=>vistas?D.promociones.filter(x=>!vistas.includes(x.id)):[];
+const yy=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];
+function aviso(){const nu=nuevas(),pr=D.promociones.filter(x=>x.fase==="proxima"),l=nu.length?nu:pr;av.hidden=!l.length;if(!l.length)return;
+ const t1=nu.length?`${nu.length} ${nu.length===1?"promoción nueva":"promociones nuevas"} desde tu última visita`:`${pr.length} ${pr.length===1?"promoción protegida":"promociones protegidas"} a punto de salir`;
+ const lug=[...new Set(l.map(x=>x.municipio))],t2="En "+yy(lug.length>4?[...lug.slice(0,3),"otros "+(lug.length-3)+" municipios"]:lug)+".";
+ av.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l9 4.500v-13L7 10zM8 14l1.500 6H12l-1-4.500M19 9.500a4 4 0 0 1 0 5"/></svg><span><b>${t1}</b><span>${e(t2)}</span><u>Ver promociones</u></span>`}
+const ob1=(x,nu)=>`<article class="o">${nu.has(x.id)?'<span class="es n">Nueva</span>':""}<span class="es ${x.fase==="proxima"?"m":""}">${e(x.estado)}</span><span class="u"><svg viewBox="0 0 24 24" aria-hidden="true">${I.cerca}</svg><mark>${e(x.municipio)}</mark></span><h3>${e(x.nombre)}</h3>
+<p class="pr">${x.desde?`Desde ${eur(x.desde)} <small>más IVA</small>`:"Precio sin publicar"}</p><p>${e(x.detalle)}</p><p><b>Qué hacer:</b> ${e(x.como)}</p>${u(x.enlace)?`<a class="b" href="${u(x.enlace)}" target="_blank" rel="noopener">Ver información</a>`:""}</article>`;
+function obra(){const nu=new Set(nuevas().map(x=>x.id)),or=a=>a.sort((a,b)=>(nu.has(b.id)-nu.has(a.id))||(a.fase==="proxima"&&b.fase==="proxima"?0:(a.desde??1e9)-(b.desde??1e9))),g=(h,p,a)=>a.length?`<h2>${h}</h2><p>${p}</p>${or(a).map(x=>ob1(x,nu)).join("")}`:"";
+ ob.innerHTML=g("Protegidas a punto de salir","Para apuntarte o pedir que te avisen antes que nadie.",D.promociones.filter(x=>x.protegida&&x.fase==="proxima"))+g("Protegidas ya a la venta","El precio es el de la vivienda más barata.",D.promociones.filter(x=>x.protegida&&x.fase==="venta"))+g("Obra nueva libre","Sin protección ni límite de ingresos. El precio es el de la más barata.",D.promociones.filter(x=>!x.protegida))}
+let tit="";function ver(k){tit=tit||t.textContent;t.textContent=k==="o"?"Obra nueva y vivienda protegida":k==="f"?"Tus casas favoritas":tit;fa.hidden=k!=="f";o.hidden=k!=="r";ob.hidden=k!=="o";le.hidden=k==="o";bf.setAttribute("aria-pressed",k==="f");br.setAttribute("aria-pressed",k==="r");bo.setAttribute("aria-pressed",k==="o");
+ if(k==="o"){vistas=[...new Set([...(vistas||[]),...D.promociones.map(x=>x.id)])];try{localStorage.setItem(LP,JSON.stringify(vistas))}catch{}av.hidden=true}else aviso()}
+br.onclick=()=>ver("r");bf.onclick=()=>ver("f");bo.onclick=()=>ver("o");av.onclick=()=>{ver("o");scrollTo(0,0)};
 const fi=(b,s,l)=>{const x=u(l);return `<${x?`a href="${x}" target="_blank" rel="noopener"`:"div"} class="f"><b>${b}</b><span>${s}</span></${x?"a":"div"}>`},de=(t,h)=>`<details><summary>${t}</summary>${h}</details>`;
 fetch("datos.json?t="+Date.now()).then(r=>r.ok?r.json():Promise.reject()).then(d=>{D=d;
  if(d.version>V&&new URLSearchParams(location.search).get("v")!==String(d.version)){location.replace("?v="+d.version);return}
  const n=d.ranking.length;if(n!==5)t.textContent=n===1?"La mejor casa para irte a vivir ya":`Las ${n} mejores casas para irte a vivir ya`;
  f.textContent=`Actualizado el ${dia(d.actualizado)}. Próxima búsqueda, el ${dia(d.proxima)}.`;
- pinta();
- const pr=p=>d.promociones.filter(x=>x.protegida===p).sort((a,b)=>(a.desde??1e9)-(b.desde??1e9)).map(x=>fi(`${e(x.nombre)}, ${e(x.municipio)}`,`${x.desde?"Desde "+eur(x.desde)+" más IVA":"Sin precio"}. ${e(x.estado)}. ${e(x.detalle)}`,x.enlace)).join("");
- z.innerHTML=de("Vivienda protegida nueva",pr(true))+de("Obra nueva libre",pr(false))+de("Noticias de la zona",d.noticias.map(x=>fi(e(x.titulo),`${e(x.resumen)} ${e(x.fuente)}, ${dia(x.fecha)}.`,x.enlace)).join(""))
+ pinta();obra();aviso();if(location.hash==="#obra-nueva")ver("o");
+ z.innerHTML=de("Noticias de la zona",d.noticias.map(x=>fi(e(x.titulo),`${e(x.resumen)} ${e(x.fuente)}, ${dia(x.fecha)}.`,x.enlace)).join(""))
  +de("Casas en espera y descartadas",d.vigilancia.map(x=>fi(`En espera: ${e(x.nombre)}, ${e(x.municipio)}`,`${eur(x.precio)}. ${e(x.detalle)}`,x.enlace)).join("")+d.descartes.map(x=>fi(`Descartada: ${e(x.nombre)}, ${e(x.municipio)}`,e(x.motivo))).join(""))
  +de("Portales revisados",d.portales.map(x=>fi(`${e(x.nombre)}: ${e(x.estado.toLowerCase())}`,e(x.detalle),x.enlace)).join(""));
 }).catch(()=>{f.textContent="No se ha podido cargar el ranking. Recarga la página en unos minutos."});
