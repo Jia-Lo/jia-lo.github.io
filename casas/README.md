@@ -14,3 +14,13 @@ Página: https://jia-lo.github.io/casas/ (independiente de la galería; no se en
 4. Alquiladas, ocupadas, sin posesión, nuda propiedad y cesiones de remate van a `descartes`.
 5. Los portales que bloquean el acceso se marcan como «Bloqueado». No se rodean los bloqueos.
 6. No se toca ningún archivo fuera de `casas/`.
+
+## Campos visuales de `seleccion`
+
+- `dibujo`: `bloque`, `duplex` o `adosado`.
+- `dorm`, `banos` (texto, por ejemplo «1 baño y aseo») y `m2`.
+- `terraza`, `garaje` y `ascensor`: `true`, `false` o `null` si no hay dato. `terraza_txt` es opcional, por ejemplo «Patio».
+- `porque`: una sola frase, de 90 caracteres como máximo.
+- En `promociones`, `protegida` es `true` o `false`.
+
+La página debe seguir siendo muy visual y sencilla: pocas palabras y nada de secciones nuevas.

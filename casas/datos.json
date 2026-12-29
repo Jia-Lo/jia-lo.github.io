@@ -5,7 +5,7 @@
  "seleccion": [
   {
    "id": "essence-1",
-   "nombre": "Essence Alovera Homes, 2 dormitorios",
+   "nombre": "Essence Alovera Homes",
    "municipio": "Alovera",
    "tipo": "Protegida de precio tasado, obra nueva",
    "precio": 178444,
@@ -31,7 +31,15 @@
     "Inscripción en el registro de demandantes de Castilla-La Mancha."
    ],
    "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes/",
-   "dato": "2026-12-28"
+   "dato": "2026-12-28",
+   "dibujo": "bloque",
+   "dorm": 2,
+   "banos": "2 baños",
+   "m2": "86",
+   "terraza": true,
+   "garaje": true,
+   "ascensor": null,
+   "porque": "A estrenar, con garaje y trastero, por poco más de 200.000 € en total."
   },
   {
    "id": "la-paz",
@@ -62,11 +70,19 @@
    ],
    "enlace": "https://www.yaencontre.com/venta/piso/inmueble-55742-99734811",
    "dato": "2026-12-14",
-   "precio_anterior": 189000
+   "precio_anterior": 189000,
+   "dibujo": "duplex",
+   "dorm": 2,
+   "banos": "1 baño y aseo",
+   "m2": "80",
+   "terraza": true,
+   "garaje": true,
+   "ascensor": true,
+   "porque": "Ha bajado dos veces y ya está reformado."
   },
   {
    "id": "alovera-146",
-   "nombre": "Dúplex de 103 m² útiles",
+   "nombre": "Dúplex amplio",
    "municipio": "Alovera",
    "tipo": "Segunda mano, libre",
    "precio": 199000,
@@ -92,11 +108,19 @@
     "Cargas y deuda con la comunidad."
    ],
    "enlace": "https://www.yaencontre.com/venta/piso/inmueble-38352-112860756",
-   "dato": "2026-11-19"
+   "dato": "2026-11-19",
+   "dibujo": "duplex",
+   "dorm": 2,
+   "banos": "1 baño y aseo",
+   "m2": "146",
+   "terraza": false,
+   "garaje": true,
+   "ascensor": false,
+   "porque": "La que más espacio da por su precio."
   },
   {
    "id": "essence-2",
-   "nombre": "Essence Alovera Homes II, bajo de 2 dormitorios",
+   "nombre": "Essence Alovera Homes II",
    "municipio": "Alovera",
    "tipo": "Protegida de precio tasado, obra nueva",
    "precio": 208896,
@@ -122,7 +146,15 @@
     "Avales y calendario de pagos."
    ],
    "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes-ii/",
-   "dato": "2026-12-29"
+   "dato": "2026-12-29",
+   "dibujo": "bloque",
+   "dorm": 2,
+   "banos": "2 baños",
+   "m2": "95",
+   "terraza": true,
+   "garaje": true,
+   "ascensor": null,
+   "porque": "A estrenar y con una terraza el doble de grande que la primera."
   },
   {
    "id": "villanueva-centro",
@@ -152,7 +184,16 @@
     "Cargas y situación legal."
    ],
    "enlace": "https://www.indomio.es/anuncios/9798770-869113",
-   "dato": "2026-12-29"
+   "dato": "2026-12-29",
+   "dibujo": "adosado",
+   "dorm": 4,
+   "banos": "2 baños y aseo",
+   "m2": "156",
+   "terraza": true,
+   "garaje": null,
+   "ascensor": false,
+   "porque": "Una casa entera con patio y cuatro dormitorios.",
+   "terraza_txt": "Patio"
   }
  ],
  "promociones": [
@@ -162,7 +203,8 @@
    "desde": 178444,
    "estado": "A la venta",
    "detalle": "Protegida de precio tasado, 131 viviendas de 1 a 4 dormitorios. Tres dormitorios desde 226.721 €.",
-   "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes/"
+   "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes/",
+   "protegida": true
   },
   {
    "nombre": "Essence Alovera Homes II",
@@ -170,7 +212,8 @@
    "desde": 208896,
    "estado": "A la venta",
    "detalle": "Protegida de precio tasado, 195 viviendas. Tres dormitorios desde 257.487 €.",
-   "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes-ii/"
+   "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes-ii/",
+   "protegida": true
   },
   {
    "nombre": "Essence Alovera Homes III",
@@ -178,7 +221,8 @@
    "desde": null,
    "estado": "Próximamente",
    "detalle": "Nueva fase protegida de Neinor, anunciada en noviembre de 2026.",
-   "enlace": "https://observatorioinmobiliario.es/noticias/residencial/neinor-invierte-m%C3%A1s-de-40-millones-en-vivienda-protegida-en-valladolid-y-guadalajara/"
+   "enlace": "https://observatorioinmobiliario.es/noticias/residencial/neinor-invierte-m%C3%A1s-de-40-millones-en-vivienda-protegida-en-valladolid-y-guadalajara/",
+   "protegida": true
   },
   {
    "nombre": "Nature Alovera Homes II",
@@ -186,7 +230,8 @@
    "desde": 257000,
    "estado": "A la venta",
    "detalle": "Libre, 2 y 3 dormitorios.",
-   "enlace": "https://www.neinorhomes.com/promocion/nature-alovera-homes-ii/"
+   "enlace": "https://www.neinorhomes.com/promocion/nature-alovera-homes-ii/",
+   "protegida": false
   },
   {
    "nombre": "Vive Loeches",
@@ -194,7 +239,8 @@
    "desde": 205585,
    "estado": "Obras iniciadas",
    "detalle": "Cooperativa protegida VPPB, 113 viviendas. Entrega estimada en el segundo semestre de 2028.",
-   "enlace": "https://www.viveme.es/promociones-viviendas-en-venta/madrid/vive-loeches"
+   "enlace": "https://www.viveme.es/promociones-viviendas-en-venta/madrid/vive-loeches",
+   "protegida": true
   },
   {
    "nombre": "Vive Loeches II",
@@ -202,7 +248,8 @@
    "desde": null,
    "estado": "En proyecto",
    "detalle": "Cooperativa protegida VPPB, 118 viviendas de 2 y 3 dormitorios.",
-   "enlace": "https://www.pisosasequibles.es/"
+   "enlace": "https://www.pisosasequibles.es/",
+   "protegida": true
   },
   {
    "nombre": "Residencial Las Vallas",
@@ -210,7 +257,8 @@
    "desde": 215000,
    "estado": "A la venta",
    "detalle": "Libre, 12 viviendas. Un dúplex de 2 dormitorios y 73 m² figura a 245.000 €.",
-   "enlace": "https://www.idealista.com/geo/venta-obranueva/codigo-postal-28890/"
+   "enlace": "https://www.idealista.com/geo/venta-obranueva/codigo-postal-28890/",
+   "protegida": false
   },
   {
    "nombre": "Los Jardines de Loeches",
@@ -218,7 +266,8 @@
    "desde": 225246,
    "estado": "A la venta",
    "detalle": "Libre, pisos y dúplex de 2 y 3 dormitorios con piscina.",
-   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/",
+   "protegida": false
   },
   {
    "nombre": "Los Jardines del Conde Duque",
@@ -226,7 +275,8 @@
    "desde": 202000,
    "estado": "Últimas unidades",
    "detalle": "Libre. En noviembre solo quedaban de 1 dormitorio y uno de 3 a 325.000 €.",
-   "enlace": "https://www.yaencontre.com/promocion/obra-nueva/promocion-175538"
+   "enlace": "https://www.yaencontre.com/promocion/obra-nueva/promocion-175538",
+   "protegida": false
   },
   {
    "nombre": "Magnolia",
@@ -234,7 +284,8 @@
    "desde": 229500,
    "estado": "A la venta",
    "detalle": "Libre, en Las Sedas-El Olivar. Falta el precio de 2 dormitorios.",
-   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/",
+   "protegida": false
   },
   {
    "nombre": "Yarae Silven",
@@ -242,7 +293,8 @@
    "desde": 243500,
    "estado": "A la venta",
    "detalle": "Libre, de 1 a 3 dormitorios. Falta el precio de 2 dormitorios.",
-   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/",
+   "protegida": false
   },
   {
    "nombre": "Sedalia",
@@ -250,7 +302,8 @@
    "desde": 245000,
    "estado": "A la venta",
    "detalle": "Libre, 1 y 2 dormitorios. Falta el precio de 2 dormitorios.",
-   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/",
+   "protegida": false
   },
   {
    "nombre": "El Cielo de Alcalá de Henares",
@@ -258,7 +311,8 @@
    "desde": 264275,
    "estado": "A la venta",
    "detalle": "Libre, de 1 a 3 dormitorios.",
-   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/",
+   "protegida": false
   },
   {
    "nombre": "Ardea",
@@ -266,7 +320,8 @@
    "desde": 265000,
    "estado": "A la venta",
    "detalle": "Libre, 2 y 3 dormitorios, en El Pilar-Bripac.",
-   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/"
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/",
+   "protegida": false
   },
   {
    "nombre": "Mirador de Cabanillas",
@@ -274,7 +329,8 @@
    "desde": 242590,
    "estado": "A la venta",
    "detalle": "Obra nueva. Falta la tipología de ese precio.",
-   "enlace": "https://www.idealista.com/venta-obranueva/guadalajara-provincia/"
+   "enlace": "https://www.idealista.com/venta-obranueva/guadalajara-provincia/",
+   "protegida": false
   },
   {
    "nombre": "Edificio EL-EM",
@@ -282,7 +338,8 @@
    "desde": 178702,
    "estado": "A la venta",
    "detalle": "3 dormitorios y 101 m², con entrega anunciada para 2027. Falta comprobarlo con el vendedor.",
-   "enlace": "https://spain.estatenearme.com/guadalajara/chiloeches/obra-nueva/edificio-el-em-1"
+   "enlace": "https://spain.estatenearme.com/guadalajara/chiloeches/obra-nueva/edificio-el-em-1",
+   "protegida": false
   },
   {
    "nombre": "SUE-30, junto al Puente Árabe",
@@ -290,7 +347,8 @@
    "desde": null,
    "estado": "Con licencia",
    "detalle": "88 pisos protegidos de precio tasado de Anaima Real Estate. Sin precio publicado.",
-   "enlace": "https://www.cronicadelhenares.com/2026/11/guadalajara-88-viviendas-protegidas-sue-30-villaflores.html"
+   "enlace": "https://www.cronicadelhenares.com/2026/11/guadalajara-88-viviendas-protegidas-sue-30-villaflores.html",
+   "protegida": true
   },
   {
    "nombre": "Villas del Tomillar",
@@ -298,7 +356,8 @@
    "desde": null,
    "estado": "Pendiente de trámites",
    "detalle": "Cooperativa protegida VPPL de 80 viviendas.",
-   "enlace": "https://www.cronicadelhenares.com/2026/12/viviendas-protegidas-mejorada-campo-vox-verificacion.html"
+   "enlace": "https://www.cronicadelhenares.com/2026/12/viviendas-protegidas-mejorada-campo-vox-verificacion.html",
+   "protegida": true
   }
  ],
  "vigilancia": [
