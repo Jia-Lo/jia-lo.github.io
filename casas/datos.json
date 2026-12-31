@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-29",
- "proxima": "2026-12-31",
- "resumen": "La número 1 es el adosado con patio de Villanueva de la Torre.",
+ "actualizado": "2026-12-31",
+ "proxima": "2027-01-02",
+ "resumen": "Entra en el ranking un adosado de Chiloeches con 100 m² de jardín.",
  "promociones": [
   {
    "nombre": "Albaluz Henares II",
@@ -30,15 +30,15 @@
    "alta": "2026-12-29"
   },
   {
-   "nombre": "23 parcelas para casas protegidas",
+   "nombre": "Parcelas para hacerte tu casa",
    "municipio": "Azuqueca de Henares",
    "desde": null,
    "protegida": true,
    "fase": "proxima",
-   "estado": "Suelo en venta",
-   "detalle": "Casas unifamiliares con protección pública, en suelo del Ayuntamiento.",
-   "como": "Pregunta en el Ayuntamiento de Azuqueca quién se queda las parcelas.",
-   "enlace": "https://casas.es/analisis/guadalajara/2026-10-27/azuqueca-ofrece-23-parcelas-protegidas-tiene-concurso/",
+   "estado": "Plazo cerrado",
+   "detalle": "Parcelas municipales de 58.495 € más IVA para construir una casa protegida. Un particular podía pedir una. El plazo acabó en octubre.",
+   "como": "Pregunta en el Ayuntamiento de Azuqueca si quedan libres y si volverán a salir.",
+   "enlace": "https://www.azuqueca.es/es/-/el-ayuntamiento-retoma-el-proceso-para-la-venta-de-23-parcelas-municipales-destinadas-a-viviendas-unifamiliares-de-precio-tasado",
    "id": "23-parcelas-para-casas-protegidas-azuqueca-de-henares",
    "alta": "2026-12-29"
   },
@@ -54,6 +54,19 @@
    "enlace": "https://observatorioinmobiliario.es/noticias/residencial/neinor-invierte-m%C3%A1s-de-40-millones-en-vivienda-protegida-en-valladolid-y-guadalajara/",
    "id": "essence-alovera-homes-iii-alovera",
    "alta": "2026-12-29"
+  },
+  {
+   "nombre": "Cooperativa Santa Gema",
+   "municipio": "Azuqueca de Henares",
+   "desde": null,
+   "protegida": true,
+   "fase": "proxima",
+   "estado": "Licencia pedida",
+   "detalle": "85 viviendas de precio tasado, de 2 y 3 dormitorios, con garaje y trastero. Su web no cambia desde enero de 2025.",
+   "como": "Llama al 91 406 20 20 y pregunta si quedan viviendas.",
+   "enlace": "https://comunidadessantagema.com/portfolio-item/azuqueca-de-henares/",
+   "id": "santa-gema-azuqueca",
+   "alta": "2026-12-31"
   },
   {
    "nombre": "Vive Loeches II",
@@ -124,7 +137,7 @@
    "nombre": "Essence Alovera Homes",
    "municipio": "Alovera",
    "desde": 178444,
-   "estado": "A la venta",
+   "estado": "Últimas unidades",
    "detalle": "Protegida de precio tasado, 131 viviendas de 1 a 4 dormitorios. Tres dormitorios desde 226.721 €.",
    "enlace": "https://www.neinorhomes.com/promocion/essence-alovera-homes/",
    "protegida": true,
@@ -327,9 +340,49 @@
    "enlace": "https://www.yaencontre.com/promocion/obra-nueva/promocion-201924",
    "id": "residencial-benalaque-cabanillas-del-campo",
    "alta": "2026-12-29"
+  },
+  {
+   "nombre": "Residencial MAS 3",
+   "municipio": "Guadalajara",
+   "desde": 210000,
+   "protegida": true,
+   "fase": "venta",
+   "estado": "Últimas unidades",
+   "detalle": "76 viviendas de precio tasado. Quedan de 2 dormitorios y unos 110 m², con terraza. Entrega prevista a finales de 2028.",
+   "como": "Pregunta si las que quedan son solo para movilidad reducida: figuran como accesibles.",
+   "enlace": "https://www.grupoinduo.com/es/venta/ref-1971",
+   "id": "residencial-mas-3-guadalajara",
+   "alta": "2026-12-31"
+  },
+  {
+   "nombre": "Nova by Top Gestión",
+   "municipio": "Azuqueca de Henares",
+   "desde": 230000,
+   "protegida": false,
+   "fase": "venta",
+   "estado": "Obras iniciadas",
+   "detalle": "Pisos de 2 y 3 dormitorios con garaje, trastero y piscina. Falta confirmar si tiene algún tipo de protección.",
+   "como": "Llama o pide información desde el enlace.",
+   "enlace": "https://www.idealista.com/venta-obranueva/azuqueca-de-henares-guadalajara/",
+   "id": "nova-top-gestion-azuqueca",
+   "alta": "2026-12-31"
   }
  ],
  "vigilancia": [
+  {
+   "nombre": "Chalet independiente con piscina",
+   "municipio": "Chiloeches",
+   "precio": 226700,
+   "detalle": "177 m², 4 dormitorios, 3 baños y parcela de 525 m². Solvia lo vende por puja, así que el precio final puede subir. Falta saber si está libre y se puede visitar.",
+   "enlace": "https://www.habitaclia.com/pisos-chiloeches.htm"
+  },
+  {
+   "nombre": "Bajo con patio en La Estación",
+   "municipio": "Azuqueca de Henares",
+   "precio": 220000,
+   "detalle": "62 m², 3 dormitorios, 2 baños y patio de 57 m². Otro anuncio pide 254.990 €. Falta abrir la ficha.",
+   "enlace": "https://casasapo.es/azuqueca-de-henares/?sa=1330"
+  },
   {
    "nombre": "Piso en calle Cuenca",
    "municipio": "Azuqueca de Henares",
@@ -368,11 +421,11 @@
  ],
  "noticias": [
   {
-   "titulo": "Guadalajara quiere habilitar suelo para hasta 3.000 viviendas protegidas",
-   "resumen": "Usaría parcelas previstas para uso terciario. Es un anuncio, todavía sin viviendas a la venta.",
-   "fuente": "El Heraldo del Henares",
-   "fecha": "2026-12-17",
-   "enlace": "https://www.elheraldodelhenares.com/guadalajara/el-ayuntamiento-de-guadalajara-permitira-construir-hasta-3-000-nuevas-viviendas-protegidas-en-suelo-terciario-consolidado-en-francisco-aritio-aguas-vivas-y-determinados-sectores-al-otro-lado-de-la-a/"
+   "titulo": "Las 3.000 viviendas protegidas de Guadalajara no podrán pedir licencia hasta marzo",
+   "resumen": "Son un máximo teórico y dependen de promotores privados. No hay ninguna a la venta todavía.",
+   "fuente": "La Crónica del Henares",
+   "fecha": "2026-12-29",
+   "enlace": "https://www.cronicadelhenares.com/2026/12/guadalajara-3000-viviendas-protegidas-rojo-guarinos.html"
   },
   {
    "titulo": "Alcalá aprueba inicialmente el barrio de Roca City",
@@ -397,6 +450,24 @@
   }
  ],
  "descartes": [
+  {
+   "nombre": "Torrenova",
+   "municipio": "Torrejón de Ardoz",
+   "precio": null,
+   "motivo": "Cooperativa protegida: solo quedan viviendas para personas con discapacidad."
+  },
+  {
+   "nombre": "Residencial Essia",
+   "municipio": "Torrejón de Ardoz",
+   "precio": 253783,
+   "motivo": "Cooperativa protegida: solo quedan viviendas para movilidad reducida."
+  },
+  {
+   "nombre": "Adosado en calle del Cerro",
+   "municipio": "Villanueva de la Torre",
+   "precio": 191859,
+   "motivo": "Cesión de remate, sin posesión y sin visitas."
+  },
   {
    "nombre": "Adosado de 5 dormitorios en El Vallejo",
    "municipio": "Azuqueca de Henares",
@@ -510,8 +581,14 @@
   {
    "nombre": "Yaencontre",
    "estado": "Revisado",
-   "detalle": "Casas y pisos de Alcalá, Azuqueca, Alovera, Villanueva, Torres, Meco y Villalbilla.",
+   "detalle": "Casas y pisos de Villanueva, Torres, Alovera, Azuqueca y Guadalajara. Algunas páginas eran copias de noviembre.",
    "enlace": "https://www.yaencontre.com/venta/pisos/alovera"
+  },
+  {
+   "nombre": "Casasapo",
+   "estado": "Revisado",
+   "detalle": "Viviendas con patio en Azuqueca.",
+   "enlace": "https://casasapo.es/azuqueca-de-henares/?sa=1330"
   },
   {
    "nombre": "Indomio",
@@ -521,8 +598,8 @@
   },
   {
    "nombre": "Habitaclia",
-   "estado": "Parcial",
-   "detalle": "Los Santos de la Humosa y Villanueva de la Torre.",
+   "estado": "Revisado",
+   "detalle": "Bajos de Alcalá y casas de Chiloeches y Villanueva de la Torre.",
    "enlace": "https://www.habitaclia.com/chalets-villanueva_de_la_torre.htm"
   },
   {
@@ -587,15 +664,15 @@
   },
   {
    "nombre": "Servihabitat",
-   "estado": "Pendiente",
-   "detalle": "Se intentará en la próxima revisión.",
-   "enlace": ""
+   "estado": "Parcial",
+   "detalle": "Consultado solo a través del buscador.",
+   "enlace": "https://www.idealista.com/pro/servihabitat2/venta-viviendas/guadalajara-provincia/"
   },
   {
    "nombre": "Aliseda",
-   "estado": "Pendiente",
-   "detalle": "Se intentará en la próxima revisión.",
-   "enlace": ""
+   "estado": "Parcial",
+   "detalle": "Consultado a través del buscador: sin viviendas en Azuqueca.",
+   "enlace": "https://www.alisedainmobiliaria.com/comprar-viviendas/castilla-la-mancha/guadalajara/azuqueca-de-henares"
   },
   {
    "nombre": "Altamira",
@@ -657,9 +734,9 @@
   },
   {
    "id": "torres-patios",
-   "nombre": "Casa con dos patios",
+   "nombre": "Pareado con dos patios",
    "municipio": "Torres de la Alameda",
-   "tipo": "casa",
+   "tipo": "adosado",
    "precio": 250000,
    "total": [
     268000,
@@ -673,7 +750,7 @@
    "exterior_txt": "2 patios",
    "garaje": null,
    "ascensor": null,
-   "porque": "Casa de pueblo en parcela de 200 m², a 9 km de Alcalá.",
+   "porque": "Casa en parcela de 200 m², a 9 km de Alcalá.",
    "peor": "Un solo baño, caldera de gasoil y última reforma en 2002.",
    "falta": [
     "Si cabe un segundo baño y cuánto costaría.",
@@ -687,10 +764,48 @@
     "cerca": 16,
     "habitaciones": 12,
     "patio": 20,
-    "grande": 15
+    "grande": 14
    },
-   "compatibilidad": 71,
+   "compatibilidad": 70,
    "estado": "venta"
+  },
+  {
+   "id": "chiloeches-veguilla",
+   "nombre": "Adosado con gran jardín",
+   "municipio": "Chiloeches",
+   "tipo": "adosado",
+   "precio": 245000,
+   "total": [
+    270000,
+    270000
+   ],
+   "dorm": 3,
+   "banos": 2.5,
+   "banos_txt": "2 baños y aseo",
+   "m2": 159,
+   "exterior": "jardin",
+   "exterior_txt": "Jardín de 100 m²",
+   "garaje": true,
+   "ascensor": null,
+   "porque": "Jardín de 100 m², garaje para dos coches y placas solares.",
+   "peor": "Más lejos de Alcalá y el anuncio de 245.000 € es de julio.",
+   "falta": [
+    "El precio real: otros anuncios piden entre 249.000 y 259.000 €.",
+    "Año de construcción y tipo de calefacción.",
+    "Si las placas solares están pagadas.",
+    "Si está libre de cargas."
+   ],
+   "enlace": "https://vivendisa.es/properties/unifamiliar-adosado-en-chiloeches-patio-de-100m2/",
+   "dato": "2026-07-27",
+   "estado": "venta",
+   "puntos": {
+    "precio": 7,
+    "cerca": 10,
+    "habitaciones": 17,
+    "patio": 20,
+    "grande": 14
+   },
+   "compatibilidad": 68
   },
   {
    "id": "postas",
@@ -767,7 +882,10 @@
    },
    "compatibilidad": 59,
    "estado": "venta"
-  },
+  }
+ ],
+ "version": 6,
+ "seguidas": [
   {
    "id": "alovera-146",
    "nombre": "Dúplex amplio",
@@ -805,7 +923,5 @@
    "compatibilidad": 54,
    "estado": "venta"
   }
- ],
- "version": 6,
- "seguidas": []
+ ]
 }
