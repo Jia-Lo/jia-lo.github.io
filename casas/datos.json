@@ -1,7 +1,7 @@
 {
  "actualizado": "2027-01-02",
  "proxima": "2027-01-04",
- "resumen": "Las cinco casas siguen igual. Hay un dúplex rebajado en Azuqueca para vigilar.",
+ "resumen": "Sale del ranking el adosado con gran jardín de Chiloeches y entra otro con patio, más barato.",
  "promociones": [
   {
    "nombre": "Albaluz Henares II",
@@ -425,7 +425,7 @@
    "nombre": "Dúplex rebajado en El Vallejo",
    "municipio": "Azuqueca de Henares",
    "precio": 190000,
-   "detalle": "Antes 200.000 €. 98 m², 3 dormitorios, 2 baños, trastero, segundo sin ascensor. Falta abrir la ficha y saber si está libre.",
+   "detalle": "Antes 200.000 €. 98 m², 3 dormitorios, 2 baños y trastero. De 1993, en buen estado, con certificado F. Falta saber si tiene terraza y si está libre.",
    "enlace": "https://www.yaencontre.com/venta/piso/inmueble-92425-113039307"
   },
   {
@@ -439,7 +439,7 @@
    "nombre": "Bajo con patio y garaje",
    "municipio": "Alovera",
    "precio": 237000,
-   "detalle": "108 m² construidos y 75 útiles, 2 dormitorios, 2 baños. Falta saber los metros del patio.",
+   "detalle": "108 m² construidos y 75 útiles, 2 dormitorios, 2 baños y trastero. De 2011. Falta saber los metros del patio.",
    "enlace": "https://www.yaencontre.com/venta/piso/inmueble-55742-112243433"
   },
   {
@@ -635,7 +635,7 @@
   {
    "nombre": "Idealista",
    "estado": "Parcial",
-   "detalle": "Se abren algunos listados, pero no las fichas. Conviene activar sus alertas.",
+   "detalle": "Se abren algunos listados, y una ficha. Conviene activar sus alertas.",
    "enlace": "https://www.idealista.com/venta-viviendas/alcala-de-henares-madrid/"
   },
   {
@@ -659,7 +659,7 @@
   {
    "nombre": "Yaencontre",
    "estado": "Revisado",
-   "detalle": "Casas de Villanueva, Torres, Quer, Meco y Anchuelo, y dúplex de Azuqueca y Alovera. Las fichas no se han podido abrir.",
+   "detalle": "Casas de Villanueva, Torres, Quer, Meco y Anchuelo, y dúplex de Azuqueca y Alovera. Abiertas las fichas del ranking.",
    "enlace": "https://www.yaencontre.com/venta/pisos/alovera"
   },
   {
@@ -848,42 +848,41 @@
    "estado": "venta"
   },
   {
-   "id": "chiloeches-veguilla",
-   "nombre": "Adosado con gran jardín",
+   "id": "chiloeches-rosales",
+   "nombre": "Adosado con patio y terraza",
    "municipio": "Chiloeches",
    "tipo": "adosado",
-   "precio": 245000,
+   "precio": 230000,
    "total": [
-    270000,
-    270000
+    247000,
+    254000
    ],
    "dorm": 3,
-   "banos": 2.5,
-   "banos_txt": "2 baños y aseo",
-   "m2": 159,
-   "exterior": "jardin",
-   "exterior_txt": "Jardín de 100 m²",
-   "garaje": true,
+   "banos": 1.5,
+   "banos_txt": "1 baño y aseo",
+   "m2": 130,
+   "exterior": "patio",
+   "exterior_txt": "Patio y terraza",
+   "garaje": null,
    "ascensor": null,
-   "porque": "Jardín de 100 m², garaje para dos coches y placas solares.",
-   "peor": "Más lejos de Alcalá, y una agencia ha retirado su anuncio.",
+   "porque": "Casa de tres dormitorios con patio, terraza y calefacción de gas.",
+   "peor": "Patio pequeño, de unos 15 m², y más lejos de Alcalá.",
    "falta": [
-    "Si sigue a la venta: la anunciaban varias agencias y una la ha retirado.",
-    "El precio: unas agencias piden 245.000 € y otras 249.000 €.",
-    "Tipo de calefacción. La casa es de 2005, según un anuncio.",
-    "Si las placas solares están pagadas y si está libre de cargas."
+    "Si tiene garaje.",
+    "Año de construcción y certificado energético.",
+    "Si está libre, sin inquilinos ni cargas."
    ],
-   "enlace": "https://vivendisa.es/properties/unifamiliar-adosado-en-chiloeches-patio-de-100m2/",
-   "dato": "2026-07-27",
+   "enlace": "https://www.idealista.com/inmueble/113140326/",
+   "dato": "2027-01-02",
    "estado": "venta",
    "puntos": {
-    "precio": 7,
+    "precio": 11,
     "cerca": 10,
-    "habitaciones": 17,
+    "habitaciones": 14,
     "patio": 20,
-    "grande": 14
+    "grande": 12
    },
-   "compatibilidad": 68
+   "compatibilidad": 67
   },
   {
    "id": "postas",
@@ -906,7 +905,6 @@
    "porque": "Tres dormitorios, dos baños y terraza a buen precio.",
    "peor": "Segundo sin ascensor, sin garaje y certificado energético F.",
    "falta": [
-    "Si sigue a la venta: no sale en los listados abiertos el 2 de enero.",
     "Tamaño de la terraza.",
     "Cómo se aparca en la zona.",
     "Si hay derramas pendientes."
@@ -1001,6 +999,41 @@
    },
    "compatibilidad": 54,
    "estado": "venta"
+  },
+  {
+   "id": "chiloeches-veguilla",
+   "nombre": "Adosado con gran jardín",
+   "municipio": "Chiloeches",
+   "tipo": "adosado",
+   "precio": 245000,
+   "total": [
+    270000,
+    270000
+   ],
+   "dorm": 3,
+   "banos": 2.5,
+   "banos_txt": "2 baños y aseo",
+   "m2": 159,
+   "exterior": "jardin",
+   "exterior_txt": "Jardín de 100 m²",
+   "garaje": true,
+   "ascensor": null,
+   "porque": "Jardín de 100 m², garaje para dos coches y placas solares.",
+   "peor": "El anuncio ha desaparecido: puede estar vendida o retirada.",
+   "falta": [
+    "Si se ha vendido o solo han retirado el anuncio."
+   ],
+   "enlace": "https://vivendisa.es/properties/unifamiliar-adosado-en-chiloeches-patio-de-100m2/",
+   "dato": "2026-07-27",
+   "estado": "vendida",
+   "puntos": {
+    "precio": 7,
+    "cerca": 10,
+    "habitaciones": 17,
+    "patio": 20,
+    "grande": 14
+   },
+   "compatibilidad": 68
   }
  ]
 }
