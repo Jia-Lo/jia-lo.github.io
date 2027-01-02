@@ -2,18 +2,27 @@
 import json, os, re, subprocess, datetime as dt
 RUTA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "datos.json")
 d = json.load(open(RUTA, encoding="utf-8"))
-CERCA = {"Alcalá de Henares": 20, "Meco": 16, "Camarma de Esteruelas": 16, "Torres de la Alameda": 16, "Los Santos de la Humosa": 16,
-  "Villalbilla": 16, "Anchuelo": 16, "Torrejón de Ardoz": 16, "Daganzo": 16, "Azuqueca de Henares": 14, "Villanueva de la Torre": 14,
-  "Loeches": 14, "Ajalvir": 14, "Alovera": 12, "Quer": 12, "Cabanillas del Campo": 10, "Chiloeches": 10, "Guadalajara": 8}
-MAX = dict(precio=25, cerca=20, habitaciones=20, patio=20, grande=15)
+CERCA = {"Alcalá de Henares": 25, "Meco": 17, "Camarma de Esteruelas": 17, "Torres de la Alameda": 17, "Los Santos de la Humosa": 17,
+  "Villalbilla": 17, "Anchuelo": 17, "Torrejón de Ardoz": 17, "Daganzo": 17, "Azuqueca de Henares": 14, "Villanueva de la Torre": 14,
+  "Loeches": 14, "Ajalvir": 14, "Corpa": 14, "Valverde de Alcalá": 14, "Alovera": 12, "Quer": 12, "Santorcaz": 12, "Cabanillas del Campo": 10,
+  "Chiloeches": 10, "Pezuela de las Torres": 10, "Pozo de Guadalajara": 10, "Guadalajara": 8, "Pioz": 8}
+MAX = dict(precio=20, cerca=25, habitaciones=20, patio=20, grande=15)
+
+def espacio(c):
+    """Jardín, patio o parcela: cuanto más grande, más puntos. Sin metros conocidos no se puntúa a favor."""
+    e, m = c["exterior"], c.get("exterior_m2")
+    if not e: return 0
+    if e == "balcon": return 3
+    if e == "terraza": return 8 if not m or m < 15 else 11 if m < 30 else 14
+    if not m and c.get("parcela"): m = c["parcela"] * 0.6
+    return 12 if not m else 20 if m >= 200 else 17 if m >= 100 else 14 if m >= 50 else 11 if m >= 20 else 8
 
 def puntos(c):
-    precio = round(max(0, min(25, 25 - 20 * (c["total"][1] - 190000) / 90000)))
+    precio = round(max(0, min(20, 20 - 16 * (c["total"][1] - 190000) / 90000)))
     dorm = 13 if c["dorm"] >= 4 else {3: 10, 2: 6}.get(c["dorm"], 0)
     ban = 7 if c["banos"] >= 2.5 else 6 if c["banos"] >= 2 else 4 if c["banos"] >= 1.5 else 2
     m = 7 if c["m2"] >= 140 else 5 if c["m2"] >= 110 else 3 if c["m2"] >= 85 else 1
-    return dict(precio=precio, cerca=CERCA.get(c["municipio"], 6), habitaciones=dorm + ban,
-                patio=dict(patio=20, jardin=20, terraza=8, balcon=3)[c["exterior"]] if c["exterior"] else 0,
+    return dict(precio=precio, cerca=CERCA.get(c["municipio"], 6), habitaciones=dorm + ban, patio=espacio(c),
                 grande=dict(casa=8, adosado=7, duplex=4, piso=0)[c["tipo"]] + m)
 
 for k in ("actualizado", "proxima"): dt.date.fromisoformat(d[k])

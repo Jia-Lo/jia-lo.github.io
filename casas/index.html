@@ -89,7 +89,7 @@ details>summary{padding:18px 0;font-weight:700;font-size:1.1rem;cursor:pointer}
 </div>
 <script>
 const I={precio:'<path d="M17 6.500A7 7 0 1 0 17 17.500M4 10.500h9M4 13.500h8"/>',cerca:'<path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/>',habitaciones:'<path d="M3 19V6M3 15h18v4M21 15v-2a3 3 0 0 0-3-3H9v5M6 12h.01"/>',patio:'<path d="M12 21v-9M12 14c-5 0-7-3-7-7 4 0 7 2 7 7zM12 11c0-4 2-7 7-7 0 5-2 7-7 7zM7 21h10"/>',grande:'<path d="M3 11 12 4l9 7M5.500 9.500V20h13V9.500M10 20v-6h4v6"/>'};
-const R=[["precio","Precio",25],["cerca","Cerca de Alcalá",20],["habitaciones","Cuartos y baños",20],["patio","Patio o jardín",20],["grande","Casa grande",15]];
+const R=[["precio","Precio",20],["cerca","Cerca de Alcalá",25],["habitaciones","Cuartos y baños",20],["patio","Patio o jardín",20],["grande","Casa grande",15]];
 const e=t=>String(t??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),u=x=>/^https:\/\//.test(x||"")?e(x):"";
 const eur=n=>n==null?"Sin precio":String(n).replace(/\B(?=(\d{3})+$)/g,".")+" €";
 const dia=s=>new Date(s+"T12:00").toLocaleDateString("es-ES",{day:"numeric",month:"long"});
@@ -101,7 +101,7 @@ duplex:`<path d="M28 60 80 26l52 34z" fill="#d9654a"/><path d="M36 60h88v60H36z"
 piso:`<path d="M40 24h80v96H40z" fill="#fff"/>${[34,62,90].map(y=>v(48,y)+v(71,y)+v(94,y)).join("")}<path d="M44 55h72M44 83h72M44 111h72" stroke="#14587a" stroke-width="2.500"/>${S}`};
 const niv=(p,m)=>p/m>=.7?["si","lo cumple"]:p/m>=.4?["me","a medias"]:["","punto flojo"];
 const sn=(x,a,b)=>x===true?a:x===false?b:"";
-const V=6,LL="casas-favoritos";let favs={},D;try{favs=JSON.parse(localStorage.getItem(LL))||{}}catch{}
+const V=7,LL="casas-favoritos";let favs={},D;try{favs=JSON.parse(localStorage.getItem(LL))||{}}catch{}
 const guarda=()=>{try{localStorage.setItem(LL,JSON.stringify(favs));return true}catch{return false}};
 const casa=(c,i,g)=>{const ve=c.estado==="vendida",ant=Math.max(c.precio_anterior||0,g?g.precio:0),baja=!ve&&ant>c.precio?ant-c.precio:0,x=(g?"f":"r")+i;return `<li class="c ${ve?"vendida":""}"><button type="button" aria-expanded="false" aria-controls="${x}"><span class="top"><span class="d"><svg viewBox="0 0 160 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${(DIB[c.tipo]||DIB.piso).replace(c.garaje===true?"~":'<path d="M46 98h28v22H46z" fill="#b9c8cf"/>',v(50,98))}</svg>${g?"":`<span class="n">${i+1}</span>`}${ve?`<span class="ca ve">Vendida</span>`:baja?`<span class="ca">Rebajada</span>`:""}</span>
 <span><span class="k ${c.compatibilidad>=70?"":"m"}">${c.compatibilidad>=70?"Muy compatible":c.compatibilidad>=50?"Compatible":"Poco compatible"}, ${c.compatibilidad} %</span><span class="u"><svg viewBox="0 0 24 24" aria-hidden="true">${I.cerca}</svg><mark>${e(c.municipio)}</mark></span><span class="l">${e(c.nombre)}</span></span></span>

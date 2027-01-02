@@ -19,13 +19,13 @@ Página: https://jia-lo.github.io/casas/ (independiente de la galería; no se en
 
 La calcula `comprobar.py`, que también ordena el ranking. No se escribe a mano.
 
-- Precio, 25: cuanto más barato en coste total, mejor.
-- Cerca de Alcalá, 20: Alcalá tiene el máximo.
+- Precio, 20: cuanto más barato en coste total, mejor.
+- Cerca de Alcalá, 25: Alcalá tiene prioridad y se lleva el máximo.
 - Habitaciones y baños, 20.
-- Patio o jardín, 20: la terraza puntúa mucho menos.
+- Patio, jardín o parcela, 20: cuanto más grande, más puntos. Se usa `exterior_m2` y, si no se sabe, `parcela`; sin metros conocidos son 12. Una terraza grande llega a 14.
 - Casa grande e independiente, 15.
 
-Campos: `tipo` (`casa`, `adosado`, `duplex`, `piso`), `dorm`, `banos` (un aseo cuenta 0,5), `banos_txt`, `m2`, `exterior` (`patio`, `jardin`, `terraza`, `balcon` o `null`), `exterior_txt`, `garaje` y `ascensor` (`true`, `false` o `null` sin dato), `porque` (75 caracteres como máximo).
+Campos: `tipo` (`casa`, `adosado`, `duplex`, `piso`), `dorm`, `banos` (un aseo cuenta 0,5), `banos_txt`, `m2`, `exterior` (`patio`, `jardin`, `terraza`, `balcon` o `null`), `exterior_txt`, opcionales `exterior_m2` y `parcela` en m², `garaje` y `ascensor` (`true`, `false` o `null` sin dato), `porque` (75 caracteres como máximo).
 
 ## Favoritos, rebajadas y vendidas
 
@@ -53,3 +53,7 @@ En cada revisión se recorren las 20 agencias de Alcalá de Henares de la lista 
 ## Zonas de Alcalá que no entran
 
 Reyes Católicos (avenida y barrio), El Chorrillo y Campo del Ángel. Una vivienda de estas zonas no va al ranking ni a `vigilancia`, aunque sea barata. Los portales suelen meter Campo del Ángel dentro de Chorrillo, a veces como «Parque del Ángel»: se mira la calle en la ficha.
+
+La Rinconada, Nueva Alcalá (Venecia) y Puerta de Madrid sí entran, aunque una agencia las anuncie como Reyes Católicos: se mira la calle.
+
+En los pueblos de alrededor interesan sobre todo chalets, adosados, dúplex y casas con jardín, terraza grande o parcela. Un piso corriente de pueblo no compite con uno de Alcalá.

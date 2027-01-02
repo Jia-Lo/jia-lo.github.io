@@ -1,7 +1,7 @@
 {
  "actualizado": "2027-01-02",
  "proxima": "2027-01-04",
- "resumen": "Entra segunda una casa de 244 m² en Villalbilla, rebajada a 257.000 €.",
+ "resumen": "Ahora Alcalá pesa más y una parcela grande suma mucho. Entra un adosado en Corpa.",
  "promociones": [
   {
    "nombre": "Albaluz Henares II",
@@ -422,6 +422,20 @@
  ],
  "vigilancia": [
   {
+   "nombre": "Chalet con parcela de 512 m²",
+   "municipio": "Pioz",
+   "precio": 253459,
+   "detalle": "Independiente, 4 dormitorios, 2 baños, garaje y jardín. De 1998. Necesita puesta a punto y arreglar la piscina, y está más lejos.",
+   "enlace": "https://www.yaencontre.com/venta/casa/inmueble-56147-113369924"
+  },
+  {
+   "nombre": "Piso con terraza en Pryconsa",
+   "municipio": "Alcalá de Henares",
+   "precio": 220000,
+   "detalle": "76 m², 3 dormitorios, 1 baño, trastero, segundo con ascensor. De 1972 y por reformar. Interesa si baja.",
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-12192-113282911"
+  },
+  {
    "nombre": "Dúplex rebajado en El Vallejo",
    "municipio": "Azuqueca de Henares",
    "precio": 190000,
@@ -516,6 +530,24 @@
   }
  ],
  "descartes": [
+  {
+   "nombre": "Finca de 4.046 m² con casa",
+   "municipio": "Pezuela de las Torres",
+   "precio": 200000,
+   "motivo": "Casa para rehabilitar, sin calefacción y sin aclarar si el suelo es rústico."
+  },
+  {
+   "nombre": "Casa baja en Juan de Austria",
+   "municipio": "Alcalá de Henares",
+   "precio": 210000,
+   "motivo": "Necesita una reforma integral."
+  },
+  {
+   "nombre": "Casa prefabricada con 850 m² de parcela",
+   "municipio": "Villalbilla",
+   "precio": 200000,
+   "motivo": "Prefabricada y para rehabilitar."
+  },
   {
    "nombre": "Piso con terraza y ascensor en Reyes Católicos",
    "municipio": "Alcalá de Henares",
@@ -797,44 +829,6 @@
  ],
  "ranking": [
   {
-   "id": "villanueva-centro",
-   "nombre": "Adosado con patio",
-   "municipio": "Villanueva de la Torre",
-   "tipo": "adosado",
-   "precio": 239900,
-   "total": [
-    257000,
-    265000
-   ],
-   "dorm": 4,
-   "banos": 2.5,
-   "banos_txt": "2 baños y aseo",
-   "m2": 156,
-   "exterior": "patio",
-   "exterior_txt": "Patio",
-   "garaje": null,
-   "ascensor": null,
-   "porque": "La más completa: cuatro dormitorios, patio y tres plantas.",
-   "peor": "Calefacción eléctrica y certificado energético E.",
-   "falta": [
-    "Cuántos metros tiene el patio.",
-    "Si tiene garaje.",
-    "Cuánto se paga de calefacción en invierno.",
-    "Si está libre de cargas."
-   ],
-   "enlace": "https://www.yaencontre.com/venta/casa/inmueble-12192-111680499",
-   "dato": "2026-12-03",
-   "puntos": {
-    "precio": 8,
-    "cerca": 14,
-    "habitaciones": 20,
-    "patio": 20,
-    "grande": 14
-   },
-   "compatibilidad": 76,
-   "estado": "venta"
-  },
-  {
    "id": "villalbilla-244",
    "nombre": "Casa grande con jardín",
    "municipio": "Villalbilla",
@@ -865,13 +859,52 @@
    "dato": "2026-11-19",
    "estado": "venta",
    "puntos": {
-    "precio": 6,
-    "cerca": 16,
+    "precio": 5,
+    "cerca": 17,
     "habitaciones": 17,
-    "patio": 20,
+    "patio": 17,
     "grande": 14
    },
-   "compatibilidad": 73
+   "compatibilidad": 70,
+   "parcela": 200
+  },
+  {
+   "id": "villanueva-centro",
+   "nombre": "Adosado con patio",
+   "municipio": "Villanueva de la Torre",
+   "tipo": "adosado",
+   "precio": 239900,
+   "total": [
+    257000,
+    265000
+   ],
+   "dorm": 4,
+   "banos": 2.5,
+   "banos_txt": "2 baños y aseo",
+   "m2": 156,
+   "exterior": "patio",
+   "exterior_txt": "Patio",
+   "garaje": null,
+   "ascensor": null,
+   "porque": "La más completa: cuatro dormitorios, patio y tres plantas.",
+   "peor": "Calefacción eléctrica y certificado energético E.",
+   "falta": [
+    "Cuántos metros tiene el patio.",
+    "Si tiene garaje.",
+    "Cuánto se paga de calefacción en invierno.",
+    "Si está libre de cargas."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/casa/inmueble-12192-111680499",
+   "dato": "2026-12-03",
+   "puntos": {
+    "precio": 7,
+    "cerca": 14,
+    "habitaciones": 20,
+    "patio": 12,
+    "grande": 14
+   },
+   "compatibilidad": 67,
+   "estado": "venta"
   },
   {
    "id": "torres-patios",
@@ -901,13 +934,203 @@
    "enlace": "https://www.yaencontre.com/venta/casa/inmueble-61740-110914219",
    "dato": "2026-09-29",
    "puntos": {
-    "precio": 8,
-    "cerca": 16,
+    "precio": 6,
+    "cerca": 17,
     "habitaciones": 12,
-    "patio": 20,
+    "patio": 17,
     "grande": 14
    },
-   "compatibilidad": 70,
+   "compatibilidad": 66,
+   "estado": "venta",
+   "parcela": 200
+  },
+  {
+   "id": "postas",
+   "nombre": "Dúplex de 3 dormitorios",
+   "municipio": "Azuqueca de Henares",
+   "tipo": "duplex",
+   "precio": 215000,
+   "total": [
+    231000,
+    237000
+   ],
+   "dorm": 3,
+   "banos": 2,
+   "banos_txt": "2 baños",
+   "m2": 119,
+   "exterior": "terraza",
+   "exterior_txt": "Terraza",
+   "garaje": false,
+   "ascensor": false,
+   "porque": "Tres dormitorios, dos baños y terraza a buen precio.",
+   "peor": "Segundo sin ascensor, sin garaje y certificado energético F.",
+   "falta": [
+    "Tamaño de la terraza.",
+    "Cómo se aparca en la zona.",
+    "Si hay derramas pendientes."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-46740-112881974",
+   "dato": "2026-12-09",
+   "precio_anterior": 220000,
+   "puntos": {
+    "precio": 12,
+    "cerca": 14,
+    "habitaciones": 16,
+    "patio": 8,
+    "grande": 9
+   },
+   "compatibilidad": 59,
+   "estado": "venta"
+  },
+  {
+   "id": "corpa-adosado",
+   "nombre": "Adosado con garaje",
+   "municipio": "Corpa",
+   "tipo": "adosado",
+   "precio": 215000,
+   "total": [
+    231000,
+    231000
+   ],
+   "dorm": 3,
+   "banos": 2,
+   "banos_txt": "2 baños",
+   "m2": 114,
+   "exterior": null,
+   "exterior_txt": "Sin patio en el anuncio",
+   "garaje": true,
+   "ascensor": null,
+   "porque": "Casa de 2007 en buen estado, con garaje y dos baños, a buen precio.",
+   "peor": "El anuncio no menciona patio, jardín ni terraza.",
+   "falta": [
+    "Si tiene patio o terraza.",
+    "Si la calefacción es eléctrica o de gasóleo: el anuncio se contradice.",
+    "Si está libre de cargas y de inquilinos."
+   ],
+   "enlace": "https://www.idealista.com/inmueble/112739528/",
+   "dato": "2027-01-02",
+   "estado": "venta",
+   "puntos": {
+    "precio": 13,
+    "cerca": 14,
+    "habitaciones": 16,
+    "patio": 0,
+    "grande": 12
+   },
+   "compatibilidad": 55
+  }
+ ],
+ "version": 7,
+ "seguidas": [
+  {
+   "id": "alovera-146",
+   "nombre": "Dúplex amplio",
+   "municipio": "Alovera",
+   "tipo": "duplex",
+   "precio": 199000,
+   "total": [
+    214000,
+    220000
+   ],
+   "dorm": 2,
+   "banos": 1.5,
+   "banos_txt": "1 baño y aseo",
+   "m2": 146,
+   "exterior": "balcon",
+   "exterior_txt": "Balcón",
+   "garaje": true,
+   "ascensor": false,
+   "porque": "Mucho espacio por poco dinero, con garaje y trastero.",
+   "peor": "Segundo sin ascensor y solo 103 m² útiles.",
+   "falta": [
+    "Si se puede sacar un tercer dormitorio.",
+    "Cuántos metros están bajo cubierta.",
+    "Si sigue a la venta: el anuncio es de noviembre."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-38352-112860756",
+   "dato": "2026-11-19",
+   "puntos": {
+    "precio": 15,
+    "cerca": 12,
+    "habitaciones": 10,
+    "patio": 3,
+    "grande": 11
+   },
+   "compatibilidad": 51,
+   "estado": "venta"
+  },
+  {
+   "id": "chiloeches-veguilla",
+   "nombre": "Adosado con gran jardín",
+   "municipio": "Chiloeches",
+   "tipo": "adosado",
+   "precio": 245000,
+   "total": [
+    270000,
+    270000
+   ],
+   "dorm": 3,
+   "banos": 2.5,
+   "banos_txt": "2 baños y aseo",
+   "m2": 159,
+   "exterior": "jardin",
+   "exterior_txt": "Jardín de 100 m²",
+   "garaje": true,
+   "ascensor": null,
+   "porque": "Jardín de 100 m², garaje para dos coches y placas solares.",
+   "peor": "El anuncio ha desaparecido: puede estar vendida o retirada.",
+   "falta": [
+    "Si se ha vendido o solo han retirado el anuncio."
+   ],
+   "enlace": "https://vivendisa.es/properties/unifamiliar-adosado-en-chiloeches-patio-de-100m2/",
+   "dato": "2026-07-27",
+   "estado": "vendida",
+   "puntos": {
+    "precio": 6,
+    "cerca": 10,
+    "habitaciones": 17,
+    "patio": 17,
+    "grande": 14
+   },
+   "compatibilidad": 64,
+   "exterior_m2": 100
+  },
+  {
+   "id": "la-paz",
+   "nombre": "Dúplex en travesía La Paz",
+   "municipio": "Alovera",
+   "tipo": "duplex",
+   "precio": 177000,
+   "total": [
+    190000,
+    196000
+   ],
+   "dorm": 2,
+   "banos": 1.5,
+   "banos_txt": "1 baño y aseo",
+   "m2": 80,
+   "exterior": "terraza",
+   "exterior_txt": "Terraza",
+   "garaje": true,
+   "ascensor": true,
+   "porque": "La más barata, reformada, con garaje y ascensor.",
+   "peor": "Solo tiene 67 m² útiles.",
+   "falta": [
+    "Tamaño de la terraza.",
+    "Por qué ha bajado dos veces de precio.",
+    "Si está libre de cargas."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-55742-99734811",
+   "dato": "2026-12-14",
+   "precio_anterior": 189000,
+   "puntos": {
+    "precio": 19,
+    "cerca": 12,
+    "habitaciones": 10,
+    "patio": 8,
+    "grande": 5
+   },
+   "compatibilidad": 54,
    "estado": "venta"
   },
   {
@@ -939,164 +1162,14 @@
    "dato": "2027-01-02",
    "estado": "venta",
    "puntos": {
-    "precio": 11,
+    "precio": 9,
     "cerca": 10,
     "habitaciones": 14,
-    "patio": 20,
+    "patio": 8,
     "grande": 12
    },
-   "compatibilidad": 67
-  },
-  {
-   "id": "postas",
-   "nombre": "Dúplex de 3 dormitorios",
-   "municipio": "Azuqueca de Henares",
-   "tipo": "duplex",
-   "precio": 215000,
-   "total": [
-    231000,
-    237000
-   ],
-   "dorm": 3,
-   "banos": 2,
-   "banos_txt": "2 baños",
-   "m2": 119,
-   "exterior": "terraza",
-   "exterior_txt": "Terraza",
-   "garaje": false,
-   "ascensor": false,
-   "porque": "Tres dormitorios, dos baños y terraza a buen precio.",
-   "peor": "Segundo sin ascensor, sin garaje y certificado energético F.",
-   "falta": [
-    "Tamaño de la terraza.",
-    "Cómo se aparca en la zona.",
-    "Si hay derramas pendientes."
-   ],
-   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-46740-112881974",
-   "dato": "2026-12-09",
-   "precio_anterior": 220000,
-   "puntos": {
-    "precio": 15,
-    "cerca": 14,
-    "habitaciones": 16,
-    "patio": 8,
-    "grande": 9
-   },
-   "compatibilidad": 62,
-   "estado": "venta"
-  }
- ],
- "version": 6,
- "seguidas": [
-  {
-   "id": "alovera-146",
-   "nombre": "Dúplex amplio",
-   "municipio": "Alovera",
-   "tipo": "duplex",
-   "precio": 199000,
-   "total": [
-    214000,
-    220000
-   ],
-   "dorm": 2,
-   "banos": 1.5,
-   "banos_txt": "1 baño y aseo",
-   "m2": 146,
-   "exterior": "balcon",
-   "exterior_txt": "Balcón",
-   "garaje": true,
-   "ascensor": false,
-   "porque": "Mucho espacio por poco dinero, con garaje y trastero.",
-   "peor": "Segundo sin ascensor y solo 103 m² útiles.",
-   "falta": [
-    "Si se puede sacar un tercer dormitorio.",
-    "Cuántos metros están bajo cubierta.",
-    "Si sigue a la venta: el anuncio es de noviembre."
-   ],
-   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-38352-112860756",
-   "dato": "2026-11-19",
-   "puntos": {
-    "precio": 18,
-    "cerca": 12,
-    "habitaciones": 10,
-    "patio": 3,
-    "grande": 11
-   },
-   "compatibilidad": 54,
-   "estado": "venta"
-  },
-  {
-   "id": "chiloeches-veguilla",
-   "nombre": "Adosado con gran jardín",
-   "municipio": "Chiloeches",
-   "tipo": "adosado",
-   "precio": 245000,
-   "total": [
-    270000,
-    270000
-   ],
-   "dorm": 3,
-   "banos": 2.5,
-   "banos_txt": "2 baños y aseo",
-   "m2": 159,
-   "exterior": "jardin",
-   "exterior_txt": "Jardín de 100 m²",
-   "garaje": true,
-   "ascensor": null,
-   "porque": "Jardín de 100 m², garaje para dos coches y placas solares.",
-   "peor": "El anuncio ha desaparecido: puede estar vendida o retirada.",
-   "falta": [
-    "Si se ha vendido o solo han retirado el anuncio."
-   ],
-   "enlace": "https://vivendisa.es/properties/unifamiliar-adosado-en-chiloeches-patio-de-100m2/",
-   "dato": "2026-07-27",
-   "estado": "vendida",
-   "puntos": {
-    "precio": 7,
-    "cerca": 10,
-    "habitaciones": 17,
-    "patio": 20,
-    "grande": 14
-   },
-   "compatibilidad": 68
-  },
-  {
-   "id": "la-paz",
-   "nombre": "Dúplex en travesía La Paz",
-   "municipio": "Alovera",
-   "tipo": "duplex",
-   "precio": 177000,
-   "total": [
-    190000,
-    196000
-   ],
-   "dorm": 2,
-   "banos": 1.5,
-   "banos_txt": "1 baño y aseo",
-   "m2": 80,
-   "exterior": "terraza",
-   "exterior_txt": "Terraza",
-   "garaje": true,
-   "ascensor": true,
-   "porque": "La más barata, reformada, con garaje y ascensor.",
-   "peor": "Solo tiene 67 m² útiles.",
-   "falta": [
-    "Tamaño de la terraza.",
-    "Por qué ha bajado dos veces de precio.",
-    "Si está libre de cargas."
-   ],
-   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-55742-99734811",
-   "dato": "2026-12-14",
-   "precio_anterior": 189000,
-   "puntos": {
-    "precio": 24,
-    "cerca": 12,
-    "habitaciones": 10,
-    "patio": 8,
-    "grande": 5
-   },
-   "compatibilidad": 59,
-   "estado": "venta"
+   "compatibilidad": 53,
+   "exterior_m2": 15
   }
  ]
 }
