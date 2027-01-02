@@ -49,3 +49,7 @@ La página se lee en un minuto. No se añaden secciones ni texto.
 ## Agencias de Alcalá
 
 En cada revisión se recorren las 20 agencias de Alcalá de Henares de la lista del proyecto (`claude/agencias-de-alcala.md`), con viviendas de 200.000 a 280.000 €. Se pasan todas las páginas de cada cartera y se abre la ficha de las que encajen. Cuentan también las casas que estas agencias venden en otros municipios de la zona.
+
+## Zonas de Alcalá que no entran
+
+Reyes Católicos (avenida y barrio), El Chorrillo y Campo del Ángel. Una vivienda de estas zonas no va al ranking ni a `vigilancia`, aunque sea barata. Los portales suelen meter Campo del Ángel dentro de Chorrillo, a veces como «Parque del Ángel»: se mira la calle en la ficha.

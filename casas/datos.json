@@ -422,20 +422,6 @@
  ],
  "vigilancia": [
   {
-   "nombre": "Piso con terraza y ascensor",
-   "municipio": "Alcalá de Henares",
-   "precio": 215000,
-   "detalle": "Reyes Católicos. 90 m², 3 dormitorios, 1 baño, sexta planta, buen estado. De 1978, certificado E. Falta saber si está libre.",
-   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-80610-112884497"
-  },
-  {
-   "nombre": "Piso reformado de 96 m²",
-   "municipio": "Alcalá de Henares",
-   "precio": 259900,
-   "detalle": "Reyes Católicos. 3 dormitorios, baño y aseo, novena planta con ascensor y terraza cerrada. Falta saber si es exterior.",
-   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-80610-112251614"
-  },
-  {
    "nombre": "Dúplex rebajado en El Vallejo",
    "municipio": "Azuqueca de Henares",
    "precio": 190000,
@@ -530,6 +516,18 @@
   }
  ],
  "descartes": [
+  {
+   "nombre": "Piso con terraza y ascensor en Reyes Católicos",
+   "municipio": "Alcalá de Henares",
+   "precio": 215000,
+   "motivo": "Zona fuera de la búsqueda."
+  },
+  {
+   "nombre": "Piso reformado de 96 m² en Reyes Católicos",
+   "municipio": "Alcalá de Henares",
+   "precio": 259900,
+   "motivo": "Zona fuera de la búsqueda."
+  },
   {
    "nombre": "Casa de 6 dormitorios",
    "municipio": "Corpa",
