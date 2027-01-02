@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-12-31",
- "proxima": "2027-01-02",
- "resumen": "Entra en el ranking un adosado de Chiloeches con 100 m² de jardín.",
+ "actualizado": "2027-01-02",
+ "proxima": "2027-01-04",
+ "resumen": "Las cinco casas siguen igual. Hay un dúplex rebajado en Azuqueca para vigilar.",
  "promociones": [
   {
    "nombre": "Albaluz Henares II",
@@ -203,7 +203,7 @@
    "municipio": "Loeches",
    "desde": 225246,
    "estado": "A la venta",
-   "detalle": "Libre, pisos y dúplex de 2 y 3 dormitorios con piscina.",
+   "detalle": "Libre, pisos y dúplex de 2 y 3 dormitorios con piscina. Otro listado marca desde 288.114 €: confirma el precio.",
    "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/",
    "protegida": false,
    "fase": "venta",
@@ -366,9 +366,82 @@
    "enlace": "https://www.idealista.com/venta-obranueva/azuqueca-de-henares-guadalajara/",
    "id": "nova-top-gestion-azuqueca",
    "alta": "2026-12-31"
+  },
+  {
+   "nombre": "Bulevar Marchamalo",
+   "municipio": "Marchamalo",
+   "desde": 180900,
+   "protegida": false,
+   "fase": "venta",
+   "estado": "Obras iniciadas",
+   "detalle": "Segunda fase de Hercesa, pisos de 2 y 3 dormitorios. Falta confirmar la entrega y si tiene protección.",
+   "como": "Llama o pide información desde el enlace.",
+   "enlace": "https://www.fotocasa.es/es/comprar/obra-nueva/marchamalo/20621279",
+   "id": "bulevar-marchamalo-hercesa",
+   "alta": "2027-01-02"
+  },
+  {
+   "nombre": "Residencial Parque Libertad",
+   "municipio": "Torrejón de Ardoz",
+   "desde": 195000,
+   "protegida": false,
+   "fase": "venta",
+   "estado": "A la venta",
+   "detalle": "De estudio a 3 dormitorios. Ese precio puede ser el de un estudio: pregunta por el de 2 dormitorios.",
+   "como": "Llama o pide información desde el enlace.",
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/?ordenado-por=precios-asc",
+   "id": "parque-libertad-torrejon",
+   "alta": "2027-01-02"
+  },
+  {
+   "nombre": "Vae Torrejón",
+   "municipio": "Torrejón de Ardoz",
+   "desde": 230000,
+   "protegida": false,
+   "fase": "venta",
+   "estado": "A la venta",
+   "detalle": "Estudios y pisos de 2 y 3 dormitorios. Falta el precio de 2 dormitorios.",
+   "como": "Llama o pide información desde el enlace.",
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/?ordenado-por=precios-asc",
+   "id": "vae-torrejon",
+   "alta": "2027-01-02"
+  },
+  {
+   "nombre": "Hylé",
+   "municipio": "Alcalá de Henares",
+   "desde": 240000,
+   "protegida": false,
+   "fase": "venta",
+   "estado": "A la venta",
+   "detalle": "Pisos de 1 y 2 dormitorios. Falta el precio de 2 dormitorios.",
+   "como": "Llama o pide información desde el enlace.",
+   "enlace": "https://www.idealista.com/venta-obranueva/madrid/corredor-del-henares/?ordenado-por=precios-asc",
+   "id": "hyle-alcala",
+   "alta": "2027-01-02"
   }
  ],
  "vigilancia": [
+  {
+   "nombre": "Dúplex rebajado en El Vallejo",
+   "municipio": "Azuqueca de Henares",
+   "precio": 190000,
+   "detalle": "Antes 200.000 €. 98 m², 3 dormitorios, 2 baños, trastero, segundo sin ascensor. Falta abrir la ficha y saber si está libre.",
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-92425-113039307"
+  },
+  {
+   "nombre": "Casa de pueblo a estrenar",
+   "municipio": "Los Santos de la Humosa",
+   "precio": 237900,
+   "detalle": "109 m², 4 dormitorios y 2 baños. No sale en los listados abiertos hoy: puede estar retirada.",
+   "enlace": "https://www.yaencontre.com/venta/casas/anchuelo/f-terraza"
+  },
+  {
+   "nombre": "Bajo con patio y garaje",
+   "municipio": "Alovera",
+   "precio": 237000,
+   "detalle": "108 m² construidos y 75 útiles, 2 dormitorios, 2 baños. Falta saber los metros del patio.",
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-55742-112243433"
+  },
   {
    "nombre": "Chalet independiente con piscina",
    "municipio": "Chiloeches",
@@ -382,13 +455,6 @@
    "precio": 220000,
    "detalle": "62 m², 3 dormitorios, 2 baños y patio de 57 m². Otro anuncio pide 254.990 €. Falta abrir la ficha.",
    "enlace": "https://casasapo.es/azuqueca-de-henares/?sa=1330"
-  },
-  {
-   "nombre": "Piso en calle Cuenca",
-   "municipio": "Azuqueca de Henares",
-   "precio": 215000,
-   "detalle": "93 m², 3 dormitorios, 2 baños, 7ª con ascensor y terraza. Falta abrir la ficha.",
-   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-56487-112890541"
   },
   {
    "nombre": "Dúplex de 3 dormitorios",
@@ -450,6 +516,18 @@
   }
  ],
  "descartes": [
+  {
+   "nombre": "Piso en calle Cuenca",
+   "municipio": "Azuqueca de Henares",
+   "precio": 215000,
+   "motivo": "Se vende alquilado."
+  },
+  {
+   "nombre": "Chalets en Las Cañas",
+   "municipio": "Guadalajara",
+   "precio": 221000,
+   "motivo": "Ocupados, sin posesión. Hay tres, hasta 262.000 €."
+  },
   {
    "nombre": "Torrenova",
    "municipio": "Torrejón de Ardoz",
@@ -556,14 +634,14 @@
  "portales": [
   {
    "nombre": "Idealista",
-   "estado": "Bloqueado",
-   "detalle": "Solo se ven fragmentos a través del buscador. Conviene activar sus alertas.",
+   "estado": "Parcial",
+   "detalle": "Se abren algunos listados, pero no las fichas. Conviene activar sus alertas.",
    "enlace": "https://www.idealista.com/venta-viviendas/alcala-de-henares-madrid/"
   },
   {
    "nombre": "Fotocasa",
-   "estado": "Bloqueado",
-   "detalle": "Solo se ven fragmentos a través del buscador. Conviene activar sus alertas.",
+   "estado": "Parcial",
+   "detalle": "Se abren algunos listados, pero no las fichas. Conviene activar sus alertas.",
    "enlace": "https://www.fotocasa.es/es/comprar/viviendas/alcala-de-henares/todas-las-zonas/l"
   },
   {
@@ -581,7 +659,7 @@
   {
    "nombre": "Yaencontre",
    "estado": "Revisado",
-   "detalle": "Casas y pisos de Villanueva, Torres, Alovera, Azuqueca y Guadalajara. Algunas páginas eran copias de noviembre.",
+   "detalle": "Casas de Villanueva, Torres, Quer, Meco y Anchuelo, y dúplex de Azuqueca y Alovera. Las fichas no se han podido abrir.",
    "enlace": "https://www.yaencontre.com/venta/pisos/alovera"
   },
   {
@@ -599,7 +677,7 @@
   {
    "nombre": "Habitaclia",
    "estado": "Revisado",
-   "detalle": "Bajos de Alcalá y casas de Chiloeches y Villanueva de la Torre.",
+   "detalle": "Casas de Villalbilla, Chiloeches y Los Santos de la Humosa.",
    "enlace": "https://www.habitaclia.com/chalets-villanueva_de_la_torre.htm"
   },
   {
@@ -676,14 +754,14 @@
   },
   {
    "nombre": "Altamira",
-   "estado": "Pendiente",
-   "detalle": "Se intentará en la próxima revisión.",
+   "estado": "Parcial",
+   "detalle": "Buscado a través del buscador, sin casas útiles en la zona.",
    "enlace": ""
   },
   {
    "nombre": "Diglo",
-   "estado": "Pendiente",
-   "detalle": "Se intentará en la próxima revisión.",
+   "estado": "Parcial",
+   "detalle": "Buscado a través del buscador, sin casas útiles en la zona.",
    "enlace": ""
   },
   {
@@ -788,12 +866,12 @@
    "garaje": true,
    "ascensor": null,
    "porque": "Jardín de 100 m², garaje para dos coches y placas solares.",
-   "peor": "Más lejos de Alcalá y el anuncio de 245.000 € es de julio.",
+   "peor": "Más lejos de Alcalá, y una agencia ha retirado su anuncio.",
    "falta": [
-    "El precio real: otros anuncios piden entre 249.000 y 259.000 €.",
-    "Año de construcción y tipo de calefacción.",
-    "Si las placas solares están pagadas.",
-    "Si está libre de cargas."
+    "Si sigue a la venta: la anunciaban varias agencias y una la ha retirado.",
+    "El precio: unas agencias piden 245.000 € y otras 249.000 €.",
+    "Tipo de calefacción. La casa es de 2005, según un anuncio.",
+    "Si las placas solares están pagadas y si está libre de cargas."
    ],
    "enlace": "https://vivendisa.es/properties/unifamiliar-adosado-en-chiloeches-patio-de-100m2/",
    "dato": "2026-07-27",
@@ -828,6 +906,7 @@
    "porque": "Tres dormitorios, dos baños y terraza a buen precio.",
    "peor": "Segundo sin ascensor, sin garaje y certificado energético F.",
    "falta": [
+    "Si sigue a la venta: no sale en los listados abiertos el 2 de enero.",
     "Tamaño de la terraza.",
     "Cómo se aparca en la zona.",
     "Si hay derramas pendientes."
