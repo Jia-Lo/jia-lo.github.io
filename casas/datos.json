@@ -1,7 +1,7 @@
 {
  "actualizado": "2027-01-02",
  "proxima": "2027-01-04",
- "resumen": "Sale del ranking el adosado con gran jardín de Chiloeches y entra otro con patio, más barato.",
+ "resumen": "Entra segunda una casa de 244 m² en Villalbilla, rebajada a 257.000 €.",
  "promociones": [
   {
    "nombre": "Albaluz Henares II",
@@ -422,6 +422,20 @@
  ],
  "vigilancia": [
   {
+   "nombre": "Piso con terraza y ascensor",
+   "municipio": "Alcalá de Henares",
+   "precio": 215000,
+   "detalle": "Reyes Católicos. 90 m², 3 dormitorios, 1 baño, sexta planta, buen estado. De 1978, certificado E. Falta saber si está libre.",
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-80610-112884497"
+  },
+  {
+   "nombre": "Piso reformado de 96 m²",
+   "municipio": "Alcalá de Henares",
+   "precio": 259900,
+   "detalle": "Reyes Católicos. 3 dormitorios, baño y aseo, novena planta con ascensor y terraza cerrada. Falta saber si es exterior.",
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-80610-112251614"
+  },
+  {
    "nombre": "Dúplex rebajado en El Vallejo",
    "municipio": "Azuqueca de Henares",
    "precio": 190000,
@@ -516,6 +530,12 @@
   }
  ],
  "descartes": [
+  {
+   "nombre": "Casa de 6 dormitorios",
+   "municipio": "Corpa",
+   "precio": 249000,
+   "motivo": "303 m² de 1955 por reformar: con la obra se dispara el coste."
+  },
   {
    "nombre": "Piso en calle Cuenca",
    "municipio": "Azuqueca de Henares",
@@ -632,6 +652,12 @@
   }
  ],
  "portales": [
+  {
+   "nombre": "20 agencias de Alcalá",
+   "estado": "Parcial",
+   "detalle": "Primera pasada por todas el 2 de enero. En las más grandes faltan páginas por ver.",
+   "enlace": "https://www.yaencontre.com/inmobiliarias/alcala-de-henares"
+  },
   {
    "nombre": "Idealista",
    "estado": "Parcial",
@@ -811,6 +837,45 @@
    "estado": "venta"
   },
   {
+   "id": "villalbilla-244",
+   "nombre": "Casa grande con jardín",
+   "municipio": "Villalbilla",
+   "tipo": "adosado",
+   "precio": 257000,
+   "precio_anterior": 275000,
+   "total": [
+    275000,
+    276000
+   ],
+   "dorm": 3,
+   "banos": 4,
+   "banos_txt": "4 baños",
+   "m2": 244,
+   "exterior": "jardin",
+   "exterior_txt": "Jardín y terraza",
+   "garaje": null,
+   "ascensor": null,
+   "porque": "La más grande: 244 m², cuatro baños, jardín y terraza, cerca de Alcalá.",
+   "peor": "Es de 1963 y gasta mucha energía (certificado E).",
+   "falta": [
+    "Por qué es tan barata para su tamaño.",
+    "Estado del tejado y de las instalaciones.",
+    "Qué calefacción tiene y cuántos metros de jardín.",
+    "Si está libre y si todos los metros son legales."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/casa/inmueble-53998-111607581",
+   "dato": "2026-11-19",
+   "estado": "venta",
+   "puntos": {
+    "precio": 6,
+    "cerca": 16,
+    "habitaciones": 17,
+    "patio": 20,
+    "grande": 14
+   },
+   "compatibilidad": 73
+  },
+  {
    "id": "torres-patios",
    "nombre": "Pareado con dos patios",
    "municipio": "Torres de la Alameda",
@@ -921,44 +986,6 @@
    },
    "compatibilidad": 62,
    "estado": "venta"
-  },
-  {
-   "id": "la-paz",
-   "nombre": "Dúplex en travesía La Paz",
-   "municipio": "Alovera",
-   "tipo": "duplex",
-   "precio": 177000,
-   "total": [
-    190000,
-    196000
-   ],
-   "dorm": 2,
-   "banos": 1.5,
-   "banos_txt": "1 baño y aseo",
-   "m2": 80,
-   "exterior": "terraza",
-   "exterior_txt": "Terraza",
-   "garaje": true,
-   "ascensor": true,
-   "porque": "La más barata, reformada, con garaje y ascensor.",
-   "peor": "Solo tiene 67 m² útiles.",
-   "falta": [
-    "Tamaño de la terraza.",
-    "Por qué ha bajado dos veces de precio.",
-    "Si está libre de cargas."
-   ],
-   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-55742-99734811",
-   "dato": "2026-12-14",
-   "precio_anterior": 189000,
-   "puntos": {
-    "precio": 24,
-    "cerca": 12,
-    "habitaciones": 10,
-    "patio": 8,
-    "grande": 5
-   },
-   "compatibilidad": 59,
-   "estado": "venta"
   }
  ],
  "version": 6,
@@ -1034,6 +1061,44 @@
     "grande": 14
    },
    "compatibilidad": 68
+  },
+  {
+   "id": "la-paz",
+   "nombre": "Dúplex en travesía La Paz",
+   "municipio": "Alovera",
+   "tipo": "duplex",
+   "precio": 177000,
+   "total": [
+    190000,
+    196000
+   ],
+   "dorm": 2,
+   "banos": 1.5,
+   "banos_txt": "1 baño y aseo",
+   "m2": 80,
+   "exterior": "terraza",
+   "exterior_txt": "Terraza",
+   "garaje": true,
+   "ascensor": true,
+   "porque": "La más barata, reformada, con garaje y ascensor.",
+   "peor": "Solo tiene 67 m² útiles.",
+   "falta": [
+    "Tamaño de la terraza.",
+    "Por qué ha bajado dos veces de precio.",
+    "Si está libre de cargas."
+   ],
+   "enlace": "https://www.yaencontre.com/venta/piso/inmueble-55742-99734811",
+   "dato": "2026-12-14",
+   "precio_anterior": 189000,
+   "puntos": {
+    "precio": 24,
+    "cerca": 12,
+    "habitaciones": 10,
+    "patio": 8,
+    "grande": 5
+   },
+   "compatibilidad": 59,
+   "estado": "venta"
   }
  ]
 }

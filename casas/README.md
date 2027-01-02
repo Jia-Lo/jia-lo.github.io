@@ -45,3 +45,7 @@ Campos: `tipo` (`casa`, `adosado`, `duplex`, `piso`), `dorm`, `banos` (un aseo c
 - Dónde mirar: Neinor, Albaluz, Top Gestión, Víveme, Galivivienda, Prygesa, Nidra Homes, ORA Gestión, Asentis, GICAMAN, ayuntamientos de la zona, PisoPropio, Yaencontre, La Crónica del Henares, MiraCorredor, Nueva Alcarria y El Heraldo del Henares.
 
 La página se lee en un minuto. No se añaden secciones ni texto.
+
+## Agencias de Alcalá
+
+En cada revisión se recorren las 20 agencias de Alcalá de Henares de la lista del proyecto (`claude/agencias-de-alcala.md`), con viviendas de 200.000 a 280.000 €. Se pasan todas las páginas de cada cartera y se abre la ficha de las que encajen. Cuentan también las casas que estas agencias venden en otros municipios de la zona.
